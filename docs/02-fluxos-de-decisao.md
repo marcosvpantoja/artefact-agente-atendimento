@@ -159,3 +159,23 @@ flowchart TD
 **Dados usados:** Rua 14 de Maio, 3200 — Centro, Campo Grande/MS, CEP 79202-333; segunda a sexta 9h–18h, sábado 9h–13h, domingo e feriados fechado; telefone (67) 3341-4444; WhatsApp (67) 3321-4500; e-mail contato@emporiodamusica.com.br.
 
 **Limites conhecidos:** o manual não lista feriados; o agente só considera o dia da semana.
+
+## Fluxo 9 — Orientar contato com a equipe e registrar reclamação
+
+> Saída comum dos outros fluxos quando o agente não resolve sozinho. Reclamações seguem o manual, seção 7.3.
+
+```mermaid
+flowchart TD
+    A[Agente não resolve ou cliente quer falar com a equipe] --> B{É reclamação?}
+    B -- não --> C[Passar telefone e WhatsApp, horário de atendimento e o motivo do encaminhamento]
+    B -- sim --> D[Acolher com empatia]
+    D --> E[Montar resumo: nome, pedido se houver, problema]
+    E --> F[Mostrar o resumo e pedir confirmação]
+    F -- cliente corrige --> E
+    F -- cliente confirma --> G[Gravar a reclamação no registro local]
+    G --> H[Informar que foi registrada e que a equipe retorna em até 24 horas úteis]
+    F -- cliente desiste --> C
+    C & H --> Z[Perguntar se precisa de mais alguma coisa]
+```
+
+**Regras que este fluxo garante:** nada é gravado sem o cliente confirmar o resumo; o registro guarda só o necessário (nome, pedido, problema, data e hora simuladas); em produção, o arquivo local seria trocado pela integração com o sistema de atendimento.

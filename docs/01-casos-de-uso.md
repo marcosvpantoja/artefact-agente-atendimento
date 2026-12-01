@@ -27,6 +27,7 @@ flowchart LR
         end
         subgraph apoio["Apoio"]
             uc6(Orientar contato com a equipe)
+            uc10(Registrar reclamação)
             uc7(Recusar educadamente assunto fora do escopo)
         end
     end
@@ -39,7 +40,9 @@ flowchart LR
     cliente --- uc5
     cliente --- uc9
     cliente --- uc7
+    cliente --- uc10
     uc6 --- equipe
+    uc10 --- equipe
 
     uc3 -. inclui .-> ucv
     uc4 -. inclui .-> ucv
@@ -54,4 +57,4 @@ flowchart LR
 
 > Nota de formato: o Mermaid não tem diagrama de casos de uso nativo; usamos o desenho de fluxo com caixas arredondadas como casos de uso e "estádios" como atores.
 
-**Limites assumidos:** o agente não registra devoluções nem abre chamados (só verifica prazo e orienta) e não cota frete por CEP (os dados só trazem as regras de frete).
+**Limites assumidos:** o agente não registra devoluções (só verifica prazo e orienta); registra apenas reclamações, num arquivo local que faz o papel do sistema da loja (D-36) e não cota frete por CEP (os dados só trazem as regras de frete).
