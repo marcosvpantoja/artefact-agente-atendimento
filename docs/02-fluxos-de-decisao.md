@@ -23,3 +23,20 @@ flowchart TD
 **Regras que este fluxo garante:** nenhum preço sem consulta à ferramenta; nenhuma data de reposição ou lançamento prometida (os dados não têm essa informação); a situação do produto é decidida no código a partir de `status` e `stock_quantity`, não pelo modelo.
 
 **Casos reais nos dados:** Giannini GF-3D (ativo, estoque 0), Shelby SN-7C (descontinuado, estoque 0), Ibanez Bass 2X (descontinuado, estoque 13), Kala KA-ABP-CTG Barítono (lançamento em breve, estoque 2).
+
+## Fluxo 2 — Sugerir produtos por orçamento
+
+```mermaid
+flowchart TD
+    A[Cliente pede sugestão] --> B{Disse o tipo de instrumento?}
+    B -- não --> B1[Perguntar o tipo] --> B
+    B -- sim --> C{Disse o orçamento?}
+    C -- não --> C1[Perguntar em uma mensagem: quanto quer investir e se está começando ou já toca] --> C
+    C -- sim --> D[Buscar produtos disponíveis até o orçamento, pelo preço final com promoção]
+    D --> E{Achou?}
+    E -- sim --> F[Mostrar até 3 opções variando a faixa: uma mais barata, uma média e uma perto do teto, com preço e um ponto forte de cada]
+    E -- não --> G[Dizer que não há opção no orçamento e mostrar a mais barata da categoria, com o parcelamento possível pelas regras da loja]
+    F & G --> Z[Perguntar se precisa de mais alguma coisa]
+```
+
+**Regras que este fluxo garante:** o agente nunca inventa um teto de preço que o cliente não disse (falha vista no protótipo); o parcelamento mostrado segue o manual (até 3x sem mínimo; 4x–6x com parcela mínima de R$ 80; 7x–12x com parcela mínima de R$ 100) e é calculado no código.
