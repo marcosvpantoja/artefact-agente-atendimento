@@ -1,0 +1,79 @@
+"""Tool execution layer of the graph (state handling), tested without calling the model."""
+import pytest
+
+from emporio import clock, complaints, graph
+
+
+@pytest.fixture(autouse=True)
+def setup(monkeypatch, tmp_path):
+    monkeypatch.setenv("EMPORIO_NOW", clock.DEFAULT_NOW)
+    monkeypatch.setattr(complaints, "LOG", tmp_path / "reclamacoes.jsonl")
+
+
+ARGS = {"nome": "Letícia", "problema": "ukulele chegou com a tampa rachada", "numero_pedido": "7"}
+
+
+def test_complaint_not_recorded_in_the_same_turn():
+    r, upd = graph.run_tool("registrar_reclamacao", ARGS, {"turn": 1})
+    assert r["registered"] is False and upd["pending_complaint"]["turn"] == 1
+    r, _ = graph.run_tool("registrar_reclamacao", ARGS, {"turn": 1, **upd})
+    assert r["registered"] is False  # same turn again: still not recorded
+    assert not complaints.LOG.exists()
+
+
+def test_complaint_recorded_after_customer_turn():
+    _, upd = graph.run_tool("registrar_reclamacao", ARGS, {"turn": 1})
+    r, upd2 = graph.run_tool("registrar_reclamacao", {**ARGS, "problema": "tampa rachada"}, {"turn": 2, **upd})
+    assert r["registered"] and r["problem"] == ARGS["problema"]  # the version the customer saw
+    assert upd2["pending_complaint"] is None
+
+
+def test_corrected_complaint_asks_again():
+    _, upd = graph.run_tool("registrar_reclamacao", ARGS, {"turn": 1})
+    r, _ = graph.run_tool("registrar_reclamacao", {**ARGS, "numero_pedido": "6"}, {"turn": 2, **upd})
+    assert r["registered"] is False and r["summary"]["numero_pedido"] == "6"
+
+
+def test_order_tool_goes_through_identity_gate():
+    r, upd = graph.run_tool("consultar_pedido", {"numero_pedido": "7", "email_ou_telefone": "x@x.com"}, {})
+    assert r["ok"] is False and upd["gate"]["failed_attempts"] == 1
+    r, upd = graph.run_tool("consultar_pedido", {"numero_pedido": "#7", "email_ou_telefone": "leticia.rocha@jmail.com"},
+                            {"gate": upd["gate"]})
+    assert r["found"] and r["status"] == "delivered" and upd["gate"]["confirmed_customer"] == "14"
+
+
+def test_prices_get_formatted_text():
+    out = graph.with_text_prices({"list_price_brl": 2199.0, "card": {"installment_value_brl": 183.25}})
+    assert out["list_price_texto"] == "R$ 2.199,00" and out["card"]["installment_value_texto"] == "R$ 183,25"
+
+
+def test_tool_call_written_as_text_is_recovered():
+    from langchain_core.messages import AIMessage
+    msg = AIMessage('Ronaldo\n{"name": "verificar_devolucao", "arguments": {"numero_pedido": "7", "motivo": "defeito"}}')
+    fixed = graph.recover_text_tool_calls(msg)
+    assert fixed.tool_calls[0]["name"] == "verificar_devolucao"
+    assert fixed.tool_calls[0]["args"]["numero_pedido"] == "7"
+
+
+def test_unknown_tool_in_text_is_left_alone():
+    from langchain_core.messages import AIMessage
+    msg = AIMessage('{"name": "apagar_tudo", "arguments": {}}')
+    assert graph.recover_text_tool_calls(msg).tool_calls == []
+
+
+def test_summary_written_by_the_model_counts_once_customer_answered():
+    from langchain_core.messages import AIMessage, HumanMessage
+    msgs = [HumanMessage("quero reclamar, pedido 7, ukulele com a tampa rachada"),
+            AIMessage("Resumo: Letícia, pedido 7, tampa do ukulele rachada. Pode confirmar?"),
+            HumanMessage("pode registrar")]
+    args = {"nome": "Letícia", "problema": "Tampa do ukulele rachada", "numero_pedido": "7"}
+    r, _ = graph.run_tool("registrar_reclamacao", args, {"turn": 2, "messages": msgs})
+    assert r["registered"]
+
+
+def test_summary_not_shown_is_not_recorded():
+    from langchain_core.messages import AIMessage, HumanMessage
+    msgs = [HumanMessage("oi"), AIMessage("Olá! Como posso ajudar?"), HumanMessage("ukulele rachado, pedido 7")]
+    args = {"nome": "Letícia", "problema": "Tampa do ukulele rachada", "numero_pedido": "7"}
+    r, _ = graph.run_tool("registrar_reclamacao", args, {"turn": 2, "messages": msgs})
+    assert r["registered"] is False

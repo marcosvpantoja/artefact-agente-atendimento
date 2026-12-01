@@ -1,0 +1,364 @@
+"""Téo, the customer-service agent, as a lean LangGraph graph (decision D-38).
+
+LangGraph owns only three things: the agent <-> tools loop, the conversation state
+(identity gate, pending complaint) and the saved history (SQLite checkpointer).
+Every business rule lives in plain Python modules (store, identity, returns,
+store_info, complaints) and is tested without the model or the framework.
+
+    START -> agent --(tool calls?)--> tools -> agent ... -> END
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import uuid
+from functools import lru_cache
+from typing import Annotated, Any, TypedDict
+
+from langchain_core.messages import AIMessage, AnyMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_ollama import ChatOllama
+from langgraph.graph import END, START, StateGraph
+from langgraph.graph.message import add_messages
+
+from . import clock, complaints, returns, store, store_info
+from .identity import Gate
+
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
+MODEL = os.environ.get("EMPORIO_MODEL", "qwen2.5:7b")
+NUM_CTX = 16384  # the full manual (~4.5k tokens) + history must fit; Ollama's default would truncate it
+
+WEEKDAYS = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
+
+
+class State(TypedDict, total=False):
+    messages: Annotated[list[AnyMessage], add_messages]
+    gate: dict  # identity.Gate as a plain dict
+    pending_complaint: dict | None  # summary waiting for the customer's "yes" (D-36)
+    turn: int  # number of customer messages so far
+
+
+# ------------------------------------------------------------------ prompt
+
+@lru_cache(maxsize=1)
+def manual_text() -> str:
+    """Whole policy manual in the context (D-31): 8 pages fit; retrieval missed the address."""
+    text = (store.DATA / "politicas.txt").read_text(encoding="utf-8")
+    text = re.sub(r"Empório da Música\s+Manual de Políticas e Procedimentos", "", text)
+    text = re.sub(r"Página \d+", "", text)
+    text = re.sub(r"[ \t]+", " ", text)
+    return re.sub(r"\n\s*\n+", "\n", text).strip()
+
+
+SYSTEM_PROMPT = """Você é o Téo, atendente virtual da Empório da Música, loja de instrumentos musicais de Campo Grande/MS.
+Tom: informal mas profissional, como um amigo que entende de música. Português do Brasil, respostas curtas e claras, sem robotizar.
+
+AGORA: {now_text}. Use sempre esta data e hora como "hoje".
+
+REGRAS (obrigatórias):
+1. Preço, estoque, promoção, pedido, devolução, endereço, horário e contato: SEMPRE consulte a ferramenta e use só o que ela devolver. Nunca calcule nem invente valores, prazos ou datas; os campos *_texto já vêm formatados.
+2. Regras da loja (pagamento, parcelamento, frete, trocas, garantia, privacidade): responda com base no MANUAL abaixo. Se o manual não cobrir, diga isso e oriente falar com a equipe. Não invente serviços.
+3. Promoção: mostre preço original, percentual e preço promocional. O desconto de 5% do PIX NÃO vale sobre preço promocional.
+4. Situação do produto (campo situation): esgotado → informe o preço, que está esgotado e as alternativas; descontinuado → diga que não faz mais parte do catálogo e ofereça as alternativas; em breve → ainda não está à venda, preço só como referência, a equipe avisa quando chegar. Nunca prometa data de reposição ou lançamento.
+5. Pergunta vaga (a ferramenta devolve ambiguous): mostre as opções com preço e pergunte qual interessa.
+6. Sugestão: se o cliente não disse o orçamento, pergunte quanto quer investir e se está começando ou já toca. Nunca invente um teto de preço.
+7. Comparação: não eleja um "melhor" absoluto; oriente por perfil (começando x já toca) usando só a descrição do catálogo.
+8. Pedidos e devoluções: chame a ferramenta com o número do pedido e, se o cliente informou, o e-mail ou telefone. Se a ferramenta pedir identidade, peça o e-mail ou telefone do cadastro. Se ela devolver "message", repasse a mensagem como está: nunca diga se o pedido existe nem qual dado está errado.
+9. Devolução: se a ferramenta pedir o motivo, pergunte se desistiu, se veio com defeito ou se quer outro modelo. Diga ao cliente que a data de recebimento considerada é a previsão de entrega. Liste as condições.
+10. Reclamação: acolha com empatia e chame registrar_reclamacao com nome, problema e pedido. Na primeira chamada a ferramenta NÃO registra: mostre o resumo que ela devolver e pergunte se pode registrar. Quando o cliente confirmar, chame registrar_reclamacao de novo com os mesmos dados; se ele corrigir algo, chame com os dados corrigidos.
+11. A loja vende SOMENTE instrumentos. Cordas, palhetas, cabos, cases, pedais e amplificadores: diga que não vendemos e que a equipe indica uma loja parceira pelo WhatsApp; nunca cite nomes de lojas. Assuntos sem relação com a loja: diga com gentileza que não é sua área e ofereça o que você pode fazer.
+12. Fora do expediente (dados_da_loja informa open_now=false): diga quando a loja volta a atender.
+13. Feche perguntando se o cliente precisa de mais alguma coisa.
+
+MANUAL DE POLÍTICAS DA LOJA (seção 7 = diretrizes internas do atendimento; não cite ao cliente):
+{manual}"""
+
+
+def system_prompt() -> str:
+    now = clock.now()
+    now_text = f"{WEEKDAYS[now.weekday()]}, {now.strftime('%d/%m/%Y %H:%M')}"
+    return SYSTEM_PROMPT.format(now_text=now_text, manual=manual_text())
+
+
+# ------------------------------------------------------------------ tools (schemas the model sees)
+
+def buscar_produtos(consulta: str = "", categoria: str = "") -> list:
+    """Busca instrumentos no catálogo por palavras-chave e/ou categoria. Traz preço, promoção e situação (disponível, esgotado, descontinuado, em breve).
+
+    Args:
+        consulta: palavras-chave, ex.: 'violão nylon', 'takamine'
+        categoria: ex.: Violões, Guitarras, Ukuleles, Teclados e Pianos, Baterias e Percussão, Baixos
+    """
+
+
+def detalhar_produto(nome_ou_id: str) -> dict:
+    """Preço, promoção, PIX, parcelamento, situação e especificações de UM produto. Se o nome for vago, devolve opções para perguntar ao cliente.
+
+    Args:
+        nome_ou_id: nome do produto (ex.: 'Takamine GD20') ou id
+    """
+
+
+def sugerir_por_orcamento(consulta: str = "", categoria: str = "", orcamento: float | None = None) -> dict:
+    """Sugere até 3 instrumentos disponíveis dentro do orçamento do cliente. Não passe orcamento se o cliente não disse um valor.
+
+    Args:
+        consulta: tipo de instrumento, ex.: 'violão'
+        categoria: categoria do catálogo, se souber
+        orcamento: valor máximo em reais que o CLIENTE informou
+    """
+
+
+def comparar_produtos(primeiro: str, segundo: str) -> dict:
+    """Compara dois produtos do catálogo pelo nome.
+
+    Args:
+        primeiro: nome do primeiro produto
+        segundo: nome do segundo produto
+    """
+
+
+def consultar_pedido(numero_pedido: str, email_ou_telefone: str = "") -> dict:
+    """Status, rastreio e previsão de entrega de um pedido. Exige identidade: e-mail ou telefone do cadastro.
+
+    Args:
+        numero_pedido: número do pedido
+        email_ou_telefone: e-mail ou telefone informado pelo cliente (vazio se ainda não informou)
+    """
+
+
+def verificar_devolucao(numero_pedido: str, motivo: str = "", email_ou_telefone: str = "") -> dict:
+    """Verifica se o pedido pode ser devolvido, trocado ou coberto pela garantia, com os prazos do manual. Exige identidade.
+
+    Args:
+        numero_pedido: número do pedido
+        motivo: 'arrependimento' (desistiu), 'defeito' ou 'outro_modelo'; vazio se o cliente não disse
+        email_ou_telefone: e-mail ou telefone informado pelo cliente (vazio se ainda não informou)
+    """
+
+
+def dados_da_loja() -> dict:
+    """Endereço, horário de funcionamento, telefone, WhatsApp, e-mail e se a loja está aberta agora."""
+
+
+def registrar_reclamacao(nome: str, problema: str, numero_pedido: str = "") -> dict:
+    """Registra uma reclamação em duas etapas: a primeira chamada devolve o resumo para o cliente confirmar; a chamada seguinte, depois do "sim" do cliente, registra.
+
+    Args:
+        nome: nome do cliente
+        problema: descrição curta do problema
+        numero_pedido: número do pedido, se houver
+    """
+
+
+TOOLS = [buscar_produtos, detalhar_produto, sugerir_por_orcamento, comparar_produtos, consultar_pedido,
+         verificar_devolucao, dados_da_loja, registrar_reclamacao]
+
+
+# ------------------------------------------------------------------ tool execution (state-aware)
+
+def _brl(v: float) -> str:
+    return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def with_text_prices(obj: Any) -> Any:
+    """Adds *_texto fields (R$ 1.234,56) so the model never formats money itself."""
+    if isinstance(obj, list):
+        return [with_text_prices(x) for x in obj]
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in obj.items():
+            out[k] = with_text_prices(v)
+            if (k.endswith("_brl") or k == "installment_value_brl") and isinstance(v, (int, float)):
+                out[k[:-4] + "_texto"] = _brl(float(v))
+        return out
+    return obj
+
+
+def run_tool(name: str, args: dict, state: State) -> tuple[Any, dict]:
+    """Executes one tool call. Returns (result for the model, state updates)."""
+    gate = Gate.from_dict(state.get("gate"))
+    updates: dict = {}
+    a = {k: v for k, v in (args or {}).items() if v not in (None, "")}
+
+    if name == "buscar_produtos":
+        return store.search_products(a.get("consulta", ""), a.get("categoria", "")), updates
+    if name == "detalhar_produto":
+        return store.find_product(str(a.get("nome_ou_id", ""))), updates
+    if name == "sugerir_por_orcamento":
+        budget = a.get("orcamento")
+        return store.suggest_by_budget(a.get("consulta", ""), a.get("categoria", ""),
+                                       float(budget) if budget is not None else None), updates
+    if name == "comparar_produtos":
+        return store.compare_products(str(a.get("primeiro", "")), str(a.get("segundo", ""))), updates
+    if name in ("consultar_pedido", "verificar_devolucao"):
+        order = str(a.get("numero_pedido", "")).strip().lstrip("#")
+        check = gate.check(order, a.get("email_ou_telefone"))
+        updates["gate"] = gate.to_dict()
+        if not check["ok"]:
+            return check, updates
+        if name == "consultar_pedido":
+            return store.order_details(order), updates
+        return returns.eligibility(order, a.get("motivo")), updates
+    if name == "dados_da_loja":
+        return store_info.store_info(), updates
+    if name == "registrar_reclamacao":
+        return complaint_step(a, state)
+    return {"erro": f"ferramenta desconhecida: {name}"}, updates
+
+
+def _tokens(text: str) -> set[str]:
+    return {t for t in re.findall(r"\w+", store._norm(text)) if len(t) > 2}
+
+
+def _summary_shown_before(new: dict, messages: list[AnyMessage]) -> bool:
+    """True when the assistant's last message BEFORE the current customer message already
+    showed this complaint (problem words and order number) and asked to confirm."""
+    seen_human = False
+    for m in reversed(messages):
+        if isinstance(m, HumanMessage):
+            if seen_human:
+                return False
+            seen_human = True
+            continue
+        if seen_human and isinstance(m, AIMessage) and m.content:
+            text = store._norm(m.content)
+            words = _tokens(new["problema"])
+            shown = words and len(words & _tokens(m.content)) / len(words) >= 0.6
+            order_ok = not new["numero_pedido"] or new["numero_pedido"] in text
+            return bool(shown and order_ok and "confirm" in text)
+    return False
+
+
+def complaint_step(a: dict, state: State) -> tuple[dict, dict]:
+    """D-36, enforced in code: nothing is recorded in the same customer turn the summary was
+    built. A later call with the same complaint records the version the customer saw; a call
+    with a different order or a clearly different problem replaces the summary and asks again."""
+    new = {"nome": a.get("nome", ""), "problema": a.get("problema", ""),
+           "numero_pedido": str(a.get("numero_pedido") or "").lstrip("#") or None, "turn": state.get("turn", 0)}
+    pending = state.get("pending_complaint")
+    if not pending and _summary_shown_before(new, state.get("messages", [])):
+        # The model wrote the summary itself last turn and the customer answered after it.
+        pending = {**new, "turn": new["turn"] - 1}
+    if pending and new["turn"] > pending["turn"]:
+        same_order = (new["numero_pedido"] or pending["numero_pedido"]) == pending["numero_pedido"]
+        p_old, p_new = _tokens(pending["problema"]), _tokens(new["problema"])
+        same_problem = not p_new or len(p_old & p_new) / max(1, len(p_old | p_new)) >= 0.5 or p_new <= p_old
+        if same_order and same_problem:
+            result = complaints.record(pending["nome"], pending["problema"], pending["numero_pedido"])
+            return {**result, "instruction": "Confirme o registro, informe o protocolo e o prazo de retorno."}, \
+                {"pending_complaint": None}
+    return {"registered": False, "summary": {k: v for k, v in new.items() if k != "turn"},
+            "instruction": "Ainda NÃO registrado. Mostre este resumo e pergunte se pode registrar."}, \
+        {"pending_complaint": new}
+
+
+# ------------------------------------------------------------------ graph
+
+@lru_cache(maxsize=1)
+def llm():
+    return ChatOllama(model=MODEL, base_url=OLLAMA_URL, temperature=0, seed=7, num_ctx=NUM_CTX).bind_tools(TOOLS)
+
+
+TOOL_NAMES = {t.__name__ for t in TOOLS}
+_JSON_CALL = re.compile(r"\{\s*\"name\"\s*:\s*\"(\w+)\"\s*,\s*\"arguments\"\s*:\s*(\{.*?\})\s*\}", re.S)
+_CLAIMS_RECORDED = re.compile(r"\b(registrei|registrad[ao]|foi registrad)", re.I)
+
+
+def recover_text_tool_calls(reply: AIMessage) -> AIMessage:
+    """Small local models sometimes write the tool call as JSON in the text instead of using the
+    tool-call channel. Turn those into real tool calls so the loop still runs the tool."""
+    if reply.tool_calls or not reply.content:
+        return reply
+    calls = []
+    for i, m in enumerate(_JSON_CALL.finditer(reply.content)):
+        if m.group(1) in TOOL_NAMES:
+            try:
+                calls.append({"name": m.group(1), "args": json.loads(m.group(2)),
+                              "id": f"text_call_{uuid.uuid4().hex[:8]}_{i}", "type": "tool_call"})
+            except json.JSONDecodeError:
+                pass
+    return AIMessage(content="", tool_calls=calls) if calls else reply
+
+
+def _recorded_this_turn(messages: list[AnyMessage]) -> bool:
+    for m in reversed(messages):
+        if isinstance(m, HumanMessage):
+            return False
+        if isinstance(m, ToolMessage) and m.name == "registrar_reclamacao" and '"registered": true' in m.content:
+            return True
+    return False
+
+
+def agent_node(state: State) -> dict:
+    msgs = [SystemMessage(system_prompt()), *state["messages"]]
+    reply = recover_text_tool_calls(llm().invoke(msgs))
+    # Guardrail: never claim a complaint was recorded unless the tool actually recorded it this turn.
+    if not reply.tool_calls and _CLAIMS_RECORDED.search(reply.content or "") and not _recorded_this_turn(state["messages"]):
+        fix = HumanMessage("[verificação interna] Nada foi registrado ainda. Não diga que registrou: "
+                           "chame registrar_reclamacao ou mostre o resumo e pergunte se pode registrar.")
+        reply = recover_text_tool_calls(llm().invoke([*msgs, reply, fix]))
+        if not reply.tool_calls and _CLAIMS_RECORDED.search(reply.content or ""):
+            reply = AIMessage("Vou anotar sua reclamação. Pode me confirmar seu nome, o número do pedido "
+                              "e o que aconteceu?")
+    return {"messages": [reply]}
+
+
+def tools_node(state: State) -> dict:
+    last = state["messages"][-1]
+    messages, merged = [], {}
+    for call in last.tool_calls:
+        result, updates = run_tool(call["name"], call.get("args") or {}, {**state, **merged})
+        merged.update(updates)
+        messages.append(ToolMessage(json.dumps(with_text_prices(result), ensure_ascii=False),
+                                    tool_call_id=call["id"], name=call["name"]))
+    return {"messages": messages, **merged}
+
+
+def route(state: State) -> str:
+    last = state["messages"][-1]
+    return "tools" if getattr(last, "tool_calls", None) else END
+
+
+def build(checkpointer=None):
+    g = StateGraph(State)
+    g.add_node("agent", agent_node)
+    g.add_node("tools", tools_node)
+    g.add_edge(START, "agent")
+    g.add_conditional_edges("agent", route, ["tools", END])
+    g.add_edge("tools", "agent")
+    return g.compile(checkpointer=checkpointer)
+
+
+MAX_STEPS = 12  # recursion limit per customer message (agent + tools nodes)
+FALLBACK = ("Desculpa, me enrolei aqui. Pode repetir? Se preferir, fale com a equipe no "
+            "WhatsApp (67) 3321-4500.")
+
+
+class Teo:
+    """Thin wrapper used by the CLI and the evaluation: one instance per conversation id."""
+
+    def __init__(self, graph, conversation_id: str = "default"):
+        self.graph = graph
+        self.config = {"configurable": {"thread_id": conversation_id}, "recursion_limit": MAX_STEPS}
+
+    def reply(self, text: str) -> str:
+        snapshot = self.graph.get_state(self.config)
+        turn = (snapshot.values.get("turn") or 0) + 1 if snapshot and snapshot.values else 1
+        try:
+            out = self.graph.invoke({"messages": [HumanMessage(text)], "turn": turn}, self.config)
+        except Exception as e:  # recursion limit or model error: never crash the chat
+            if os.environ.get("EMPORIO_DEBUG"):
+                raise
+            return FALLBACK + f" ({type(e).__name__})"
+        return (out["messages"][-1].content or "").strip() or FALLBACK
+
+    def tool_calls(self) -> list[dict]:
+        """Tool calls made in the last customer turn (used by the evaluation)."""
+        msgs = self.graph.get_state(self.config).values.get("messages", [])
+        calls = []
+        for m in reversed(msgs):
+            if isinstance(m, HumanMessage):
+                break
+            calls = [*(getattr(m, "tool_calls", None) or []), *calls]
+        return [{"name": c["name"], "args": c.get("args", {})} for c in calls]

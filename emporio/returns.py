@@ -45,6 +45,8 @@ def eligibility(order_id: str, reason: str | None, today: date | None = None) ->
            "assumption": "Data de recebimento considerada = previsão de entrega (diga isso ao cliente).",
            "days_since_receipt": since_receipt, "days_since_purchase": since_purchase,
            "conditions": CONDITIONS}
+    prefix = (f"Considerando a previsão de entrega ({receipt:%d/%m/%Y}) como data de recebimento e a compra em "
+              f"{purchase:%d/%m/%Y}: ")
 
     if reason in ("arrependimento", "outro_modelo"):
         ok = since_receipt <= 7
@@ -58,6 +60,7 @@ def eligibility(order_id: str, reason: str | None, today: date | None = None) ->
         else:
             out["answer"] = ("O prazo de 7 dias após o recebimento já passou. Se houver defeito, "
                              "valem as regras de defeito e garantia.")
+        out["answer"] = prefix + out["answer"]
         return out
 
     # defect
@@ -73,4 +76,5 @@ def eligibility(order_id: str, reason: str | None, today: date | None = None) ->
     else:
         out["answer"] = ("Fora da garantia legal; vale a garantia do fabricante conforme o certificado. "
                          "A equipe orienta.")
+    out["answer"] = prefix + out["answer"]
     return out
