@@ -14,10 +14,9 @@ flowchart TD
     F -- sim --> G[Preço original, percentual e preço promocional; desconto do PIX não se soma]
     F -- não --> H[Preço de lista e preço no PIX com 5% de desconto]
     E -- ativo, sem estoque --> I[Preço + avisar que está esgotado + até 3 alternativas disponíveis da mesma categoria e faixa de preço]
-    E -- descontinuado, sem estoque --> J[Avisar que saiu de linha + até 3 alternativas disponíveis]
-    E -- descontinuado, com estoque --> K[Avisar que saiu de linha, não afirmar disponibilidade e orientar contato com a equipe]
+    E -- descontinuado, com ou sem estoque --> J[Avisar que não faz mais parte do catálogo + até 3 modelos equivalentes disponíveis — manual 7.3]
     E -- lançamento em breve --> L[Avisar que ainda não está à venda, mostrar preço previsto como referência e orientar contato com a equipe]
-    G & H & I & J & K & L & D --> Z[Perguntar se precisa de mais alguma coisa]
+    G & H & I & J & L & D --> Z[Perguntar se precisa de mais alguma coisa]
 ```
 
 **Regras que este fluxo garante:** nenhum preço sem consulta à ferramenta; nenhuma data de reposição ou lançamento prometida (os dados não têm essa informação); a situação do produto é decidida no código a partir de `status` e `stock_quantity`, não pelo modelo.
