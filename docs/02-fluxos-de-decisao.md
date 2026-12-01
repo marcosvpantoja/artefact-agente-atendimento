@@ -141,3 +141,21 @@ flowchart TD
 ```
 
 **Regras que este fluxo garante:** nenhuma regra respondida "de cabeça" pelo modelo; contas com dinheiro feitas no código; o agente não inventa serviço que o manual não menciona (D-30).
+
+## Fluxo 8 — Informar dados da loja (endereço, horário e contato)
+
+> Data e hora simuladas: **25/03/2026 às 10h** (quarta-feira) por padrão, alteráveis (D-20, D-35).
+
+```mermaid
+flowchart TD
+    A[Cliente pergunta endereço, horário ou contato] --> B[Responder o que foi perguntado com os dados do manual]
+    B --> C{Perguntou se está aberto, ou a conversa acontece fora do expediente?}
+    C -- dentro do expediente --> D[Informar que está aberto e até que horas]
+    C -- fora do expediente --> E[Informar que está fechado e quando volta a atender — manual 7.1]
+    C -- não se aplica --> F[Complementar em uma linha: endereço, horário e contato]
+    D & E & F --> Z[Perguntar se precisa de mais alguma coisa]
+```
+
+**Dados usados:** Rua 14 de Maio, 3200 — Centro, Campo Grande/MS, CEP 79202-333; segunda a sexta 9h–18h, sábado 9h–13h, domingo e feriados fechado; telefone (67) 3341-4444; WhatsApp (67) 3321-4500; e-mail contato@emporiodamusica.com.br.
+
+**Limites conhecidos:** o manual não lista feriados; o agente só considera o dia da semana.
