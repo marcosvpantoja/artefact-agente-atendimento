@@ -179,3 +179,16 @@ flowchart TD
 ```
 
 **Regras que este fluxo garante:** nada é gravado sem o cliente confirmar o resumo; o registro guarda só o necessário (nome, pedido, problema, data e hora simuladas); em produção, o arquivo local seria trocado pela integração com o sistema de atendimento.
+
+## Fluxo 10 — Recusar educadamente assunto fora do escopo
+
+```mermaid
+flowchart TD
+    A[Cliente pede algo] --> B{Tipo de pedido}
+    B -- acessório: cordas, palhetas, cabos, cases, pedais, amplificadores --> C[Dizer que a loja trabalha só com instrumentos + a equipe indica uma loja parceira pelo WhatsApp]
+    B -- assunto sem relação com a loja --> D[Dizer com gentileza que não é a sua área]
+    B -- dentro do escopo --> E[Seguir o fluxo do caso de uso]
+    C & D --> F[Oferecer o que pode fazer: ajudar a escolher um instrumento, consultar pedido ou tirar dúvida sobre a loja]
+```
+
+**Regras que este fluxo garante:** o agente nunca cita lojas parceiras por nome (os dados não trazem nenhuma); a recusa sempre termina oferecendo algo útil dentro do escopo.
