@@ -40,3 +40,19 @@ flowchart TD
 ```
 
 **Regras que este fluxo garante:** o agente nunca inventa um teto de preço que o cliente não disse (falha vista no protótipo); o parcelamento mostrado segue o manual (até 3x sem mínimo; 4x–6x com parcela mínima de R$ 80; 7x–12x com parcela mínima de R$ 100) e é calculado no código.
+
+## Fluxo 3 — Comparar dois produtos
+
+```mermaid
+flowchart TD
+    A[Cliente pede para comparar dois produtos] --> B{Os dois produtos foram identificados?}
+    B -- algum vago --> C[Mostrar até 5 opções do produto vago e perguntar qual] --> B
+    B -- algum não existe --> D[Dizer qual não foi encontrado e oferecer buscar alternativas]
+    B -- os dois --> E{Mesma categoria?}
+    E -- sim --> F[Comparar preço final, disponibilidade e especificações em comum]
+    E -- não --> G[Comparar só o que é comum: preço, disponibilidade e nível indicado + uma frase sobre a diferença entre os instrumentos]
+    F & G --> H[Orientar por perfil: para quem está começando X, para quem já toca Y — só com base na descrição do catálogo]
+    H & D --> Z[Perguntar se precisa de mais alguma coisa]
+```
+
+**Regras que este fluxo garante:** a situação de cada produto (esgotado, descontinuado, em breve) segue o fluxo 1; o agente não elege um "melhor" absoluto nem usa opinião que não está no catálogo.
