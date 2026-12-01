@@ -125,3 +125,19 @@ flowchart TD
 ```
 
 **Regras que este fluxo garante:** a data de recebimento é a previsão de entrega, e o agente diz isso ao cliente; cada prazo conta da data que o manual define (7 dias do recebimento, 30 dias da compra, 90 dias do recebimento); as condições de item sem uso, na embalagem e não personalizado são sempre listadas, porque os dados não marcam itens personalizados ou "venda final"; o agente não registra a devolução, só verifica e orienta (D-05).
+
+## Fluxo 7 — Tirar dúvida sobre pagamento, frete, troca e garantia
+
+> O manual inteiro (seções 1 a 6, 8 a 10) vai para o modelo em toda conversa; a seção 7 (diretrizes do assistente) vira instrução interna do agente e não é citada ao cliente.
+
+```mermaid
+flowchart TD
+    A[Cliente pergunta sobre uma regra da loja] --> B{O manual cobre a pergunta?}
+    B -- sim --> C{A resposta depende de número?}
+    C -- sim, ex.: parcelas, frete, desconto --> D[Calcular no código com a regra do manual e responder]
+    C -- não --> E[Responder com base no trecho do manual, citando a regra em linguagem simples]
+    B -- não --> F[Dizer que o manual não cobre e orientar contato com a equipe]
+    D & E & F --> Z[Perguntar se precisa de mais alguma coisa]
+```
+
+**Regras que este fluxo garante:** nenhuma regra respondida "de cabeça" pelo modelo; contas com dinheiro feitas no código; o agente não inventa serviço que o manual não menciona (D-30).
