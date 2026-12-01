@@ -56,3 +56,24 @@ flowchart TD
 ```
 
 **Regras que este fluxo garante:** a situação de cada produto (esgotado, descontinuado, em breve) segue o fluxo 1; o agente não elege um "melhor" absoluto nem usa opinião que não está no catálogo.
+
+## Fluxo 4 — Consultar status e rastreio do pedido
+
+> Data simulada do agente ("hoje"): **25/03/2026** por padrão, alterável com `--hoje` (D-20, D-23).
+
+```mermaid
+flowchart TD
+    A[Cliente pergunta pelo pedido] --> B[Confirmar identidade — fluxo 5]
+    B -- não confirmada --> X[Mensagem genérica; após 3 tentativas, orientar contato com a equipe]
+    B -- confirmada --> C{Situação do pedido}
+    C -- aguardando pagamento --> D[Explicar que falta confirmar o pagamento e como concluir]
+    C -- confirmado --> E[Explicar que está em separação e ainda sem rastreio]
+    C -- enviado --> F{Previsão de entrega já passou?}
+    F -- não --> G[Código de rastreio + previsão de entrega]
+    F -- sim --> H[Avisar o atraso + código de rastreio + orientar contato com a equipe]
+    C -- entregue --> I[Informar a data de entrega e oferecer ajuda com troca ou garantia — fluxo 6]
+    C -- cancelado --> J[Motivo em linguagem simples + próximo passo: refazer o pedido ou falar com a equipe]
+    D & E & G & H & I & J & X --> Z[Perguntar se precisa de mais alguma coisa]
+```
+
+**Regras que este fluxo garante:** nenhum dado do pedido antes da identidade confirmada; atraso calculado no código com a data simulada; o motivo do cancelamento vem do campo de observações do pedido, reescrito em linguagem simples.
