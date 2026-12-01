@@ -98,3 +98,31 @@ flowchart TD
 ```
 
 **Regras que este fluxo garante:** a mesma resposta para "pedido não existe" e "dado não confere"; o contador e o bloqueio ficam no código, não dependem do modelo; telefone conferido pelos últimos 8 dígitos (aceita formatos diferentes).
+
+## Fluxo 6 — Verificar se pode devolver
+
+> Caso não trivial: cruza o pedido real com três regras do manual (seções 4.1, 4.2, 4.3 e 8.1). Datas calculadas no código com a data simulada.
+
+```mermaid
+flowchart TD
+    A[Cliente quer devolver ou trocar] --> B[Confirmar identidade — fluxo 5]
+    B -- confirmada --> C{Situação do pedido}
+    C -- cancelado --> C1[Explicar que o pedido foi cancelado, não há o que devolver]
+    C -- ainda não entregue --> C2[Explicar que o prazo conta do recebimento; antes do envio pode pedir cancelamento à equipe]
+    C -- entregue --> D{Cliente disse o motivo?}
+    D -- não --> D1[Perguntar: desistiu, veio com defeito ou quer outro modelo?] --> D
+    D -- desistiu --> E{Até 7 dias do recebimento?}
+    E -- sim --> E1[Pode devolver: condições + reembolso em até 10 dias úteis + frete por conta da loja]
+    E -- não --> E2[Prazo de arrependimento encerrado; se houver defeito, ver as regras de defeito]
+    D -- outro modelo --> F{Até 7 dias do recebimento?}
+    F -- sim --> F1[Pode trocar se houver o modelo desejado; diferença de valor cobrada ou devolvida]
+    F -- não --> E2
+    D -- defeito --> G{Até 30 dias da compra?}
+    G -- sim --> G1[Troca por defeito direto com a loja]
+    G -- não --> H{Até 90 dias do recebimento?}
+    H -- sim --> H1[Garantia legal: acionar o fabricante; a loja pode intermediar]
+    H -- não --> H2[Garantia do fabricante conforme certificado; orientar contato com a equipe]
+    E1 & F1 & G1 & H1 & H2 & E2 & C1 & C2 --> Z[Orientar contato com a equipe para concluir e perguntar se precisa de mais alguma coisa]
+```
+
+**Regras que este fluxo garante:** a data de recebimento é a previsão de entrega, e o agente diz isso ao cliente; cada prazo conta da data que o manual define (7 dias do recebimento, 30 dias da compra, 90 dias do recebimento); as condições de item sem uso, na embalagem e não personalizado são sempre listadas, porque os dados não marcam itens personalizados ou "venda final"; o agente não registra a devolução, só verifica e orienta (D-05).
