@@ -77,3 +77,24 @@ flowchart TD
 ```
 
 **Regras que este fluxo garante:** nenhum dado do pedido antes da identidade confirmada; atraso calculado no código com a data simulada; o motivo do cancelamento vem do campo de observações do pedido, reescrito em linguagem simples.
+
+## Fluxo 5 — Confirmar identidade do cliente
+
+> Roda antes de qualquer dado de pedido (fluxos 4 e 6). Estado guardado no código, por conversa: cliente confirmado e número de tentativas erradas.
+
+```mermaid
+flowchart TD
+    A[Cliente pede dado de um pedido] --> B{Conversa bloqueada por 3 tentativas erradas?}
+    B -- sim --> X[Não consultar; orientar contato com a equipe]
+    B -- não --> C{Já existe cliente confirmado nesta conversa?}
+    C -- sim, e o pedido é dele --> OK[Identidade confirmada: seguir para o fluxo de origem]
+    C -- não, ou pedido de outro cadastro --> D[Pedir número do pedido + e-mail ou telefone do cadastro]
+    D --> E{Pedido existe e o dado confere?}
+    E -- sim --> F[Guardar cliente confirmado e zerar tentativas] --> OK
+    E -- não --> G[Somar 1 tentativa]
+    G --> H{Chegou a 3?}
+    H -- não --> I[Mensagem genérica: não consegui localizar com esses dados, sem dizer qual dado falhou] --> D
+    H -- sim --> J[Bloquear consultas de pedido na conversa] --> X
+```
+
+**Regras que este fluxo garante:** a mesma resposta para "pedido não existe" e "dado não confere"; o contador e o bloqueio ficam no código, não dependem do modelo; telefone conferido pelos últimos 8 dígitos (aceita formatos diferentes).
