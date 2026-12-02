@@ -63,7 +63,7 @@ T = {
 # ------------------------------------------------------------------ chat
 
 def respond(message: str, history: list, session: dict):
-    lang, now_value, show_tools = session["lang"], session["now"], session["tools"]
+    lang, now_value = session["lang"], session["now"]
     t = T[lang]
     message = (message or "").strip()
     if not message:
@@ -95,7 +95,7 @@ def respond(message: str, history: list, session: dict):
     if any(n["kind"] == "error" for n in found):
         yield "", history + status, session  # no error text inside Téo's bubble
         return
-    if show_tools and calls:  # status-line pattern, on top of Téo's reply (D-62)
+    if calls:  # status-line pattern, on top of Téo's reply; shown or hidden by the settings switch (D-62)
         history.append({"role": "assistant", "content": notices.tools_line(calls, lang)})
     # One message at a time, with "typing…" in between, like a person on WhatsApp (D-55).
     for i, part in enumerate(answers):
@@ -244,6 +244,8 @@ html, body, gradio-app, .gradio-container { background: var(--teo-bg) !important
 #chat .message.bot .teo-notice--wait .teo-notice__icon { color: var(--teo-muted) !important; }
 #chat .message.bot .teo-notice--tools .teo-notice__icon { color: var(--teo-muted) !important; }
 #chat .bot-row:has(.teo-notice--tools) + .bot-row { margin-top: var(--teo-space-2) !important; }
+body:not(.teo-show-tools) #chat .bot-row:has(.teo-notice--tools) { display: none !important; }
+body:not(.teo-show-tools) #chat .bot-row:has(.teo-notice--tools) + .bot-row { margin-top: var(--teo-gap-turn) !important; }
 #chat .message.bot .teo-notice--error .teo-notice__icon, #chat .message.bot .teo-notice--error .teo-notice__text { color: var(--teo-danger) !important; }
 #chat .message-row + .bot-row:has(.teo-notice), #chat .bot-row:has(.teo-notice) + .message-row { margin-top: var(--teo-gap-turn) !important; }
 #chat .bot-row:has(.teo-notice) + .bot-row .avatar-container { visibility: visible !important; }
@@ -340,6 +342,9 @@ ICON_CSS = f"""
 
 # Theme and panel run in the browser only (no server round trip). The choice is kept per viewer.
 TOGGLE_PANEL = "() => { document.getElementById('settings').classList.toggle('open'); }"
+# The tool lines are always in the chat; the switch only shows or hides them, so turning it on
+# mid-conversation also reveals the tools of the earlier replies.
+SHOW_TOOLS = "(on, s) => { document.body.classList.toggle('teo-show-tools', !!on); return [on, s]; }"
 CLOSE_PANEL = "() => { document.getElementById('settings').classList.remove('open'); }"
 SET_THEME = """(on) => { document.body.classList.toggle('dark', !!on);
   try { localStorage.setItem('teo-theme', on ? 'dark' : 'light'); } catch (e) {} }"""
@@ -390,7 +395,7 @@ with gr.Blocks(title="Téo · Empório da Música", fill_height=True, fill_width
     demo.load(from_link, None, [session, chat, box, tools_cb, dark_cb, restart_btn,
                                 title_html, tools_info, dark_info, restart_info])
     gear.click(None, None, None, js=TOGGLE_PANEL)
-    tools_cb.change(set_tools, [tools_cb, session], session)
+    tools_cb.change(set_tools, [tools_cb, session], session, js=SHOW_TOOLS)
     dark_cb.input(None, dark_cb, None, js=SET_THEME)
     restart_btn.click(restart, session, [session, chat]).then(None, None, None, js=CLOSE_PANEL)
     demo.load(None, None, dark_cb, js=INIT_THEME)
