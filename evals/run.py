@@ -14,7 +14,7 @@ from pathlib import Path
 from langgraph.checkpoint.memory import InMemorySaver
 
 from emporio import clock, complaints
-from emporio.graph import MODEL, PROVIDER, Teo, build
+from emporio.graph import MODEL, PROVIDER, Teo, active_model, build
 from emporio.store import _norm
 
 from .scenarios import SCENARIOS
@@ -120,6 +120,9 @@ def main() -> None:
               f"acerto total: **{total}/{runs}**\n",
               "| # | Caso de uso | Agora simulado | Rodadas que passaram |", "|---|---|---|---|", *rows,
               "\n## Checagens que falharam\n", *(details or ["Nenhuma."])]
+    if active_model() != MODEL:
+        report.append(f"\nAtenção: a cota diária de `{MODEL}` acabou durante a avaliação; parte das conversas usou o "
+                      f"modelo reserva `{active_model()}`.")
     if rate_limited:
         report.append(f"\nConversas refeitas por limite de uso da API (não contam como falha do agente): {rate_limited}")
     (OUT / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")

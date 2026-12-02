@@ -37,6 +37,14 @@ DEFAULT_MODELS = {"ollama": "qwen2.5:7b", "openrouter": "qwen/qwen-2.5-7b-instru
 API_KEYS = {"openrouter": "OPENROUTER_API_KEY", "gemini": "GEMINI_API_KEY"}
 BASE_URLS = {"openrouter": OPENROUTER_URL}
 MODEL = os.environ.get("EMPORIO_MODEL", DEFAULT_MODELS.get(PROVIDER, "qwen2.5:7b"))
+# D-59: when the free daily quota of the main model runs out, switch to a reserve model with its
+# own quota instead of failing the customer. Empty EMPORIO_FALLBACK_MODEL disables it.
+FALLBACK_MODEL = os.environ.get("EMPORIO_FALLBACK_MODEL", {"gemini": "gemini-3.1-flash-lite"}.get(PROVIDER, ""))
+ACTIVE = {"model": MODEL}
+
+
+def active_model() -> str:
+    return ACTIVE["model"]
 NUM_CTX = 16384  # the full manual (~4.5k tokens) + history must fit; Ollama's default would truncate it
 
 WEEKDAYS = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
@@ -361,7 +369,7 @@ def llm():
         key = os.environ.get("GEMINI_API_KEY")
         if not key:
             raise RuntimeError("EMPORIO_PROVIDER=gemini requires GEMINI_API_KEY (in the environment or .env)")
-        return ChatGoogleGenerativeAI(model=MODEL, google_api_key=key, temperature=0, timeout=60,
+        return ChatGoogleGenerativeAI(model=ACTIVE["model"], google_api_key=key, temperature=0, timeout=60,
                                       max_retries=3).bind_tools(TOOLS)
     if PROVIDER in API_KEYS:
         from langchain_openai import ChatOpenAI  # optional dependency, only for hosted models
@@ -392,7 +400,18 @@ def ask_model(msgs: list[AnyMessage]) -> AIMessage:
             reply = llm().invoke(msgs)
             break
         except Exception as e:  # noqa: BLE001 - only rate limits are retried here
-            if "RateLimit" not in type(e).__name__ or wait == 30:
+            if "RateLimit" not in type(e).__name__:
+                raise
+            if "PerDay" in str(e) and FALLBACK_MODEL and ACTIVE["model"] != FALLBACK_MODEL:
+                print(f"[téo] cota diária de {ACTIVE['model']} esgotada; usando {FALLBACK_MODEL}", flush=True)
+                ACTIVE["model"] = FALLBACK_MODEL
+                try:
+                    reply = llm().invoke(msgs)
+                    break
+                except Exception as e2:  # noqa: BLE001
+                    if "RateLimit" not in type(e2).__name__:
+                        raise
+            if wait == 30:
                 raise
     if not reply.tool_calls and not isinstance(reply.content, str):
         reply = reply.model_copy(update={"content": reply.text})
