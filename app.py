@@ -10,6 +10,7 @@ Each browser tab is its own conversation; reloading the page starts a new one.
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import threading
@@ -39,21 +40,21 @@ T = {
               "show_tools": "Mostrar consultas do Téo",
               "show_tools_info": "Mostra, acima de cada resposta, o que ele consultou na loja: produtos, pedidos ou regras.",
               "dark": "Tema escuro", "dark_info": "Fundo escuro na tela. A escolha fica salva neste navegador.",
-              "restart": "↺  Nova conversa", "restart_info": "Apaga esta conversa e começa outra do zero.",
+              "restart": "Nova conversa", "restart_info": "Apaga esta conversa e começa outra do zero.",
               "limit": "Esta conversa chegou ao limite da demonstração. Recarregue a página para começar outra.",
               "empty": "Oi! Eu sou o Téo, da Empório da Música. Pergunte sobre um instrumento, um pedido ou as regras da loja."},
     "en": {"placeholder": "Type your message…", "typing": TYPING, "tools_title": "Tools used", "settings": "Settings",
            "show_tools": "Show what Téo checks",
            "show_tools_info": "Shows, above each reply, what he checked in the store: products, orders or rules.",
            "dark": "Dark theme", "dark_info": "Dark background. Your choice is saved in this browser.",
-           "restart": "↺  New conversation", "restart_info": "Clears this conversation and starts a new one.",
+           "restart": "New conversation", "restart_info": "Clears this conversation and starts a new one.",
            "limit": "This conversation reached the demo limit. Reload the page to start another one.",
            "empty": "Hi! I'm Téo, from Empório da Música. Ask about an instrument, an order or the store rules."},
     "es": {"placeholder": "Escribe tu mensaje…", "typing": TYPING, "tools_title": "Herramientas consultadas",
            "settings": "Configuración", "show_tools": "Mostrar consultas de Téo",
            "show_tools_info": "Muestra, encima de cada respuesta, lo que consultó en la tienda: productos, pedidos o reglas.",
            "dark": "Tema oscuro", "dark_info": "Fondo oscuro. La elección queda guardada en este navegador.",
-           "restart": "↺  Nueva conversación", "restart_info": "Borra esta conversación y empieza otra desde cero.",
+           "restart": "Nueva conversación", "restart_info": "Borra esta conversación y empieza otra desde cero.",
            "limit": "Esta conversación llegó al límite de la demo. Recarga la página para empezar otra.",
            "empty": "¡Hola! Soy Téo, de Empório da Música. Pregunta por un instrumento, un pedido o las reglas de la tienda."},
 }
@@ -314,6 +315,29 @@ html, body { overflow: hidden !important; height: 100% !important; }
 *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
 #page { box-sizing: border-box !important; }
 """
+# Settings icons drawn as SVG masks (painted with currentColor): same size, centered, fixed gap.
+def _svg_mask(paths: str) -> str:
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" '
+           f'stroke-linecap="round" stroke-linejoin="round">{paths}</svg>')
+    return "url(data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode() + ")"
+
+
+GEAR_ICON = _svg_mask('<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73'
+                      'l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38'
+                      'a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18'
+                      'a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08'
+                      'a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08'
+                      'a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>')
+RESTART_ICON = _svg_mask('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>')
+ICON_CSS = f"""
+#gear {{ display: grid !important; place-items: center !important; font-size: 0 !important; }}
+#gear::before {{ content: ""; width: 20px; height: 20px; background: currentColor;
+  -webkit-mask: {GEAR_ICON} center / contain no-repeat; mask: {GEAR_ICON} center / contain no-repeat; }}
+#restart {{ display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: var(--teo-space-2) !important; }}
+#restart::before {{ content: ""; flex: none; width: 16px; height: 16px; background: currentColor;
+  -webkit-mask: {RESTART_ICON} center / contain no-repeat; mask: {RESTART_ICON} center / contain no-repeat; }}
+"""
+
 # Theme and panel run in the browser only (no server round trip). The choice is kept per viewer.
 TOGGLE_PANEL = "() => { document.getElementById('settings').classList.toggle('open'); }"
 CLOSE_PANEL = "() => { document.getElementById('settings').classList.remove('open'); }"
@@ -325,7 +349,7 @@ INIT_THEME = """() => { let saved = null; try { saved = localStorage.getItem('te
   const g = document.getElementById('gear'); if (g) { g.setAttribute('aria-label', 'Configurações'); g.title = 'Configurações'; }
   return dark; }"""
 
-CSS = (DS / "tokens.css").read_text(encoding="utf-8") + (DS / "components.css").read_text(encoding="utf-8") + GRADIO_MAP
+CSS = (DS / "tokens.css").read_text(encoding="utf-8") + (DS / "components.css").read_text(encoding="utf-8") + GRADIO_MAP + ICON_CSS
 
 THEME = gr.themes.Base(
     primary_hue=gr.themes.Color(c50="#FBF1EC", c100="#F4DCD1", c200="#E9B8A3", c300="#DB8E70", c400="#C9653F",
@@ -341,7 +365,7 @@ THEME = gr.themes.Base(
 with gr.Blocks(title="Téo · Empório da Música", fill_height=True, fill_width=True) as demo:
     session = gr.State(new_session)
     # Settings (D-62): a gear outside the message box opens a small panel.
-    gear = gr.Button("⚙", elem_id="gear", size="sm")  # aria-label set in the browser (INIT_THEME)
+    gear = gr.Button("", elem_id="gear", size="sm")  # aria-label set in the browser (INIT_THEME)
     with gr.Column(elem_id="settings"):
         t0 = T["pt-BR"]
         title_html = gr.HTML(settings_title(t0), elem_classes="set-title")
