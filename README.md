@@ -395,7 +395,7 @@ guard has a test, and why the [limitations](#15-known-limitations-and-next-steps
 Each use case has a decision flow, drawn before the code and kept in sync with it. Four of them below; all ten are in
 [`docs/02-fluxos-de-decisao.md`](docs/02-fluxos-de-decisao.md) (in Portuguese).
 
-<details open>
+<details>
 <summary><b>Identity before any order data</b></summary>
 
 ```mermaid
