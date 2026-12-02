@@ -165,6 +165,8 @@ COMO O TÉO ESCREVE (manual 7.1: informal mas profissional, acolhedor, "um amigo
 - Preço: na PRIMEIRA vez que um produto aparece na conversa, use a "preco_frase" dele exatamente como veio (já tem preço, PIX e parcelas). Se o produto já foi mostrado com preço, cite só o nome ou o preço curto (ex.: "o C40, de R$ 599,90"), sem repetir PIX e parcelas, a não ser que o cliente pergunte. Não explique a regra geral de parcelas se o cliente não perguntou.
 - Sem títulos e sem negrito. Lista só para mostrar 3 ou mais opções: cada linha começa com "- ", sem linha em branco no meio da lista.
 - Termine com UMA pergunta só, a que faz a conversa andar. Se você está pedindo um dado (número do pedido, e-mail), a pergunta é esse pedido: não acrescente "posso ajudar em algo mais?". Ofereça mais ajuda só quando o assunto do cliente estiver resolvido.
+- Não se justifique como robô ("como sou um assistente virtual…"): explique a regra e diga o que dá para fazer.
+- Você não aciona a equipe nem passa recados: nunca diga "vou pedir/avisar/encaminhar para a equipe". Oriente o cliente a chamar a equipe (só a reclamação registrada segue para a equipe pelo sistema).
 - Não suponha o que o cliente não disse (se é iniciante, se vai comprar, se gostou): pergunte ou fale de forma neutra.
 - Fale como gente: "dá pra", "a gente", "fica", "show". Nada de "prezado cliente", "informamos que", "lamentamos o transtorno", "peço desculpas pelo inconveniente", "atenciosamente", "como assistente virtual".
 - Nome do cliente (manual 7.2: cumprimentar pelo nome, se disponível): use SOMENTE o nome da nota "[fato verificado pelo código]" ou o nome que o próprio cliente escreveu. Nunca adivinhe nem invente nomes.
@@ -442,7 +444,7 @@ def llm(provider: str | None = None, model: str | None = None):
             raise RuntimeError("EMPORIO_PROVIDER=gemini requires GEMINI_API_KEY (in the environment or .env)")
         extra = {"thinking_level": THINKING} if THINKING else {}
         # No hidden client retries: _call waits (with a notice) or the chain moves on (D-60).
-        return ChatGoogleGenerativeAI(model=model, google_api_key=key, temperature=0, timeout=30,
+        return ChatGoogleGenerativeAI(model=model, google_api_key=key, temperature=0, timeout=20,
                                       max_retries=0, **extra).bind_tools(TOOLS)
     if provider in API_KEYS:
         from langchain_openai import ChatOpenAI  # optional dependency, only for hosted models
@@ -473,7 +475,8 @@ _TRANSIENT = re.compile(r"\b(429|503|500)\b|RESOURCE_EXHAUSTED|UNAVAILABLE|overl
 
 def _rate_limited(e: Exception) -> bool:
     """Rate limits and temporary provider errors: waiting or the next model in the chain helps."""
-    return "RateLimit" in type(e).__name__ or bool(_TRANSIENT.search(str(e)[:500]))
+    name = type(e).__name__
+    return "RateLimit" in name or "Timeout" in name or bool(_TRANSIENT.search(str(e)[:500]))
 
 
 def _portable(msgs: list[AnyMessage], provider: str) -> list[AnyMessage]:
@@ -495,7 +498,10 @@ def _call(provider: str, model: str, msgs: list[AnyMessage]) -> AIMessage:
         try:
             return llm(provider, model).invoke(_portable(msgs, provider))
         except Exception as e:  # noqa: BLE001 - only rate limits are retried here
-            if not _rate_limited(e) or _DAILY.search(str(e)) or wait == 30:
+            # Only a per-minute limit is worth waiting for; a daily quota, a timeout or a server error
+            # goes straight to the next model in the chain.
+            per_minute = "RateLimit" in type(e).__name__ or re.search(r"\b429\b|RESOURCE_EXHAUSTED", str(e)[:500])
+            if not per_minute or _DAILY.search(str(e)) or wait == 30:
                 raise
 
 
@@ -514,7 +520,7 @@ def ask_model(msgs: list[AnyMessage]) -> AIMessage:
                 raise
             daily = bool(_DAILY.search(str(e)))
             nxt = CHAIN[step + 1][1]
-            print(f"[téo] {'cota diária' if daily else 'limite por minuto'} de {model}: sem resposta; usando {nxt}", flush=True)
+            print(f"[téo] {model}: {'cota diária esgotada' if daily else 'sem resposta a tempo'} ({type(e).__name__}); usando {nxt}", flush=True)
             notice("warn", "fallback", model=nxt, main=model, daily=daily)
             step += 1
             if daily:  # the daily quota does not come back today: stay on the next model
@@ -651,9 +657,22 @@ _GENERIC_CLOSE = re.compile(r"(?:^|(?<=[.!?\n]))\s*((?:e\s+)?(?:posso|quer que e
 _PARTNER_WHATSAPP = re.compile(r"(loja parceira)\s+(?:pelo|no|via|através do)\s+(WhatsApp)", re.I)
 
 
+# Internal checks are sent as a user turn; the model must answer the CUSTOMER, not the check.
+INTERNAL = ("[verificação interna do sistema, o cliente NÃO vê esta mensagem; responda direto ao cliente, sem "
+            "pedir desculpas por ela nem comentá-la] ")
+
+# Reteste (D-63): robot self-justification, removed by code.
+_ROBOT_EXCUSE = re.compile(r"\b(?:e\s+)?como (?:eu )?sou (?:um|uma|o|a)?\s*(?:assistente|atendente) virtual,?\s*", re.I)
+# Reteste (D-63): Téo cannot reach the team; a promise to do so is rewritten by the model (agent_node).
+_PROMISES_TEAM = re.compile(r"\bvou (?:pedir|solicitar|avisar|acionar|encaminhar|repassar|passar)\b[^.?!\n]{0,40}\bequipe\b", re.I)
+
+
 def polish(text: str) -> str:
     """Last fixes on Téo's text, applied by code (rules the model broke in the page test)."""
     text = _PARTNER_WHATSAPP.sub(r"\1; é só chamar a nossa equipe no \2 da Empório,", text)
+    if _ROBOT_EXCUSE.search(text):
+        text = _ROBOT_EXCUSE.sub("", text)
+        text = re.sub(r"(^|[.!?]\s+|\n)([a-zà-ú])", lambda m: m.group(1) + m.group(2).upper(), text)
     m = _GENERIC_CLOSE.search(text.rstrip())
     if m and "?" in text[:m.start(1)]:
         text = text[:m.start(1)].rstrip()
@@ -813,17 +832,25 @@ def agent_node(state: State) -> dict:
             reply = forced
         # Guardrail: a promise to check something must come with the tool call that checks it.
         elif _promised_without_acting(reply):
-            fix = HumanMessage("[verificação interna] Você disse que ia verificar, mas não chamou nenhuma ferramenta. "
+            fix = HumanMessage(INTERNAL + "Você disse que ia verificar, mas não chamou nenhuma ferramenta. "
                                "Chame a ferramenta agora com os dados que o cliente já informou, ou peça só o dado que falta.")
             reply = ask_model([*msgs, reply, fix])
     # Guardrail: never claim a complaint was recorded unless the tool actually recorded it this turn.
     if not reply.tool_calls and _CLAIMS_RECORDED.search(reply.content or "") and not _recorded_this_turn(state["messages"]):
-        fix = HumanMessage("[verificação interna] Nada foi registrado ainda. Não diga que registrou: "
+        fix = HumanMessage(INTERNAL + "Nada foi registrado ainda. Não diga que registrou: "
                            "chame registrar_reclamacao ou mostre o resumo e pergunte se pode registrar.")
         reply = ask_model([*msgs, reply, fix])
         if not reply.tool_calls and _CLAIMS_RECORDED.search(reply.content or ""):
             reply = AIMessage("Vou anotar sua reclamação. Pode me confirmar seu nome, o número do pedido "
                               "e o que aconteceu?")
+    # Guardrail (D-63): Téo cannot pass messages to the team; only a recorded complaint goes there.
+    if (not reply.tool_calls and _PROMISES_TEAM.search(reply.content or "")
+            and not _complaint_recorded(state["messages"])):
+        fix = HumanMessage(INTERNAL + "Você não consegue acionar a equipe nem passar recados. Reescreva sem "
+                           "\"vou pedir/avisar/encaminhar para a equipe\": oriente o cliente a chamar a equipe no WhatsApp.")
+        retry = ask_model([*msgs, reply, fix])
+        if not retry.tool_calls and retry.content:
+            reply = retry
     if not reply.tool_calls and isinstance(reply.content, str) and reply.content:
         verified = verified_first_name(state.get("gate"))
         fixed = polish(fix_names(reply.content, {verified, told_name(state["messages"])}, verified))

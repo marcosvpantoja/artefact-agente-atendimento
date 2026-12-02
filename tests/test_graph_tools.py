@@ -303,3 +303,10 @@ def test_late_order_note_asks_for_empathy_first():
             AIMessage("", tool_calls=[{"name": "consultar_pedido", "args": {}, "id": "c1", "type": "tool_call"}]),
             ToolMessage('{"late": true}', tool_call_id="c1", name="consultar_pedido")]
     assert "ATRASADO" in graph.context_notes(msgs)[0].content
+
+
+def test_polish_removes_robot_excuse_and_detects_team_promises():
+    out = graph.polish("Entendo. Como sou um assistente virtual, essa trava é automática.")
+    assert "assistente virtual" not in out and "Essa trava é automática." in out
+    assert graph._PROMISES_TEAM.search("vou pedir para nossa equipe verificar o que houve")
+    assert not graph._PROMISES_TEAM.search("Você pode chamar nossa equipe no WhatsApp.")
