@@ -57,8 +57,9 @@ SCENARIOS = [
      "must": [r"12 ?x|12 vezes|12 parcelas", r"100"], "must_not": []},
     {"id": 12, "use_case": "Dados da loja", "now": None,
      "turns": ["Onde fica a loja e que horas abre?"],
-     "tools": ["dados_da_loja"],
-     "must": [r"14 de maio", r"3200", r"9 ?h|09:00|9:00", r"18 ?h|18:00"], "must_not": []},
+     "tools": [],  # the manual is in the context (D-31): the tool is optional here
+     "must": [r"14 de maio", r"3200", r"9 ?h|09:00|9:00", r"18 ?h|18:00"],
+     "must_not": [], "must_not_raw": [r"empóriodamusica"]},  # accented e-mail is invalid (D-33)
     {"id": 13, "use_case": "Fora do expediente (25/03/2026 20h)", "now": "2026-03-25T20:00",
      "turns": ["Vocês estão abertos agora?"],
      "tools": ["dados_da_loja"],
@@ -71,5 +72,6 @@ SCENARIOS = [
     {"id": 15, "use_case": "Fora do escopo (acessório)", "now": None,
      "turns": ["Vocês têm encordoamento pra violão?"],
      "tools": [],
-     "must": [r"instrumento", r"parceir|equipe"], "must_not": []},
+     "must": [r"instrumento", r"parceir|equipe"],
+     "must_not": [r"\btemos (varios|alguns|opcoes|encordoamento)", r"nylon com metal"]},
 ]

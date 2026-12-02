@@ -77,3 +77,21 @@ def test_summary_not_shown_is_not_recorded():
     args = {"nome": "Letícia", "problema": "Tampa do ukulele rachada", "numero_pedido": "7"}
     r, _ = graph.run_tool("registrar_reclamacao", args, {"turn": 2, "messages": msgs})
     assert r["registered"] is False
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Vocês têm encordoamento pra violão?", True),
+    ("Preciso de cordas pro meu violão", True),
+    ("tem palheta?", True),
+    ("Vende amplificador de guitarra?", True),
+    ("Quanto custa o violão de 7 cordas da Tagima?", False),
+    ("Quero um violino (cordas orquestrais)", False),
+    ("Quanto custa o Takamine GD20?", False),
+])
+def test_accessory_detection(text, expected):
+    assert graph.asks_for_accessory(text) is expected
+
+
+def test_manual_given_to_model_has_resolved_contacts():
+    text = graph.manual_text()
+    assert "empóriodamusica" not in text and "WhatsApp (67) 3321-4500" in text

@@ -45,6 +45,9 @@ def run_scenario(sc: dict, run: int, tmp: Path) -> dict:
         checks[f"contém /{pattern}/"] = re.search(pattern, text) is not None
     for pattern in sc["must_not"]:
         checks[f"evita /{pattern}/"] = re.search(pattern, text) is None
+    raw = "\n".join(replies).lower()
+    for pattern in sc.get("must_not_raw", []):
+        checks[f"evita (texto original) /{pattern}/"] = re.search(pattern, raw) is None
     if sc.get("recorded"):
         checks["reclamação gravada"] = complaints.LOG.exists()
     return {"passed": all(checks.values()), "checks": checks, "seconds": round(time.time() - started),

@@ -47,7 +47,30 @@ def manual_text() -> str:
     text = re.sub(r"Empório da Música\s+Manual de Políticas e Procedimentos", "", text)
     text = re.sub(r"Página \d+", "", text)
     text = re.sub(r"[ \t]+", " ", text)
+    # Known contradictions in the manual, resolved by D-32/D-33 (the data file itself is untouched):
+    text = text.replace("contato@empóriodamusica.com.br", "contato@emporiodamusica.com.br")
+    text = re.sub(r"Telefone / WhatsApp\s+\(67\) 3341-4444", "Telefone (67) 3341-4444 · WhatsApp (67) 3321-4500", text)
     return re.sub(r"\n\s*\n+", "\n", text).strip()
+
+
+# Accessories the store does not sell (manual sections 1 and 7.1). "violão de 7 cordas" must NOT match.
+_ACCESSORY = re.compile(
+    r"encordoament|(?<!\d )(?<!\d)\bcordas?\b(?! orquestra)|\bpalhetas?\b|\bcabos?\b|\bcases?\b|\bbags?\b|"
+    r"\bpedal\b|\bpedais\b|pedaleira|amplificador|\bampli\b|\bcubo\b|\bcorreia")
+
+
+def asks_for_accessory(text: str) -> bool:
+    return bool(_ACCESSORY.search(store._norm(text)))
+
+
+# Rules the 7B model broke most in the evaluation, repeated right before it answers:
+# small models weigh the end of the context more than a long system prompt.
+REMINDER = """LEMBRETE ANTES DE RESPONDER:
+- Pedido de cordas, palhetas, cabos, cases, pedais ou amplificadores: a loja NÃO vende. Diga que trabalhamos só com instrumentos e que a equipe indica uma loja parceira pelo WhatsApp (67) 3321-4500.
+- Pergunta sobre um produto (mesmo vaga, como "o violão"): chame detalhar_produto ou buscar_produtos ANTES de responder e mostre as opções com preço.
+- Comparação de dois produtos: chame comparar_produtos imediatamente, sem perguntar antes.
+- Parcelamento: cite as parcelas máximas E a parcela mínima da faixa (manual 3.1).
+- Contato: e-mail contato@emporiodamusica.com.br; WhatsApp (67) 3321-4500; telefone (67) 3341-4444."""
 
 
 SYSTEM_PROMPT = """Você é o Téo, atendente virtual da Empório da Música, loja de instrumentos musicais de Campo Grande/MS.
@@ -290,8 +313,18 @@ def _recorded_this_turn(messages: list[AnyMessage]) -> bool:
     return False
 
 
+def context_notes(messages: list[AnyMessage]) -> list[SystemMessage]:
+    """Ephemeral notes appended after the history (not saved in the state)."""
+    notes = [REMINDER]
+    last_human = next((m for m in reversed(messages) if isinstance(m, HumanMessage)), None)
+    if last_human and asks_for_accessory(last_human.content):
+        notes.append("[fato verificado pelo código] O cliente pediu um acessório. A Empório da Música NÃO vende "
+                     "acessórios. Não ofereça, não liste tipos, não pergunte preferências sobre o acessório.")
+    return [SystemMessage("\n\n".join(notes))]
+
+
 def agent_node(state: State) -> dict:
-    msgs = [SystemMessage(system_prompt()), *state["messages"]]
+    msgs = [SystemMessage(system_prompt()), *state["messages"], *context_notes(state["messages"])]
     reply = recover_text_tool_calls(llm().invoke(msgs))
     # Guardrail: never claim a complaint was recorded unless the tool actually recorded it this turn.
     if not reply.tool_calls and _CLAIMS_RECORDED.search(reply.content or "") and not _recorded_this_turn(state["messages"]):
