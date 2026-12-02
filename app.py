@@ -175,6 +175,12 @@ html, body, gradio-app, .gradio-container { background: var(--teo-bg) !important
 #composer .submit-button { background: var(--teo-accent) !important; color: var(--teo-on-accent) !important; border-radius: 50% !important;
   width: 40px !important; height: 40px !important; min-width: 40px !important; padding: 0 !important; }
 footer, .built-with, .show-api { display: none !important; }
+
+/* No visible scrollbars (D-56): the page fits the screen and the chat still scrolls by wheel, touch or keys. */
+html, body { overflow: hidden !important; height: 100% !important; }
+* { scrollbar-width: none !important; }
+*::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+#page { box-sizing: border-box !important; }
 """
 CSS = (DS / "tokens.css").read_text(encoding="utf-8") + (DS / "components.css").read_text(encoding="utf-8") + GRADIO_MAP
 
