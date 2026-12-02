@@ -131,6 +131,13 @@ html, body, gradio-app, .gradio-container { background: var(--teo-bg) !important
 #chat .message.bot * { color: var(--teo-fg) !important; background: transparent !important; }
 #chat .message.user * { color: var(--teo-on-accent) !important; background: transparent !important; }
 #chat .message p { margin: 0 !important; }
+/* typing dots (.teo-typing): exempt from the transparent reset above */
+#chat .message.bot .teo-typing { display: inline-flex !important; gap: 4px !important; align-items: center !important; height: 1.45em !important; }
+#chat .message.bot .teo-typing i { display: block !important; width: 6px !important; height: 6px !important; border-radius: 50% !important;
+  background: var(--teo-muted) !important; animation: teo-dot 1.2s infinite ease-in-out !important; }
+#chat .message.bot .teo-typing i:nth-child(2) { animation-delay: .15s !important; }
+#chat .message.bot .teo-typing i:nth-child(3) { animation-delay: .3s !important; }
+@media (prefers-reduced-motion: reduce) { #chat .message.bot .teo-typing i { animation: none !important; opacity: .6; } }
 #chat .message ul, #chat .message ol { margin: var(--teo-space-1) 0 0 !important; }
 
 /* run rhythm (.teo-run): 4px inside a run, 16px when the author changes */
