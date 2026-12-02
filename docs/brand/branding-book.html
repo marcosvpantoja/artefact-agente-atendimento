@@ -1,0 +1,262 @@
+<title>Empório da Música · Brand Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: uma coluna editorial estreita; cada seção é uma "faixa" separada por fio fino, como encarte de disco. */
+:root {
+  --terra: #9C3D22;      /* terra vermelha de Campo Grande: destaques, botões */
+  --ipe: #E8A317;        /* ipê amarelo: detalhes, nunca texto sobre areia */
+  --madeira: #3B2A20;    /* madeira escura: texto e títulos */
+  --areia: #F5EEE3;      /* fundo */
+  --bg: var(--areia);
+  --fg: var(--madeira);
+  --muted: #7A6656;
+  --line: #E2D6C5;
+  --surface: #FBF7F1;
+  --accent: var(--terra);
+  --on-accent: #F5EEE3;
+  --bubble-teo: #FFFFFF;
+  --bubble-cli: #EADFCF;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1E1611; --fg: #F2E9DC; --muted: #B5A08C; --line: #3A2C22; --surface: #2A1F18;
+    --accent: #D2693F; --on-accent: #1E1611; --bubble-teo: #2F241C; --bubble-cli: #46332A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1E1611; --fg: #F2E9DC; --muted: #B5A08C; --line: #3A2C22; --surface: #2A1F18;
+  --accent: #D2693F; --on-accent: #1E1611; --bubble-teo: #2F241C; --bubble-cli: #46332A;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--text); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 48px 72px; display: grid; gap: 0; }
+section { padding-block: 44px; border-top: 1px solid var(--line); display: grid; gap: 20px; }
+section:first-of-type { border-top: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; font-weight: 600; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.15; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.note { font-size: .85rem; color: var(--muted); }
+
+/* capa */
+.cover { display: grid; gap: 18px; padding-block: 24px 44px; }
+.cover-logo { width: min(100%, 560px); height: auto; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cover-logo { content: url("logos/emporio-logo-madeira.svg"); border-radius: 8px; } }
+:root[data-theme="dark"] .cover-logo { content: url("logos/emporio-logo-madeira.svg"); border-radius: 8px; }
+.wordmark { font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 9vw, 5rem); line-height: .95; letter-spacing: -.02em; }
+.wordmark em { font-style: italic; font-weight: 400; color: var(--accent); }
+.slogan { font-family: var(--display); font-size: clamp(1.1rem, 3vw, 1.4rem); font-style: italic; color: var(--muted); }
+.disclaimer { border-left: 3px solid var(--ipe); padding: 10px 14px; background: var(--surface); font-size: .9rem; max-width: 65ch; }
+
+/* essência */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.fact { display: grid; gap: 4px; }
+.fact b { font-family: var(--display); font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.trait { display: grid; gap: 6px; }
+.trait h3::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--ipe); margin-right: 8px; vertical-align: middle; }
+
+/* logo */
+.logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.logo-tile img { width: 100%; height: auto; max-height: 150px; object-fit: contain; }
+.logo-tile { min-height: 150px; display: grid; place-items: center; padding: 24px; border-radius: 6px; text-align: center; }
+.logo-tile .wm { font-family: var(--display); font-weight: 800; font-size: 1.7rem; line-height: 1; }
+.logo-tile .wm em { font-style: italic; font-weight: 400; }
+.logo-tile small { display: block; margin-top: 8px; font-family: var(--display); font-style: italic; font-size: .9rem; opacity: .8; }
+.t-areia { background: #F5EEE3; color: #3B2A20; border: 1px solid var(--line); }
+.t-areia .wm em { color: #9C3D22; }
+.t-madeira { background: #3B2A20; color: #F5EEE3; }
+.t-madeira .wm em { color: #E8A317; }
+.t-terra { background: #9C3D22; color: #F5EEE3; }
+.t-terra .wm em { color: #F5EEE3; }
+
+/* cores */
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.swatch { display: grid; grid-template-rows: 110px auto; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.swatch .chip { display: flex; align-items: flex-end; padding: 10px 12px; font-family: var(--display); font-weight: 600; }
+.swatch .meta { padding: 12px; display: grid; gap: 4px; font-size: .88rem; }
+.swatch code { font-family: var(--mono); font-size: .85rem; }
+.ratio { display: flex; height: 14px; border-radius: 3px; overflow: hidden; }
+.ratio span { display: block; }
+
+/* tipografia */
+.type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.specimen { display: grid; gap: 8px; }
+.specimen .big { font-size: 3.4rem; line-height: 1; }
+.scale { display: grid; gap: 10px; }
+.scale div { display: grid; grid-template-columns: 70px 1fr; gap: 12px; align-items: baseline; }
+.scale span:first-child { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+
+/* Téo */
+.teo { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
+.avatar { width: 96px; height: 96px; border-radius: 50%; background: #9C3D22; color: #F5EEE3; display: grid; place-items: center; font-family: var(--display); font-weight: 600; font-size: 3.2rem; line-height: 1; }
+.avatar-img { width: 120px; height: 120px; }
+.avatar-sm { width: 32px; height: 32px; flex: none; }
+.avatar.sm { width: 32px; height: 32px; font-size: 1.05rem; flex: none; }
+.sizes { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.dodont { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.dd { display: grid; gap: 10px; align-content: start; }
+.dd h3 { font-family: var(--text); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+.dd.do h3 { color: #3F7A3A; }
+.dd.dont h3 { color: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dd.do h3 { color: #8BC383; } }
+:root[data-theme="dark"] .dd.do h3 { color: #8BC383; }
+.quote { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; font-size: .93rem; display: grid; gap: 6px; }
+.quote .why { font-size: .8rem; color: var(--muted); }
+
+/* aplicação: tela do chat */
+.chat { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); max-width: 560px; }
+.chat-head { display: flex; gap: 12px; align-items: center; padding: 12px 16px; background: #3B2A20; color: #F5EEE3; }
+.chat-head .avatar-img { width: 120px; height: 120px; }
+.avatar-sm { width: 32px; height: 32px; flex: none; }
+.avatar.sm { background: #9C3D22; }
+.chat-head b { font-family: var(--display); font-weight: 600; }
+.chat-head small { display: block; font-size: .75rem; opacity: .75; }
+.msgs { display: grid; gap: 12px; padding: 16px; }
+.msg { display: flex; gap: 10px; align-items: flex-end; }
+.msg.cli { justify-content: flex-end; }
+.bubble { padding: 10px 14px; border-radius: 14px; max-width: 80%; font-size: .93rem; min-width: 0; }
+.msg.teo .bubble { background: var(--bubble-teo); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.cli .bubble { background: var(--bubble-cli); border-bottom-right-radius: 4px; }
+.tool { font-family: var(--mono); font-size: .72rem; color: var(--muted); padding-left: 42px; }
+.composer { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.composer span { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 20px; padding: 8px 14px; color: var(--muted); font-size: .9rem; background: var(--bg); }
+.composer b { background: var(--accent); color: var(--on-accent); border-radius: 20px; padding: 8px 16px; font-size: .9rem; font-weight: 600; }
+footer { padding-top: 32px; border-top: 1px solid var(--line); }
+@media (max-width: 520px) { .teo { grid-template-columns: 1fr; } }
+</style>
+
+<div class="wrap">
+
+  <header class="cover">
+    <span class="eyebrow">Brand book · versão 2 · dezembro de 2026</span>
+    <img class="cover-logo" src="logos/emporio-logo-transparente.svg" alt="Empório da Música">
+    <p class="slogan">Sua música começa aqui.</p>
+    <p class="disclaimer">A Empório da Música é uma loja fictícia criada para um teste técnico. Esta é uma identidade proposta para a demonstração do Téo, o atendente virtual; ela parte só do que o manual de políticas da loja informa.</p>
+  </header>
+
+  <section>
+    <span class="eyebrow">Essência</span>
+    <h2>Uma loja de bairro que virou referência no Centro-Oeste</h2>
+    <div class="facts">
+      <div class="fact"><b>2008</b><span class="note">fundada em Campo Grande/MS</span></div>
+      <div class="fact"><b>300+</b><span class="note">instrumentos no catálogo</span></div>
+      <div class="fact"><b>Só instrumentos</b><span class="note">sem cordas, cabos, cases ou pedais</span></div>
+    </div>
+    <p>Missão, nas palavras do manual: democratizar o acesso a instrumentos musicais de qualidade na região Centro-Oeste. A identidade junta as duas raízes da loja: a terra e o ipê de Campo Grande, e a madeira dos instrumentos que ela vende.</p>
+    <div class="traits">
+      <div class="trait"><h3>Acolhedora</h3><p class="note">Fala com quem está comprando o primeiro violão e com quem toca há vinte anos.</p></div>
+      <div class="trait"><h3>Precisa</h3><p class="note">Preço, prazo e estoque só com o sistema consultado. Nada de "acho que".</p></div>
+      <div class="trait"><h3>Regional</h3><p class="note">Orgulho de ser de Campo Grande, sem caricatura.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Logotipo</span>
+    <h2>Um violão e o nome, com o "da" em itálico</h2>
+    <p>O símbolo é o corpo de um violão clássico em terra vermelha, com a roseta em ipê: o instrumento que a maioria dos clientes compra primeiro. O nome vem em Fraunces, com o "da" em itálico e mais leve, como uma nota de passagem entre dois acordes.</p>
+    <div class="logos">
+      <div class="logo-tile t-areia"><img src="logos/emporio-logo-areia.svg" alt="Logotipo sobre areia"></div>
+      <div class="logo-tile t-madeira"><img src="logos/emporio-logo-madeira.svg" alt="Logotipo sobre madeira"></div>
+      <div class="logo-tile t-areia"><img src="logos/emporio-simbolo.svg" alt="Símbolo do violão" style="max-height:120px"></div>
+    </div>
+    <p class="note">Sobre areia, o "da" vai em terra; sobre madeira, em ipê. O símbolo sozinho serve para ícones e perfis. Altura mínima do logotipo: 32 px na tela; do símbolo, 24 px.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">Cores</span>
+    <h2>Quatro cores, uma proporção</h2>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#9C3D22;color:#F5EEE3">Terra vermelha</div><div class="meta"><code>#9C3D22</code><span>Botões, links e o "da" do logo. Contraste com areia: 5,9 : 1.</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#E8A317;color:#3B2A20">Ipê amarelo</div><div class="meta"><code>#E8A317</code><span>Detalhes e marcadores. Nunca como texto sobre areia (contraste baixo).</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#3B2A20;color:#F5EEE3">Madeira escura</div><div class="meta"><code>#3B2A20</code><span>Texto, títulos e cabeçalho do chat. Contraste com areia: 11,8 : 1.</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#F5EEE3;color:#3B2A20;border-bottom:1px solid var(--line)">Areia</div><div class="meta"><code>#F5EEE3</code><span>Fundo das telas e do material impresso.</span></div></div>
+    </div>
+    <div class="ratio" role="img" aria-label="Proporção de uso: areia 60%, madeira 25%, terra 10%, ipê 5%">
+      <span style="width:60%;background:#F5EEE3;border:1px solid var(--line)"></span><span style="width:25%;background:#3B2A20"></span><span style="width:10%;background:#9C3D22"></span><span style="width:5%;background:#E8A317"></span>
+    </div>
+    <p class="note">Proporção de uso: areia 60%, madeira 25%, terra 10%, ipê 5%. No tema escuro, o fundo vira madeira e a terra clareia para manter o contraste.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">Tipografia</span>
+    <h2>Uma serifada calorosa e uma sem serifa de trabalho</h2>
+    <div class="type-grid">
+      <div class="specimen">
+        <span class="big" style="font-family:var(--display);font-weight:600">Aa</span>
+        <h3>Fraunces</h3>
+        <p class="note">Títulos, logotipo e números de destaque. Tem a curva de um tampo de violão. Usar com moderação.</p>
+      </div>
+      <div class="specimen">
+        <span class="big" style="font-family:var(--text);font-weight:500">Aa</span>
+        <h3 style="font-family:var(--text)">Inter</h3>
+        <p class="note">Texto corrido, interface e todas as mensagens do chat. Legível em tamanho pequeno e no celular.</p>
+      </div>
+    </div>
+    <div class="scale">
+      <div><span>40 px</span><span style="font-family:var(--display);font-size:40px;font-weight:600;line-height:1.1">Violões</span></div>
+      <div><span>24 px</span><span style="font-family:var(--display);font-size:24px;font-weight:600">Takamine GD20 Dreadnought</span></div>
+      <div><span>16 px</span><span>R$ 2.199,00 ou R$ 2.089,05 no PIX</span></div>
+      <div><span>13 px</span><span style="font-size:13px;color:var(--muted)">Em até 12x de R$ 183,25 sem juros</span></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">O Téo</span>
+    <div class="teo">
+      <img class="avatar-img" src="logos/teo-avatar.svg" alt="Avatar do Téo" width="120" height="120">
+      <div style="display:grid;gap:10px;min-width:0">
+        <h2>Um amigo que entende de música</h2>
+        <p>O Téo é o atendente virtual da loja. O tom vem do próprio manual (seção 7.1): informal mas profissional, para o cliente se sentir acolhido, sem linguagem robotizada. O avatar é a boca de um violão vista de frente: a roseta em ipê, o fundo escuro da caixa e a inicial no centro. É o mesmo violão do símbolo da loja, agora de perto.</p>
+        <div class="sizes"><img src="logos/teo-avatar.svg" alt="" width="64" height="64"><img src="logos/teo-avatar.svg" alt="" width="44" height="44"><img src="logos/teo-avatar.svg" alt="" width="32" height="32"></div>
+      </div>
+    </div>
+    <div class="dodont">
+      <div class="dd do">
+        <h3>Assim fala o Téo</h3>
+        <div class="quote">"O Takamine GD20 Dreadnought Natural custa R$ 2.199,00. No PIX, com 5% de desconto, fica R$ 2.089,05. Também dá pra parcelar em 12x de R$ 183,25 sem juros."<span class="why">Preço consultado no sistema, todas as formas de pagamento, frase curta.</span></div>
+        <div class="quote">"Já passou o prazo de troca direto na loja (30 dias da compra), mas a garantia legal de 90 dias cobre. A loja pode intermediar com o fabricante."<span class="why">Diz o que não dá e, na mesma frase, o que ainda dá.</span></div>
+        <div class="quote">"Aqui a gente trabalha só com instrumentos, então cordas não temos. A equipe pode te indicar uma loja parceira pelo WhatsApp (67) 3321-4500."<span class="why">Recusa sem fechar a porta.</span></div>
+      </div>
+      <div class="dd dont">
+        <h3>Assim o Téo não fala</h3>
+        <div class="quote">"Prezado cliente, informamos que sua solicitação foi recebida e será analisada."<span class="why">Formal e robótico; o manual pede o contrário.</span></div>
+        <div class="quote">"Deve custar uns R$ 2 mil, mas confirma na loja."<span class="why">Preço sem consultar o sistema. O manual chama isso de risco de propaganda enganosa.</span></div>
+        <div class="quote">"Registrei sua reclamação!" (sem ter registrado)<span class="why">Nunca afirmar uma ação que não aconteceu. Visto num teste real e bloqueado no código.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Aplicação</span>
+    <h2>A tela do chat</h2>
+    <p>Cabeçalho em madeira com o avatar e o nome; balões do Téo em branco com fio fino; balões do cliente em areia escura; botão de enviar em terra. Conversa real, com a ferramenta consultada indicada em letra pequena.</p>
+    <div class="chat" aria-label="Exemplo da tela do chat">
+      <div class="chat-head"><img class="avatar-sm" src="logos/teo-avatar.svg" alt="" width="32" height="32"><div><b>Téo · Empório da Música</b><small>Atendimento · seg a sex 9h–18h, sáb 9h–13h</small></div></div>
+      <div class="msgs">
+        <div class="msg cli"><div class="bubble">Onde fica a loja e que horas abre?</div></div>
+        <div class="tool">consultou: dados_da_loja</div>
+        <div class="msg teo"><img class="avatar-sm" src="logos/teo-avatar.svg" alt="" width="32" height="32"><div class="bubble">A loja fica na Rua 14 de Maio, 3200, no Centro de Campo Grande. Funciona de segunda a sexta, das 9h às 18h, e aos sábados, das 9h às 13h. Posso ajudar em mais alguma coisa?</div></div>
+      </div>
+      <div class="composer"><span>Escreva sua mensagem…</span><b>Enviar</b></div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="note">Fontes: Fraunces e Inter (Google Fonts, licença livre). Dados da loja: manual de políticas da Empório da Música, versão 2.1. Identidade proposta para demonstração; não representa uma empresa real.</p>
+  </footer>
+</div>
