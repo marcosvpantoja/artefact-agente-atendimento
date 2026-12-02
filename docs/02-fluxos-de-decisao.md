@@ -8,7 +8,7 @@
 flowchart TD
     A[Cliente pergunta preço, estoque ou promoção] --> B{Produto identificado?}
     B -- vago --> C[Mostrar até 5 opções e perguntar qual interessa] --> B
-    B -- nenhum --> D[Dizer que não encontrou e oferecer buscar por tipo ou orçamento]
+    B -- nenhum --> D[Dizer que a loja não tem esse produto e mostrar as categorias à venda, sem inventar modelos — D-53]
     B -- um --> E{Situação do produto}
     E -- ativo, com estoque --> F{Promoção ativa?}
     F -- sim --> G[Preço original, percentual e preço promocional; desconto do PIX não se soma]
