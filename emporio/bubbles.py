@@ -28,4 +28,5 @@ def split_messages(text: str) -> list[str]:
             out.append(c)
     if len(out) > MAX:
         out = out[:MAX - 1] + ["\n\n".join(out[MAX - 1:])]
-    return out
+    # Each bubble starts with a capital letter, as a person types it ("poxa, Ana" from a reserve model).
+    return [m[0].upper() + m[1:] if m[0].islower() else m for m in out]

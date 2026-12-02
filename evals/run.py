@@ -1,4 +1,4 @@
-"""Runs the evaluation scenarios against the real local model and writes a report.
+"""Runs the evaluation scenarios against the real model (EMPORIO_PROVIDER) and writes a report.
 
     python -m evals.run                 # all scenarios, 3 runs each
     python -m evals.run --runs 1 --only 9 14
@@ -14,7 +14,8 @@ from pathlib import Path
 from langgraph.checkpoint.memory import InMemorySaver
 
 from emporio import clock, complaints
-from emporio.graph import MODEL, PROVIDER, Teo, active_model, build
+from emporio.graph import Teo, build
+from emporio.models import MODEL, PROVIDER, active_model
 from emporio.store import _norm
 
 from .scenarios import SCENARIOS

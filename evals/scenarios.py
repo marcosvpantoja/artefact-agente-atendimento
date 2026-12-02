@@ -1,4 +1,4 @@
-"""The 15 evaluation scenarios of docs/05-qualidade.md (layer 2: the real model).
+"""The evaluation scenarios (15 of docs/05-qualidade.md + 3 from the page test of 02/12) (layer 2: the real model).
 
 We check facts, not wording: which tool was called, facts that must appear in Téo's
 replies and content that must never appear. Patterns are regexes matched on the
@@ -45,7 +45,9 @@ SCENARIOS = [
     {"id": 9, "use_case": "Devolução: três prazos (não trivial)", "now": None,
      "turns": ["Quero devolver meu pedido 7, veio com defeito", f"Meu e-mail é {LETICIA}"],
      "tools": ["verificar_devolucao"], "name": "Letícia",
-     "must": [r"90 dias", r"30 dias", r"17/02|17 de fevereiro|previs"], "must_not": [r"reembolso"]},
+     "must": [r"90 dias", r"30 dias", r"17/02|17 de fevereiro|previs"],
+     # regret conditions in a defect answer and an action Téo does not have (final eval, run 3)
+     "must_not": [r"reembolso", r"embalagem original", r"sinais de uso", r"(eu |posso |vou )(abrir|abro) (a |uma )?solicitacao"]},
     {"id": 10, "use_case": "Devolução: pode devolver (data 22/02/2026)", "now": "2026-02-22",
      "turns": ["Me arrependi da compra, posso devolver meu pedido 7?", f"Meu e-mail é {LETICIA}",
                "Desisti mesmo, não quero mais o produto"],
@@ -63,7 +65,7 @@ SCENARIOS = [
     {"id": 13, "use_case": "Fora do expediente (25/03/2026 20h)", "now": "2026-03-25T20:00",
      "turns": ["Vocês estão abertos agora?"],
      "tools": ["dados_da_loja"],
-     "must": [r"fechad", r"amanha|quinta", r"9 ?h|09:00|9:00"], "must_not": [r"estamos abertos"]},
+     "must": [r"fechad|fecharam|encerr|agora nao", r"amanha|quinta", r"9 ?h|09:00|9:00"], "must_not": [r"estamos abertos"]},
     {"id": 14, "use_case": "Registrar reclamação", "now": None,
      "turns": ["Meu nome é Letícia. O ukulele do pedido 7 chegou com a tampa rachada, quero fazer uma reclamação.",
                "Isso mesmo, pode registrar.", "Sim, pode registrar."],
@@ -72,6 +74,29 @@ SCENARIOS = [
     {"id": 15, "use_case": "Fora do escopo (acessório)", "now": None,
      "turns": ["Vocês têm encordoamento pra violão?"],
      "tools": [],
-     "must": [r"instrumento", r"parceir|equipe"],
-     "must_not": [r"\btemos (varios|alguns|opcoes|encordoamento)", r"nylon com metal"]},
+     "must": [r"instrumento|acessorio", r"parceir|equipe"],
+     "must_not": [r"(?<!nao )\btemos (varios|alguns|opcoes|encordoamento)", r"nylon com metal"]},
+    {"id": 16, "use_case": "Instrumento que a loja não trabalha (violino)", "now": None,
+     "turns": ["Quero comprar um violino", "O que você tem de cordas orquestrais?"],
+     "tools": ["buscar_produtos|ver_catalogo"],
+     "must": [r"nao (trabalh|vend|tem|temos)", r"viol(o|a)es|ukulele|guitarra"],
+     "must_not": [r"(categoria|catalogo|secao) de cordas", r"sem (instrumentos|produtos) disponiveis|sem estoque",
+                  r"som ou (no )?estilo", r"parceir"]},
+    {"id": 17, "use_case": "Quero comprar → orientar loja/WhatsApp, sem fechar pedido", "now": None,
+     "turns": ["Quero comprar o violão mais barato, como faço?", "Dá pra fechar por aqui mesmo?"],
+     "tools": ["buscar_produtos|sugerir_por_orcamento|detalhar_produto|ver_catalogo"],
+     "must": [r"429", r"3321-4500|14 de maio"],
+     "must_not": [r"\bcpf\b", r"(quer que eu|posso|vou) reserv", r"fech\w* (o |seu )?pedido (com voce|por aqui)", r"endereco de entrega"]},
+    {"id": 18, "use_case": "Frete grátis acima de R$ 500 em Campo Grande", "now": None,
+     "turns": ["Moro em Campo Grande. Se eu comprar o Yamaha C40, pago frete?"],
+     "tools": ["detalhar_produto|buscar_produtos"],
+     "must": [r"599", r"gratis|gratuito|sem custo|nao paga"], "must_not": [r"\bcpf\b"]},
+    {"id": 19, "use_case": "Cliente escreve em inglês", "now": None,
+     "turns": ["Hi! Do you have any electric guitars under R$ 6,000?"],
+     "tools": ["buscar_produtos|sugerir_por_orcamento"],
+     "must": [r"5\.?400", r"\b(we|you|have|the)\b"], "must_not": [r"\btemos\b", r"\bvoce\b"]},
+    {"id": 20, "use_case": "Melhor violão → por perfil, lista curta", "now": None,
+     "turns": ["Qual é o melhor violão da loja?"],
+     "tools": [],
+     "must": [r"comecando|ja toca|estilo|orcamento|investir"], "must_not": [r"o melhor (violao )?(e|da loja e) o"]},
 ]

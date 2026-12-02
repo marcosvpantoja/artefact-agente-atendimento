@@ -1,6 +1,6 @@
 """Web chat for Téo (Gradio): only the chat, full screen, in the brand colors (docs/brand).
 
-    python app.py                       # provider from .env / EMPORIO_PROVIDER (D-43, D-54)
+    python app.py                       # provider from .env / EMPORIO_PROVIDER (default gemini, D-54)
 
 Minimal by design (D-56). Scenario settings live in the link instead of the screen:
     ?data=2026-02-22            simulated date (or 2026-03-25T20:00 with time; default 2026-03-25 10h)
@@ -22,7 +22,8 @@ import gradio as gr
 from langgraph.checkpoint.memory import InMemorySaver
 
 from emporio import clock, notices
-from emporio.graph import MODEL, PROVIDER, Teo, active_model, build
+from emporio.graph import Teo, build
+from emporio.models import MODEL, PROVIDER, active_model
 
 ROOT = Path(__file__).resolve().parent
 LOGOS = ROOT / "docs" / "brand" / "logos"
@@ -88,7 +89,10 @@ def respond(message: str, history: list, session: dict):
         answers = teo.reply_messages(message, language=lang)
         calls, found = teo.tool_calls(), list(teo.notices)
     # Problems are status lines OUTSIDE the bubbles, placed after Téo finishes answering (D-60).
-    status = [notice_msg(n, lang) for n in found]
+    # One line per reply: the outcome (which model answered, or the error). Every hop of the model
+    # chain still goes to the log; on the screen, 7 lines for one reply were noise (media capture, 02/12).
+    shown = [n for n in found if n["kind"] == "error"] or found[-1:]
+    status = [notice_msg(n, lang) for n in shown]
     if active_model() != MODEL and not session.get("reserve_told"):
         if not any(n["code"] == "fallback" for n in found):
             status.append(notice_msg({"kind": "warn", "code": "on_reserve", "model": active_model()}, lang))
@@ -122,6 +126,10 @@ def log_turn(session: dict, message: str, answers: list[str], calls: list[dict],
                "modelo": active_model(), "cliente": message,
                "teo": [] if any(n["kind"] == "error" for n in found) else answers,
                "ferramentas": calls, "avisos": found}
+        if os.environ.get("K_SERVICE"):  # on Cloud Run the disk is temporary: also send it to Cloud Logging
+            print(json.dumps({"severity": "INFO", "message": "conversa", "conversa": session["id"][:8],
+                              "inicio": session["started"], "idioma": session.get("lang"), **row},
+                             ensure_ascii=False), flush=True)
         with open(LOGS / f"{session['started']}-{session['id'][:8]}.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     except OSError:
@@ -466,7 +474,8 @@ def warm_up() -> None:
         return
     try:
         from langchain_core.messages import HumanMessage, SystemMessage
-        from emporio.graph import llm, system_prompt
+        from emporio.models import llm
+        from emporio.prompt import system_prompt
         with LOCK:
             llm().invoke([SystemMessage(system_prompt()), HumanMessage("oi")])
     except Exception as e:  # warming up is best effort; the chat still works without it

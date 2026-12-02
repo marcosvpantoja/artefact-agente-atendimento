@@ -166,8 +166,38 @@ def catalog_overview() -> dict:
     with_items = [{"categoria": c, "produtos_disponiveis": len(prices),
                    "a_partir_de_brl": min(prices), "ate_brl": max(prices)}
                   for c, prices in sorted(groups.items(), key=lambda kv: -len(kv[1]))]
-    empty = sorted(c["name"] for c in _db()["categories"].values() if c["name"] not in groups)
-    return {"categorias_com_produtos": with_items, "categorias_sem_produtos_no_momento": empty}
+    listed = {p["category_id"] for p in _db()["products"].values()}
+    cats = _db()["categories"]
+    # A category with NO product in the data is not "out of stock": the store simply does not
+    # carry those instruments. Saying "category X is empty right now" made Téo talk about a
+    # section that does not exist (page test, violin question).
+    not_carried = sorted(c["description"] for k, c in cats.items() if k not in listed)
+    sold_out = sorted(c["name"] for k, c in cats.items() if k in listed and c["name"] not in groups)
+    out = {"categorias_com_produtos": with_items, "instrumentos_que_a_loja_nao_trabalha": not_carried,
+           "instruction": NOT_CARRIED_RULE}
+    if sold_out:
+        out["categorias_sem_estoque_agora"] = sold_out
+    return out
+
+
+NOT_CARRIED_RULE = ("Instrumentos de instrumentos_que_a_loja_nao_trabalha: diga só que a loja não trabalha com eles "
+                    "e cite o que temos (categorias_com_produtos). Nunca fale em categoria, seção ou catálogo vazio, "
+                    "nem em \"no momento\" ou \"sem estoque\" para eles.")
+
+
+def not_carried(query: str) -> str | None:
+    """The category description when the customer asks for an instrument the store does not carry
+    (e.g. "violino" -> "Violinos, violas, violoncelos e contrabaixos acústicos")."""
+    words = set(re.findall(r"[a-z]{4,}", _norm(query)))
+    listed = {p["category_id"] for p in _db()["products"].values()}
+    for k, c in _db()["categories"].items():
+        if k in listed:
+            continue
+        stems = {w.rstrip("s") for w in re.findall(r"[a-z]{4,}", _norm(c["description"] + " " + c["name"]))}
+        stems -= {"outro", "instrumento", "madeira", "metai", "orquestrai", "acustico"}
+        if any(w.rstrip("s") in stems for w in words):
+            return c["description"]
+    return None
 
 
 def find_product(name_or_id: str) -> dict:

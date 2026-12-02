@@ -15,8 +15,18 @@ from datetime import date
 from . import clock, store
 
 REASONS = ("arrependimento", "defeito", "outro_modelo")
-CONDITIONS = ("Produto na embalagem original, sem sinais de uso, com acessórios e manuais; "
-              "itens personalizados, de 'venda final' e boquilhas não são aceitos (manual 4.4).")
+# Each reason has its own conditions in the manual. Sending the regret ones (4.1) for a defect
+# made Téo ask a customer with a broken instrument for "original packaging, no signs of use"
+# (eval scenario 9, page test 02/12).
+NOT_ELIGIBLE = "itens personalizados ou com ajuste sob encomenda, de 'venda final' e boquilhas não são aceitos (manual 4.4)"
+CONDITIONS = {
+    "arrependimento": f"Produto na embalagem original, sem sinais de uso, com acessórios e manuais (manual 4.1); {NOT_ELIGIBLE}.",
+    "outro_modelo": f"Produto em perfeito estado e na embalagem original, se houver o modelo desejado (manual 4.3); {NOT_ELIGIBLE}.",
+    "defeito": ("Vale para defeito de fabricação; não cobre mau uso, queda, umidade excessiva ou modificações não "
+                "autorizadas (manual 4.2 e 8.3). Não exija nada sobre caixa ou estado de uso: isso é regra do arrependimento."),
+}
+NEXT_STEP = ("Para seguir, o cliente fala com a equipe no WhatsApp (67) 3321-4500 ou na loja, com o número do pedido. "
+             "Você não abre a solicitação: não ofereça fazer isso.")
 
 
 def eligibility(order_id: str, reason: str | None, today: date | None = None) -> dict:
@@ -44,7 +54,7 @@ def eligibility(order_id: str, reason: str | None, today: date | None = None) ->
            "receipt_date_assumed": receipt.isoformat(),
            "assumption": "Data de recebimento considerada = previsão de entrega (diga isso ao cliente).",
            "days_since_receipt": since_receipt, "days_since_purchase": since_purchase,
-           "conditions": CONDITIONS}
+           "conditions": CONDITIONS[reason], "next_step": NEXT_STEP}
     prefix = (f"Considerando a previsão de entrega ({receipt:%d/%m/%Y}) como data de recebimento e a compra em "
               f"{purchase:%d/%m/%Y}: ")
 
