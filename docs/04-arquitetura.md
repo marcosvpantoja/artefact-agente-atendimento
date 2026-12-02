@@ -10,14 +10,17 @@ flowchart LR
         cli["Linha de comando — python -m emporio<br/>(--hoje, --conversa, --trace)"]
     end
 
-    subgraph grafo["Grafo LangGraph — emporio/graph.py"]
+    subgraph grafo["Grafo LangGraph — emporio/graph.py (só a montagem)"]
         direction TB
         st[("Estado da conversa<br/>mensagens · cliente confirmado ·<br/>tentativas · bloqueio ·<br/>reclamação pendente · idioma")]
-        ag["Nó agente<br/>instruções fixas + seções do manual do assunto +<br/>avisos do código no fim do contexto"]
-        gd["Proteções no código<br/>chama a ferramenta que o modelo pulou ·<br/>bloqueia 'registrei' falso e promessa sem ação ·<br/>corrige nome inventado"]
-        tl["Nó ferramentas<br/>executa, atualiza o estado e<br/>entrega frases prontas (preço, prazos)"]
+        rt["Roteamento pelo código — routing.py<br/>pedido inequívoco → chama a ferramenta antes ou<br/>no lugar do modelo · idioma da mensagem"]
+        ag["Nó agente — prompt.py<br/>instruções fixas + seções do manual do assunto +<br/>avisos do código no fim do contexto"]
+        gd["Travas — guards.py<br/>'registrei' falso · promessa sem ação · vender ou reservar ·<br/>condição errada na devolução · nome inventado"]
+        tl["Nó ferramentas — tools.py<br/>executa, atualiza o estado e<br/>entrega frases prontas (preço, prazos)"]
+        rt --> ag
         ag --> gd
         gd -- pediu ferramenta --> tl
+        rt -- ferramenta direta --> tl
         tl -- resultado --> ag
         gd -- resposta pronta --> sp["Divisão em mensagens<br/>emporio/bubbles.py"]
         st -.-> ag
@@ -34,7 +37,7 @@ flowchart LR
         clk["emporio/clock.py<br/>data e hora simuladas"]
     end
 
-    subgraph modelos["Modelo de IA — escolhido no .env (EMPORIO_PROVIDER)"]
+    subgraph modelos["Modelo de IA — models.py, escolhido no .env (EMPORIO_PROVIDER)"]
         direction TB
         gem["Gemini 3.5 Flash Lite<br/>principal (plano gratuito)"]
         res["Gemini 3.1 Flash Lite<br/>reserva automática quando<br/>a cota do dia acaba"]
@@ -47,8 +50,10 @@ flowchart LR
     dados[("data/<br/>CSVs + manual em texto")]
     hist[("Histórico salvo<br/>SQLite na linha de comando ·<br/>memória na página")]
     reg[("Registro de reclamações<br/>var/reclamacoes.jsonl")]
+    nuvem["Link público — Google Cloud Run<br/>emporiomusica.web.app redireciona ·<br/>conversas no Cloud Logging (30 dias)"]
 
     web & cli --> grafo
+    nuvem -. hospeda .-> web
     ag <--> modelos
     tl --> store & idt & ret & hrs & cmp
     store & ret & hrs & clk --> dados
@@ -62,17 +67,18 @@ flowchart LR
 |---|---|---|
 | Modelo de IA | entende a mensagem, escolhe a ferramenta, redige a resposta no tom do Téo (manual 7.1 e 7.2), em até 3 mensagens curtas | calcular preço, prazo ou parcela; decidir identidade; contar tentativas; escolher o nome do cliente |
 | Grafo LangGraph | ciclo agente ↔ ferramentas, estado e histórico | regra de negócio |
-| Proteções no código (nó agente) | consultar quando o pedido é inequívoco e o modelo não consultou (D-49, D-52, D-53); impedir "registrei" sem registro e "vou verificar" sem ação (D-42, D-48); trocar nome inventado pelo confirmado (D-51) | escrever a resposta no lugar do modelo |
+| Roteamento (`routing.py`) | consultar quando o pedido é inequívoco e o modelo não consultou, ou antes dele (D-49, D-52, D-53, D-61); seguir o idioma da mensagem | escrever a resposta |
+| Travas (`guards.py`) | impedir "registrei" sem registro, "vou verificar" sem ação, promessa de acionar a equipe, venda ou reserva no chat e condição de arrependimento em defeito; trocar nome inventado pelo confirmado (D-42, D-48, D-51, D-63, D-69) | escrever a resposta no lugar do modelo: pedem que ele reescreva |
 | Regras de negócio | todas as contas e checagens, a partir dos dados e da data simulada; frases prontas de preço (D-57) e de prazos de devolução (D-52) | depender do framework ou do modelo |
-| Fila de modelos (`ask_model`) | uma tentativa por modelo; quem falha fica de lado por um tempo (cota do dia, limite por minuto, lentidão) e o próximo responde; só espera quando todos estão ocupados, com aviso na tela (D-59, D-60, D-67) | esconder do cliente que a resposta veio de um modelo reserva |
+| Fila de modelos (`models.ask_model`) | uma tentativa por modelo; quem falha fica de lado por um tempo (cota do dia, limite por minuto, lentidão) e o próximo responde; só espera quando todos estão ocupados, com aviso na tela (D-59, D-60, D-67) | esconder do cliente que a resposta veio de um modelo reserva |
 | Interfaces | mostrar a conversa; a página mostra uma mensagem por vez com "digitando" (D-55, D-56), avisos de status fora dos balões (D-60), painel de configurações (D-62, D-66) e as animações da marca (D-65) | lógica de atendimento |
 
 ## Ferramentas que o modelo pode chamar
 
 | Ferramenta | Para quê | Regra principal |
 |---|---|---|
-| `buscar_produtos` | busca por palavras ou categoria | sem resultado → "a loja não tem" + catálogo (D-53) |
-| `ver_catalogo` | o que a loja vende hoje | só categorias com produto à venda (D-53) |
+| `buscar_produtos` | busca por palavras ou categoria | sem resultado → "a loja não tem" + catálogo (D-53); tipo de instrumento sem nenhum produto → "não trabalhamos com" (D-69) |
+| `ver_catalogo` | o que a loja vende hoje | categorias com produto à venda e instrumentos com que a loja não trabalha (D-53, D-69) |
 | `detalhar_produto` | preço, PIX, parcelas e situação de um produto | nome vago → opções para o cliente escolher (D-09) |
 | `sugerir_por_orcamento` | opções dentro de um teto | nunca inventa orçamento (D-14 a D-16) |
 | `comparar_produtos` | diferenças entre dois produtos | sem vencedor absoluto (D-17 a D-19) |
