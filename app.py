@@ -36,17 +36,24 @@ TYPING = '<span class="teo-typing" role="status" aria-label="…"><i></i><i></i>
 T = {
     "pt-BR": {"placeholder": "Escreva sua mensagem…", "typing": TYPING,
               "tools_title": "Ferramentas consultadas", "settings": "Configurações",
-              "show_tools": "Mostrar as ferramentas que o Téo consulta", "dark": "Tema escuro",
-              "restart": "Reiniciar conversa",
+              "show_tools": "Mostrar consultas do Téo",
+              "show_tools_info": "Mostra, acima de cada resposta, o que ele consultou na loja: produtos, pedidos ou regras.",
+              "dark": "Tema escuro", "dark_info": "Fundo escuro na tela. A escolha fica salva neste navegador.",
+              "restart": "↺  Nova conversa", "restart_info": "Apaga esta conversa e começa outra do zero.",
               "limit": "Esta conversa chegou ao limite da demonstração. Recarregue a página para começar outra.",
               "empty": "Oi! Eu sou o Téo, da Empório da Música. Pergunte sobre um instrumento, um pedido ou as regras da loja."},
     "en": {"placeholder": "Type your message…", "typing": TYPING, "tools_title": "Tools used", "settings": "Settings",
-           "show_tools": "Show the tools Téo checks", "dark": "Dark theme", "restart": "Restart conversation",
+           "show_tools": "Show what Téo checks",
+           "show_tools_info": "Shows, above each reply, what he checked in the store: products, orders or rules.",
+           "dark": "Dark theme", "dark_info": "Dark background. Your choice is saved in this browser.",
+           "restart": "↺  New conversation", "restart_info": "Clears this conversation and starts a new one.",
            "limit": "This conversation reached the demo limit. Reload the page to start another one.",
            "empty": "Hi! I'm Téo, from Empório da Música. Ask about an instrument, an order or the store rules."},
     "es": {"placeholder": "Escribe tu mensaje…", "typing": TYPING, "tools_title": "Herramientas consultadas",
-           "settings": "Configuración", "show_tools": "Mostrar las herramientas que Téo consulta",
-           "dark": "Tema oscuro", "restart": "Reiniciar conversación",
+           "settings": "Configuración", "show_tools": "Mostrar consultas de Téo",
+           "show_tools_info": "Muestra, encima de cada respuesta, lo que consultó en la tienda: productos, pedidos o reglas.",
+           "dark": "Tema oscuro", "dark_info": "Fondo oscuro. La elección queda guardada en este navegador.",
+           "restart": "↺  Nueva conversación", "restart_info": "Borra esta conversación y empieza otra desde cero.",
            "limit": "Esta conversación llegó al límite de la demo. Recarga la página para empezar otra.",
            "empty": "¡Hola! Soy Téo, de Empório da Música. Pregunta por un instrumento, un pedido o las reglas de la tienda."},
 }
@@ -143,7 +150,16 @@ def from_link(request: gr.Request):
     t = T[s["lang"]]
     return (s, gr.update(placeholder=t["empty"]), gr.update(placeholder=t["placeholder"]),
             gr.update(value=s["tools"], label=t["show_tools"]), gr.update(label=t["dark"]),
-            gr.update(value=t["restart"]))
+            gr.update(value=t["restart"]), settings_title(t), info(t["show_tools_info"]), info(t["dark_info"]),
+            info(t["restart_info"]))
+
+
+def settings_title(t: dict) -> str:
+    return f'<p class="set-title-text">{t["settings"]}</p>'
+
+
+def info(text: str) -> str:
+    return f'<p class="set-info-text">{text}</p>'
 
 
 def set_tools(on: bool, session: dict) -> dict:
@@ -262,13 +278,34 @@ footer, .built-with, .show-api { display: none !important; }
 #settings.open { display: flex !important; }
 #settings .block, #settings .form, #settings fieldset, #settings > div { background: transparent !important; border: 0 !important;
   box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
-#settings label, #settings label span { color: var(--teo-fg) !important; font-size: 14px !important; gap: var(--teo-space-2) !important; }
-#settings input[type="checkbox"] { accent-color: var(--teo-accent); border: 1.5px solid var(--teo-muted) !important;
-  background-color: transparent !important; width: 18px !important; height: 18px !important; flex: none; }
-#settings input[type="checkbox"]:checked { background-color: var(--teo-accent) !important; border-color: var(--teo-accent) !important; }
-#restart { background: transparent !important; color: var(--teo-fg) !important; border: 1px solid var(--teo-line) !important;
-  border-radius: var(--teo-radius-pill) !important; box-shadow: none !important; font-weight: 500 !important; }
-#restart:hover { border-color: var(--teo-accent) !important; }
+/* panel content: title, switches with a plain explanation, then the new-conversation button */
+.set-title-text { margin: 0 0 var(--teo-space-1) !important; font: 600 15px/1.3 var(--teo-font-text) !important; color: var(--teo-fg) !important; }
+#settings .checkbox-container { display: flex !important; flex-direction: row-reverse !important; justify-content: space-between !important;
+  align-items: center !important; gap: var(--teo-space-3) !important; cursor: pointer; margin-top: var(--teo-space-2) !important; }
+#settings .checkbox-container .label-text { color: var(--teo-fg) !important; font-size: 14px !important; font-weight: 600 !important; }
+.set-info-text { margin: 2px 56px 0 0 !important; font-size: 12.5px !important; line-height: 1.4 !important; color: var(--teo-muted) !important; }
+.set-info--center .set-info-text { margin: var(--teo-space-1) 0 0 !important; text-align: center; }
+/* switch: the checkbox drawn as a pill with a knob (on = terracota) */
+#settings input[type="checkbox"] { appearance: none !important; -webkit-appearance: none !important; position: relative; flex: none;
+  width: 40px !important; height: 24px !important; margin: 0 !important; border: 0 !important; border-radius: var(--teo-radius-pill) !important;
+  background: color-mix(in srgb, var(--teo-muted) 55%, transparent) !important; background-image: none !important;
+  box-shadow: inset 0 0 0 1.5px var(--teo-muted) !important; cursor: pointer; transition: background-color .2s; }
+#settings input[type="checkbox"]::before { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .2s; }
+#settings input[type="checkbox"]:checked { background: var(--teo-accent) !important; background-image: none !important;
+  box-shadow: none !important; }
+#settings input[type="checkbox"]:checked::before { transform: translateX(16px); }
+#settings input[type="checkbox"]:focus-visible { outline: 2px solid var(--teo-detail) !important; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { #settings input[type="checkbox"], #settings input[type="checkbox"]::before { transition: none; } }
+#restart { margin-top: var(--teo-space-3) !important; width: 100% !important; min-height: 40px !important; background: var(--teo-bg) !important;
+  color: var(--teo-fg) !important; border: 1px solid var(--teo-line) !important; border-radius: var(--teo-radius-pill) !important;
+  box-shadow: none !important; font-weight: 600 !important; font-size: 14px !important; }
+#restart:hover { border-color: var(--teo-accent) !important; color: var(--teo-accent) !important; }
+#restart:focus-visible { outline: 2px solid var(--teo-detail) !important; outline-offset: 2px; }
+#settings > div:has(+ #restart) { border-bottom: 1px solid var(--teo-line) !important; padding-bottom: var(--teo-space-3) !important; }
+#settings { width: 300px !important; gap: 0 !important; }
+#settings .set-title, #settings .set-info, #settings .set-title *, #settings .set-info * { padding: 0 !important; min-height: 0 !important; }
+#settings .set-info-text { padding-bottom: var(--teo-space-2) !important; }
 @media (max-width: 860px) { #page { padding-top: 60px !important; } }
 
 /* No visible scrollbars (D-56): the page fits the screen and the chat still scrolls by wheel, touch or keys. */
@@ -283,7 +320,7 @@ CLOSE_PANEL = "() => { document.getElementById('settings').classList.remove('ope
 SET_THEME = """(on) => { document.body.classList.toggle('dark', !!on);
   try { localStorage.setItem('teo-theme', on ? 'dark' : 'light'); } catch (e) {} }"""
 INIT_THEME = """() => { let saved = null; try { saved = localStorage.getItem('teo-theme'); } catch (e) {}
-  const dark = saved ? saved === 'dark' : document.body.classList.contains('dark');
+  const dark = saved ? saved === 'dark' : true;  // dark theme by default (D-62)
   document.body.classList.toggle('dark', dark);
   const g = document.getElementById('gear'); if (g) { g.setAttribute('aria-label', 'Configurações'); g.title = 'Configurações'; }
   return dark; }"""
@@ -306,9 +343,14 @@ with gr.Blocks(title="Téo · Empório da Música", fill_height=True, fill_width
     # Settings (D-62): a gear outside the message box opens a small panel.
     gear = gr.Button("⚙", elem_id="gear", size="sm")  # aria-label set in the browser (INIT_THEME)
     with gr.Column(elem_id="settings"):
-        tools_cb = gr.Checkbox(label=T["pt-BR"]["show_tools"], value=False, container=False)
-        dark_cb = gr.Checkbox(label=T["pt-BR"]["dark"], value=False, container=False, elem_id="dark-toggle")
-        restart_btn = gr.Button(T["pt-BR"]["restart"], elem_id="restart", size="sm")
+        t0 = T["pt-BR"]
+        title_html = gr.HTML(settings_title(t0), elem_classes="set-title")
+        tools_cb = gr.Checkbox(label=t0["show_tools"], value=False, container=False, elem_classes="set-switch")
+        tools_info = gr.HTML(info(t0["show_tools_info"]), elem_classes="set-info")
+        dark_cb = gr.Checkbox(label=t0["dark"], value=False, container=False, elem_id="dark-toggle", elem_classes="set-switch")
+        dark_info = gr.HTML(info(t0["dark_info"]), elem_classes="set-info")
+        restart_btn = gr.Button(t0["restart"], elem_id="restart", size="sm")
+        restart_info = gr.HTML(info(t0["restart_info"]), elem_classes="set-info set-info--center")
     with gr.Column(elem_id="page"):
         chat = gr.Chatbot(elem_id="chat", show_label=False, layout="bubble", avatar_images=(None, AVATAR),
                           placeholder=T["pt-BR"]["empty"], scale=1, height="100%", buttons=[],
@@ -321,7 +363,8 @@ with gr.Blocks(title="Téo · Empório da Música", fill_height=True, fill_width
             yield gr.update(value=None), h, s
 
     box.submit(send, [box, chat, session], [box, chat, session], concurrency_limit=1)
-    demo.load(from_link, None, [session, chat, box, tools_cb, dark_cb, restart_btn])
+    demo.load(from_link, None, [session, chat, box, tools_cb, dark_cb, restart_btn,
+                                title_html, tools_info, dark_info, restart_info])
     gear.click(None, None, None, js=TOGGLE_PANEL)
     tools_cb.change(set_tools, [tools_cb, session], session)
     dark_cb.input(None, dark_cb, None, js=SET_THEME)
