@@ -1,6 +1,6 @@
 # 01 — Casos de uso
 
-> Status: **aprovado** em 01/12/2026. Decisões que sustentam este diagrama: ver `decisoes.md` (D-01 a D-08; "Registrar reclamação" veio da D-36 e "Ver o que a loja vende" da D-53).
+> Status: **em uso** desde 01/12/2026 (base dos fluxos, da sequência e da avaliação). Decisões que sustentam este diagrama: ver `decisoes.md` (D-01 a D-08; "Registrar reclamação" veio da D-36 e "Ver o que a loja vende" da D-53).
 
 Quem usa o agente e o que consegue fazer com ele. O cliente fala direto com o agente (como no WhatsApp da loja); a equipe só recebe o que o agente não resolve.
 
