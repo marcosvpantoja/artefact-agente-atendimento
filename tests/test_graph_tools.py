@@ -170,3 +170,16 @@ def test_store_question_forces_store_info_and_return_result_is_the_conclusion_on
     from emporio import returns
     out = graph.for_the_model(returns.eligibility("7", "defeito"))
     assert "30 dias da compra" in out["answer"] and "days_since_receipt" not in out
+
+
+def test_catalog_question_and_unknown_instrument():
+    from langchain_core.messages import HumanMessage
+    from emporio import store
+    assert graph.forced_tool_call([HumanMessage("Ok, o que você vende aí?")]).tool_calls[0]["name"] == "ver_catalogo"
+    call = graph.forced_tool_call([HumanMessage("Queria comprar uma flauta")]).tool_calls[0]
+    assert call == {**call, "name": "buscar_produtos", "args": {"consulta": "flauta"}}
+    result, _ = graph.run_tool("buscar_produtos", {"consulta": "flauta"}, {"gate": None})
+    assert result["encontrado"] is False and "Violões" in str(result["catalogo"])
+    overview = store.catalog_overview()
+    assert "Instrumentos de Sopro (Madeiras)" in overview["categorias_sem_produtos_no_momento"]
+    assert graph._promised_without_acting(graph.AIMessage("Chamando a ferramenta para detalhar a flauta..."))

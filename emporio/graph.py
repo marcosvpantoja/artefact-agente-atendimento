@@ -134,6 +134,10 @@ def buscar_produtos(consulta: str = "", categoria: str = "") -> list:
     """
 
 
+def ver_catalogo() -> dict:
+    """O que a loja vende hoje: categorias com produtos disponíveis e faixa de preço. Use quando o cliente perguntar o que vendemos ou procurar algo que a busca não encontrou."""
+
+
 def detalhar_produto(nome_ou_id: str) -> dict:
     """Preço, promoção, PIX, parcelamento, situação e especificações de UM produto. Se o nome for vago, devolve opções para perguntar ao cliente.
 
@@ -194,7 +198,7 @@ def registrar_reclamacao(nome: str, problema: str, numero_pedido: str = "") -> d
     """
 
 
-TOOLS = [buscar_produtos, detalhar_produto, sugerir_por_orcamento, comparar_produtos, consultar_pedido,
+TOOLS = [buscar_produtos, ver_catalogo, detalhar_produto, sugerir_por_orcamento, comparar_produtos, consultar_pedido,
          verificar_devolucao, dados_da_loja, registrar_reclamacao]
 
 
@@ -236,7 +240,15 @@ def run_tool(name: str, args: dict, state: State) -> tuple[Any, dict]:
     a = {k: v for k, v in (args or {}).items() if v not in (None, "")}
 
     if name == "buscar_produtos":
-        return store.search_products(a.get("consulta", ""), a.get("categoria", "")), updates
+        found = store.search_products(a.get("consulta", ""), a.get("categoria", ""))
+        if found:
+            return found, updates
+        return {"encontrado": False, "catalogo": store.catalog_overview(),
+                "instruction": "A loja NÃO tem esse produto no catálogo. Diga isso com clareza e mostre as "
+                               "categorias que temos. Não invente produtos, tipos nem modelos. Não fale de loja parceira "
+                               "(isso vale só para acessórios)."}, updates
+    if name == "ver_catalogo":
+        return store.catalog_overview(), updates
     if name == "detalhar_produto":
         return store.find_product(str(a.get("nome_ou_id", ""))), updates
     if name == "sugerir_por_orcamento":
@@ -424,11 +436,14 @@ def context_notes(messages: list[AnyMessage], language: str | None = None,
     last_human = next((m for m in reversed(messages) if isinstance(m, HumanMessage)), None)
     if last_human and asks_for_accessory(last_human.content):
         notes.append("[fato verificado pelo código] O cliente pediu um acessório. A Empório da Música NÃO vende "
-                     "acessórios. Não ofereça, não liste tipos, não pergunte preferências sobre o acessório.")
+                     "acessórios. Não ofereça, não liste tipos, não pergunte preferências sobre o acessório. "
+                     "Diga que a NOSSA equipe, no WhatsApp da Empório (67) 3321-4500, indica uma loja parceira. "
+                     "Esse número é da Empório: nunca diga que é da loja parceira.")
     return [SystemMessage("\n\n".join(notes))]
 
 
 _PROMISES_ACTION = re.compile(r"\b(vou (verificar|consultar|checar|olhar|buscar|ver)|um momento|aguarde|ja (verifico|vejo|consulto)|"
+                              r"vou chamar|chamando a ferramenta|detalhando|buscando|consultando|verificando|vamos ver|"
                               r"i('ll| will) (check|look)|let me check|voy a (verificar|consultar|revisar))", re.I)
 
 
@@ -443,7 +458,12 @@ _STORE_WORDS = re.compile(r"\b(aberto|abertos|abre|abrem|fecha|fecham|horario|en
                           r"open|hours|address|abierto|horario)\b")
 _PRICE_WORDS = re.compile(r"quanto (custa|sai|ta|esta|fica)|preco|valor|how much|price|cuanto cuesta|precio")
 _INSTRUMENTS = re.compile(r"\b(violao|violoes|guitarra|guitarras|baixo|baixos|ukulele|ukuleles|teclado|teclados|piano|pianos|"
-                          r"bateria|baterias|violino|violinos|saxofone|flauta|cavaquinho|guitar|guitars|bass|keyboard|drums)\b")
+                          r"bateria|baterias|violino|violinos|viola|violoncelo|cello|contrabaixo|saxofone|saxofones|sax|"
+                          r"flauta|flautas|clarinete|clarinetes|trompete|trompetes|trombone|trombones|tuba|oboe|fagote|"
+                          r"cavaquinho|bandolim|cajon|pandeiro|sintetizador|guitar|guitars|bass|keyboard|drums|flute|"
+                          r"saxophone|trumpet|violin|flauta dulce|trompeta|guitarra electrica)\b")
+_CATALOG_WORDS = re.compile(r"o que (voce|voces|vcs|vc|a loja) (vende|vendem|tem|trabalha|trabalham)|quais (produtos|instrumentos)|"
+                            r"catalogo|o que tem (ai|na loja)|what do you sell|que venden")
 
 
 def _tool_called_this_turn(messages: list[AnyMessage]) -> bool:
@@ -497,10 +517,14 @@ def forced_tool_call(messages: list[AnyMessage], state: dict | None = None) -> A
             call = ("verificar_devolucao", {**given, "motivo": reason})
         else:
             call = ("consultar_pedido", given)
+    elif _CATALOG_WORDS.search(humans[-1]):
+        call = ("ver_catalogo", {})
     elif _STORE_WORDS.search(humans[-1]):
         call = ("dados_da_loja", {})
-    elif _PRICE_WORDS.search(humans[-1]) and (inst := _INSTRUMENTS.search(humans[-1])):
-        call = ("detalhar_produto", {"nome_ou_id": inst.group(1)})
+    elif inst := _INSTRUMENTS.search(humans[-1]):
+        # Price question -> one product (ambiguous names come back as options); otherwise a search.
+        call = (("detalhar_produto", {"nome_ou_id": inst.group(1)}) if _PRICE_WORDS.search(humans[-1])
+                else ("buscar_produtos", {"consulta": inst.group(1)}))
     if not call:
         return None
     return AIMessage(content="", tool_calls=[{"name": call[0], "args": call[1],
@@ -510,14 +534,16 @@ def forced_tool_call(messages: list[AnyMessage], state: dict | None = None) -> A
 def agent_node(state: State) -> dict:
     msgs = [SystemMessage(system_prompt()), *state["messages"], *context_notes(state["messages"], state.get("language"), state.get("gate"))]
     reply = recover_text_tool_calls(llm().invoke(msgs))
-    # Guardrail: a promise to check something must come with the tool call that checks it.
-    if _promised_without_acting(reply):
-        fix = HumanMessage("[verificação interna] Você disse que ia verificar, mas não chamou nenhuma ferramenta. "
-                           "Chame a ferramenta agora com os dados que o cliente já informou, ou peça só o dado que falta.")
-        reply = recover_text_tool_calls(llm().invoke([*msgs, reply, fix]))
-    # Fallback: unambiguous request, still no tool call -> the code calls the tool itself.
-    if not reply.tool_calls and (forced := forced_tool_call(state["messages"], state)):
-        reply = forced
+    if not reply.tool_calls and not _tool_called_this_turn(state["messages"]):
+        # Fallback (D-49): unambiguous request without a tool call -> the code calls the tool itself.
+        # Checked first: it costs no extra model call, so it is also the fastest fix.
+        if forced := forced_tool_call(state["messages"], state):
+            reply = forced
+        # Guardrail: a promise to check something must come with the tool call that checks it.
+        elif _promised_without_acting(reply):
+            fix = HumanMessage("[verificação interna] Você disse que ia verificar, mas não chamou nenhuma ferramenta. "
+                               "Chame a ferramenta agora com os dados que o cliente já informou, ou peça só o dado que falta.")
+            reply = recover_text_tool_calls(llm().invoke([*msgs, reply, fix]))
     # Guardrail: never claim a complaint was recorded unless the tool actually recorded it this turn.
     if not reply.tool_calls and _CLAIMS_RECORDED.search(reply.content or "") and not _recorded_this_turn(state["messages"]):
         fix = HumanMessage("[verificação interna] Nada foi registrado ainda. Não diga que registrou: "

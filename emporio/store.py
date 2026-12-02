@@ -154,6 +154,21 @@ def search_products(query: str = "", category: str = "", max_price: float | None
     return results[:limit]
 
 
+def catalog_overview() -> dict:
+    """What the store sells right now: categories with available products and price range.
+    Categories with nothing for sale are listed apart, so the agent never offers them."""
+    groups: dict[str, list[float]] = {}
+    for p in _db()["products"].values():
+        v = _price_view(p)
+        if v["available"]:
+            groups.setdefault(v["category"], []).append(final_price(v))
+    with_items = [{"categoria": c, "produtos_disponiveis": len(prices),
+                   "a_partir_de_brl": min(prices), "ate_brl": max(prices)}
+                  for c, prices in sorted(groups.items(), key=lambda kv: -len(kv[1]))]
+    empty = sorted(c["name"] for c in _db()["categories"].values() if c["name"] not in groups)
+    return {"categorias_com_produtos": with_items, "categorias_sem_produtos_no_momento": empty}
+
+
 def find_product(name_or_id: str) -> dict:
     """One product by id or name. Ambiguous names return up to 5 options to ask about (D-09)."""
     db = _db()
