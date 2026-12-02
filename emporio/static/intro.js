@@ -1,5 +1,5 @@
 /* Empório da Música: abertura da marca (ao carregar a página) e violão tocando (nova conversa).
-   Gerado por docs/brand/proposta-twos/src/make_intro.py. Desenho em SVG, sem imagens. */
+   Gerado por docs/brand/src/make_intro.py. Desenho em SVG, sem imagens. */
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
