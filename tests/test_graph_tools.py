@@ -95,3 +95,11 @@ def test_accessory_detection(text, expected):
 def test_manual_given_to_model_has_resolved_contacts():
     text = graph.manual_text()
     assert "empóriodamusica" not in text and "WhatsApp (67) 3321-4500" in text
+
+
+def test_facts_already_given_are_extracted():
+    from langchain_core.messages import AIMessage, HumanMessage
+    msgs = [HumanMessage("Me arrependi, posso devolver meu pedido 7?"), AIMessage("Me passa o e-mail?"),
+            HumanMessage("Meu e-mail é leticia.rocha@jmail.com")]
+    assert graph.facts_already_given(msgs) == {"numero_pedido": "7", "email_ou_telefone": "leticia.rocha@jmail.com"}
+    assert graph.facts_already_given([HumanMessage("pedido nº 12, telefone (67) 99789-0123")])["email_ou_telefone"]

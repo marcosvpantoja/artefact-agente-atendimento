@@ -24,8 +24,13 @@ from langgraph.graph.message import add_messages
 from . import clock, complaints, returns, store, store_info
 from .identity import Gate
 
+# Provider switch (D-43). Default: local Ollama, the setup that was evaluated.
+# "openrouter" serves the SAME open model (Qwen2.5 7B Instruct) for the public demo link.
+PROVIDER = os.environ.get("EMPORIO_PROVIDER", "ollama").lower()
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
-MODEL = os.environ.get("EMPORIO_MODEL", "qwen2.5:7b")
+OPENROUTER_URL = "https://openrouter.ai/api/v1"
+DEFAULT_MODELS = {"ollama": "qwen2.5:7b", "openrouter": "qwen/qwen-2.5-7b-instruct"}
+MODEL = os.environ.get("EMPORIO_MODEL", DEFAULT_MODELS.get(PROVIDER, "qwen2.5:7b"))
 NUM_CTX = 16384  # the full manual (~4.5k tokens) + history must fit; Ollama's default would truncate it
 
 WEEKDAYS = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
@@ -68,7 +73,7 @@ def asks_for_accessory(text: str) -> bool:
 REMINDER = """LEMBRETE ANTES DE RESPONDER:
 - Pedido de cordas, palhetas, cabos, cases, pedais ou amplificadores: a loja NÃO vende. Diga que trabalhamos só com instrumentos e que a equipe indica uma loja parceira pelo WhatsApp (67) 3321-4500.
 - Pergunta sobre um produto (mesmo vaga, como "o violão"): chame detalhar_produto ou buscar_produtos ANTES de responder e mostre as opções com preço.
-- Comparação de dois produtos: chame comparar_produtos imediatamente, sem perguntar antes.
+- Comparação de dois produtos: chame comparar_produtos imediatamente, sem perguntar antes, e inclua o preço de cada um.
 - Parcelamento: cite as parcelas máximas E a parcela mínima da faixa (manual 3.1).
 - Contato: e-mail contato@emporiodamusica.com.br; WhatsApp (67) 3321-4500; telefone (67) 3341-4444."""
 
@@ -280,6 +285,15 @@ def complaint_step(a: dict, state: State) -> tuple[dict, dict]:
 
 @lru_cache(maxsize=1)
 def llm():
+    if PROVIDER == "openrouter":
+        from langchain_openai import ChatOpenAI  # optional dependency, only for the hosted demo
+        key = os.environ.get("OPENROUTER_API_KEY")
+        if not key:
+            raise RuntimeError("EMPORIO_PROVIDER=openrouter requires OPENROUTER_API_KEY")
+        return ChatOpenAI(model=MODEL, base_url=OPENROUTER_URL, api_key=key, temperature=0, seed=7,
+                          timeout=60, max_retries=2).bind_tools(TOOLS)
+    if PROVIDER != "ollama":
+        raise RuntimeError(f"unknown EMPORIO_PROVIDER: {PROVIDER} (use 'ollama' or 'openrouter')")
     return ChatOllama(model=MODEL, base_url=OLLAMA_URL, temperature=0, seed=7, num_ctx=NUM_CTX).bind_tools(TOOLS)
 
 
@@ -313,9 +327,35 @@ def _recorded_this_turn(messages: list[AnyMessage]) -> bool:
     return False
 
 
+_ORDER_NUM = re.compile(r"pedido\s*(?:n[ºo°.]*\s*)?#?\s*(\d{1,6})", re.I)
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+_PHONE = re.compile(r"\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}")
+
+
+def facts_already_given(messages: list[AnyMessage]) -> dict:
+    """Order number and contact the customer already typed. The 7B model sometimes asks for
+    them again and again (evaluation 2, scenario 10); the code reminds it instead."""
+    order = contact = None
+    for m in messages:
+        if isinstance(m, HumanMessage):
+            text = m.content if isinstance(m.content, str) else str(m.content)
+            if (o := _ORDER_NUM.search(text)):
+                order = o.group(1)
+            if (e := _EMAIL.search(text)) or (e := _PHONE.search(text)):
+                contact = e.group(0)
+    return {"numero_pedido": order, "email_ou_telefone": contact}
+
+
 def context_notes(messages: list[AnyMessage]) -> list[SystemMessage]:
     """Ephemeral notes appended after the history (not saved in the state)."""
     notes = [REMINDER]
+    given = facts_already_given(messages)
+    if given["numero_pedido"]:
+        known = f"pedido {given['numero_pedido']}"
+        if given["email_ou_telefone"]:
+            known += f" e contato {given['email_ou_telefone']}"
+        notes.append(f"[fato extraído pelo código] O cliente JÁ informou: {known}. Não peça de novo; "
+                     "use esses dados ao chamar consultar_pedido ou verificar_devolucao.")
     last_human = next((m for m in reversed(messages) if isinstance(m, HumanMessage)), None)
     if last_human and asks_for_accessory(last_human.content):
         notes.append("[fato verificado pelo código] O cliente pediu um acessório. A Empório da Música NÃO vende "
