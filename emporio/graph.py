@@ -33,18 +33,39 @@ env.load()  # .env with EMPORIO_PROVIDER / API keys, if present (git-ignored)
 PROVIDER = os.environ.get("EMPORIO_PROVIDER", "ollama").lower()
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 OPENROUTER_URL = "https://openrouter.ai/api/v1"
-DEFAULT_MODELS = {"ollama": "qwen2.5:7b", "openrouter": "qwen/qwen-2.5-7b-instruct", "gemini": "gemini-3.5-flash-lite"}
-API_KEYS = {"openrouter": "OPENROUTER_API_KEY", "gemini": "GEMINI_API_KEY"}
-BASE_URLS = {"openrouter": OPENROUTER_URL}
+DEFAULT_MODELS = {"ollama": "qwen2.5:7b", "openrouter": "qwen/qwen-2.5-7b-instruct", "gemini": "gemini-3.5-flash-lite",
+                  "groq": "openai/gpt-oss-120b"}
+API_KEYS = {"openrouter": "OPENROUTER_API_KEY", "gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY"}
+BASE_URLS = {"openrouter": OPENROUTER_URL, "groq": "https://api.groq.com/openai/v1"}
 MODEL = os.environ.get("EMPORIO_MODEL", DEFAULT_MODELS.get(PROVIDER, "qwen2.5:7b"))
-# D-59: when the free daily quota of the main model runs out, switch to a reserve model with its
-# own quota instead of failing the customer. Empty EMPORIO_FALLBACK_MODEL disables it.
+# D-59/D-60: a chain of free models. When one runs out of quota, Téo moves to the next instead of
+# failing the customer: main model -> reserve of the same provider -> Groq (only if GROQ_API_KEY is set).
 FALLBACK_MODEL = os.environ.get("EMPORIO_FALLBACK_MODEL", {"gemini": "gemini-3.1-flash-lite"}.get(PROVIDER, ""))
-ACTIVE = {"model": MODEL}
+GROQ_MODEL = os.environ.get("EMPORIO_GROQ_MODEL", DEFAULT_MODELS["groq"])
+CHAIN = [(PROVIDER, MODEL)]
+if FALLBACK_MODEL:
+    CHAIN.append((PROVIDER, FALLBACK_MODEL))
+if os.environ.get("GROQ_API_KEY") and PROVIDER != "groq":
+    CHAIN.append(("groq", GROQ_MODEL))
+ACTIVE = {"step": 0}  # position in CHAIN; process-wide, because quotas are per API key
+
+# Status lines for the interface (D-60): problems are shown outside the chat bubbles.
+# kind: "wait" (calls-per-minute limit, waiting), "warn" (moved to a reserve model),
+# "error" (no model could answer). Filled during a reply, read by Teo.reply.
+NOTICES: list[dict] = []
+
+
+def notice(kind: str, code: str, **info) -> None:
+    if not any(n["code"] == code and n.get("model") == info.get("model") for n in NOTICES):
+        NOTICES.append({"kind": kind, "code": code, **info})
 
 
 def active_model() -> str:
-    return ACTIVE["model"]
+    return CHAIN[ACTIVE["step"]][1]
+
+
+def active_provider() -> str:
+    return CHAIN[ACTIVE["step"]][0]
 NUM_CTX = 16384  # the full manual (~4.5k tokens) + history must fit; Ollama's default would truncate it
 
 WEEKDAYS = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
@@ -361,27 +382,29 @@ def complaint_step(a: dict, state: State) -> tuple[dict, dict]:
 # ------------------------------------------------------------------ graph
 
 @lru_cache(maxsize=1)
-def llm():
-    if PROVIDER == "gemini":
+def llm(provider: str | None = None, model: str | None = None):
+    provider = provider or active_provider()
+    model = model or active_model()
+    if provider == "gemini":
         # Native client (D-54): Gemini 3 requires its "thought signatures" to be sent back with
         # tool calls, which the generic OpenAI-compatible client drops (HTTP 400 on the 2nd call).
         from langchain_google_genai import ChatGoogleGenerativeAI
         key = os.environ.get("GEMINI_API_KEY")
         if not key:
             raise RuntimeError("EMPORIO_PROVIDER=gemini requires GEMINI_API_KEY (in the environment or .env)")
-        return ChatGoogleGenerativeAI(model=ACTIVE["model"], google_api_key=key, temperature=0, timeout=60,
+        return ChatGoogleGenerativeAI(model=model, google_api_key=key, temperature=0, timeout=60,
                                       max_retries=3).bind_tools(TOOLS)
-    if PROVIDER in API_KEYS:
+    if provider in API_KEYS:
         from langchain_openai import ChatOpenAI  # optional dependency, only for hosted models
-        key = os.environ.get(API_KEYS[PROVIDER])
+        key = os.environ.get(API_KEYS[provider])
         if not key:
-            raise RuntimeError(f"EMPORIO_PROVIDER={PROVIDER} requires {API_KEYS[PROVIDER]} (in the environment or .env)")
-        extra = {"seed": 7} if PROVIDER == "openrouter" else {}
-        return ChatOpenAI(model=MODEL, base_url=BASE_URLS[PROVIDER], api_key=key, temperature=0,
-                          timeout=60, max_retries=3, **extra).bind_tools(TOOLS)
-    if PROVIDER != "ollama":
-        raise RuntimeError(f"unknown EMPORIO_PROVIDER: {PROVIDER} (use 'ollama', 'gemini' or 'openrouter')")
-    return ChatOllama(model=MODEL, base_url=OLLAMA_URL, temperature=0, seed=7, num_ctx=NUM_CTX,
+            raise RuntimeError(f"provider {provider} requires {API_KEYS[provider]} (in the environment or .env)")
+        extra = {"seed": 7} if provider == "openrouter" else {}
+        return ChatOpenAI(model=model, base_url=BASE_URLS[provider], api_key=key, temperature=0,
+                          timeout=60, max_retries=2, **extra).bind_tools(TOOLS)
+    if provider != "ollama":
+        raise RuntimeError(f"unknown EMPORIO_PROVIDER: {provider} (use 'ollama', 'gemini', 'groq' or 'openrouter')")
+    return ChatOllama(model=model, base_url=OLLAMA_URL, temperature=0, seed=7, num_ctx=NUM_CTX,
                       keep_alive="1h").bind_tools(TOOLS)  # stay loaded: reloading costs seconds
 
 
@@ -390,29 +413,56 @@ _JSON_CALL = re.compile(r"\{\s*\"name\"\s*:\s*\"(\w+)\"\s*,\s*\"arguments\"\s*:\
 _CLAIMS_RECORDED = re.compile(r"\b(registrei|registrad[ao]|foi registrad)", re.I)
 
 
-def ask_model(msgs: list[AnyMessage]) -> AIMessage:
-    """One model call. Gemini returns content as a list of parts: a plain-text reply is flattened
-    to a string (the guards below read text); a tool-call reply is kept as is, because its
-    parts carry the "thought signature" Gemini needs back on the next call (D-54)."""
-    for wait in (0, 8, 20, 30):  # free tiers of hosted models limit calls per minute
+_DAILY = re.compile(r"PerDay|per day|\bRPD\b|\bTPD\b", re.I)
+
+
+def _rate_limited(e: Exception) -> bool:
+    return "RateLimit" in type(e).__name__ or "429" in str(e)[:200]
+
+
+def _portable(msgs: list[AnyMessage], provider: str) -> list[AnyMessage]:
+    """Gemini keeps replies as lists of parts (with thought signatures). Other providers expect
+    plain text, so a conversation that moves off Gemini mid-way is flattened for them."""
+    if provider == "gemini":
+        return msgs
+    return [m.model_copy(update={"content": m.text}) if isinstance(m, AIMessage) and not isinstance(m.content, str)
+            else m for m in msgs]
+
+
+def _call(provider: str, model: str, msgs: list[AnyMessage]) -> AIMessage:
+    """One model, retried on the calls-per-minute limit of free tiers. A daily-quota error is
+    raised at once: waiting does not help, the next model in the chain does."""
+    for wait in (0, 8, 20, 30):
+        if wait:
+            notice("wait", "rate_limit", model=model)
         time.sleep(wait)
         try:
-            reply = llm().invoke(msgs)
-            break
+            return llm(provider, model).invoke(_portable(msgs, provider))
         except Exception as e:  # noqa: BLE001 - only rate limits are retried here
-            if "RateLimit" not in type(e).__name__:
+            if not _rate_limited(e) or _DAILY.search(str(e)) or wait == 30:
                 raise
-            if "PerDay" in str(e) and FALLBACK_MODEL and ACTIVE["model"] != FALLBACK_MODEL:
-                print(f"[téo] cota diária de {ACTIVE['model']} esgotada; usando {FALLBACK_MODEL}", flush=True)
-                ACTIVE["model"] = FALLBACK_MODEL
-                try:
-                    reply = llm().invoke(msgs)
-                    break
-                except Exception as e2:  # noqa: BLE001
-                    if "RateLimit" not in type(e2).__name__:
-                        raise
-            if wait == 30:
+
+
+def ask_model(msgs: list[AnyMessage]) -> AIMessage:
+    """One model call along the free-model chain (D-59, D-60). Gemini returns content as a list of
+    parts: a plain-text reply is flattened to a string (the guards below read text); a tool-call
+    reply is kept as is, because its parts carry the "thought signature" Gemini needs back (D-54)."""
+    step = ACTIVE["step"]
+    while True:
+        provider, model = CHAIN[step]
+        try:
+            reply = _call(provider, model, msgs)
+            break
+        except Exception as e:  # noqa: BLE001
+            if not _rate_limited(e) or step + 1 >= len(CHAIN):
                 raise
+            daily = bool(_DAILY.search(str(e)))
+            nxt = CHAIN[step + 1][1]
+            print(f"[téo] {'cota diária' if daily else 'limite por minuto'} de {model} esgotado; usando {nxt}", flush=True)
+            notice("warn", "fallback", model=nxt, main=model, daily=daily)
+            step += 1
+            if daily:  # the daily quota does not come back today: stay on the next model
+                ACTIVE["step"] = step
     if not reply.tool_calls and not isinstance(reply.content, str):
         reply = reply.model_copy(update={"content": reply.text})
     return recover_text_tool_calls(reply)
@@ -684,12 +734,17 @@ class Teo:
     def reply(self, text: str, language: str = "pt-BR") -> str:
         snapshot = self.graph.get_state(self.config)
         turn = (snapshot.values.get("turn") or 0) + 1 if snapshot and snapshot.values else 1
+        NOTICES.clear()
+        self.notices = NOTICES
         try:
             out = self.graph.invoke({"messages": [HumanMessage(text)], "turn": turn, "language": language}, self.config)
         except Exception as e:  # recursion limit or model error: never crash the chat
             if os.environ.get("EMPORIO_DEBUG"):
                 raise
+            notice("error", "quota" if _rate_limited(e) else "model_error", error=type(e).__name__)
+            self.notices = list(NOTICES)
             return FALLBACK + f" ({type(e).__name__})"
+        self.notices = list(NOTICES)
         return (out["messages"][-1].text or "").strip() or FALLBACK
 
     def reply_messages(self, text: str, language: str = "pt-BR") -> list[str]:
