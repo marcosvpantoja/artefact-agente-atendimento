@@ -30,18 +30,24 @@ def run_scenario(sc: dict, run: int, tmp: Path) -> dict:
     clock.set_now(sc["now"] or clock.DEFAULT_NOW)
     complaints.LOG = tmp / f"reclamacoes-{sc['id']}-{run}.jsonl"
     teo = Teo(build(InMemorySaver()), f"sc{sc['id']}-{run}")
-    replies, tools, lines = [], [], []
+    replies, tools, lines, turns = [], [], [], []
     started = time.time()
     for text in sc["turns"]:
+        t0 = time.time()
         messages = teo.reply_messages(text)
+        secs = round(time.time() - t0, 1)
         answer = "\n\n".join(messages)
         called = teo.tool_calls()
+        models = getattr(teo, "models_used", [])
+        turns.append({"cliente": text, "teo": messages, "ferramentas": called, "segundos": secs,
+                      "modelos": models, "avisos": list(getattr(teo, "notices", []))})
         tools += [c["name"] for c in called]
         replies.append(answer)
         lines.append(f"**Cliente:** {text}\n")
         for c in called:
             lines.append(f"> ferramenta: `{c['name']}({c['args']})`\n")
         lines += [f"**Téo:** {m}\n" for m in messages]  # one WhatsApp-style message per line (D-55)
+        lines.append(f"_{secs} s · {', '.join(models) or 'sem modelo'}_\n")
     text = _norm("\n".join(replies))
     checks = {}
     for pattern in sc["tools"]:
@@ -70,7 +76,7 @@ def run_scenario(sc: dict, run: int, tmp: Path) -> dict:
     if sc.get("recorded"):
         checks["reclamação gravada"] = complaints.LOG.exists()
     return {"passed": all(checks.values()), "checks": checks, "seconds": round(time.time() - started),
-            "transcript": "\n".join(lines)}
+            "transcript": "\n".join(lines), "turns": turns}
 
 
 PAUSE = 4  # seconds between conversations on hosted models (free-tier calls per minute)
@@ -85,7 +91,7 @@ def main() -> None:
     tmp.mkdir(exist_ok=True)
     OUT = HERE / "results" / f"{PROVIDER}-{MODEL}".replace("/", "-").replace(":", "-")
     (OUT / "transcripts").mkdir(parents=True, exist_ok=True)
-    rows, details = [], []
+    rows, details, all_runs = [], [], []
     rate_limited = 0
     for sc in SCENARIOS:
         if args.only and sc["id"] not in args.only:
@@ -104,6 +110,8 @@ def main() -> None:
             if PROVIDER != "ollama":
                 time.sleep(PAUSE)
             results.append(r)
+            all_runs.append({"id": sc["id"], "use_case": sc["use_case"], "now": sc["now"] or clock.DEFAULT_NOW,
+                             "run": run, "passed": r["passed"], "checks": r["checks"], "turns": r["turns"]})
             (OUT / "transcripts" / f"scenario-{sc['id']:02d}-run-{run}.md").write_text(
                 f"# Cenário {sc['id']} — {sc['use_case']} (rodada {run})\n\n"
                 f"Agora simulado: {sc['now'] or clock.DEFAULT_NOW}\n\n{r['transcript']}", encoding="utf-8")
@@ -126,6 +134,9 @@ def main() -> None:
     if rate_limited:
         report.append(f"\nConversas refeitas por limite de uso da API (não contam como falha do agente): {rate_limited}")
     (OUT / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+    import json
+    (OUT / "results.json").write_text(json.dumps({"model": MODEL, "provider": PROVIDER, "runs": all_runs},
+                                                 ensure_ascii=False, indent=1), encoding="utf-8")
     print("\n".join(report))
 
 

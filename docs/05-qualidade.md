@@ -55,7 +55,7 @@ O enunciado pede atendimento humano e o manual (7.1 e 7.2) define o tom: "inform
 
 O plano gratuito limita pedidos por minuto (15) e por dia (500). Uma conversa interrompida por esse limite não diz nada sobre o agente: a avaliação espera alguns segundos entre conversas, refaz a conversa cortada depois de 1 minuto e informa no relatório quantas foram refeitas. Se a cota diária acabar no meio, o relatório avisa que o modelo reserva foi usado (D-59). Uma avaliação completa gasta de 150 a 200 pedidos; por isso roda uma vez por dia.
 
-Resultados e conversas ficam por modelo em `evals/results/<provedor>-<modelo>/` (`report.md` e `transcripts/`).
+Resultados e conversas ficam por modelo em `evals/results/<provedor>-<modelo>/` (`report.md`, `transcripts/`, `results.json` e `relatorio.html`, a página com cada conversa em formato de chat, tempo e modelo de cada resposta, gerada por `python -m evals.report_html`).
 
 ## Histórico de resultados
 
@@ -68,6 +68,6 @@ Resultados e conversas ficam por modelo em `evals/results/<provedor>-<modelo>/` 
 | 01/12 | qwen2.5:7b (local) | 3 | **42/45** | Única falha: comparação com mais de 120 palavras |
 | 02/12 | Gemini 3.5 Flash Lite | 3 | 36/45 | As 9 falhas vieram do limite por minuto do plano gratuito, não do agente → avaliação refaz conversas cortadas (D-54) |
 | 02/12 | Gemini 3.5 Flash Lite | 3 | **44/45** | Única falha: produto esgotado sem a palavra "esgotado" numa rodada. Rodou antes da frase de preço pelo código (D-57); os arquivos dessa rodada foram apagados por engano ao iniciar a seguinte |
-| 02/12 | Gemini 3.5 Flash Lite | 3 | *pendente* | Avaliação final com a versão entregue |
+| 02/12 | Gemini 3.5 Flash Lite + fila de reserva (D-67) | 3 | **42/45** (44/45 revisada) | Avaliação final: duas falhas eram da checagem do cenário 13 ("encerramos o expediente" sem a palavra "fechado"); uma real, do modelo reserva `gpt-oss-120b` na devolução. Mediana 2,0 s por resposta. Detalhes em `07-avaliacao-final.md` |
 
 **Como o resultado é mostrado:** cada cenário roda 3 vezes; o relatório lista quantas rodadas passaram em cada checagem. Falhas não são escondidas: entram no README como limitação, com o motivo provável.

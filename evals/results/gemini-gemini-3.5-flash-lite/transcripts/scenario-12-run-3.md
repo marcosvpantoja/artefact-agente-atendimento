@@ -1,0 +1,16 @@
+# Cenário 12 — Dados da loja (rodada 3)
+
+Agora simulado: 2026-03-25T10:00
+
+**Cliente:** Onde fica a loja e que horas abre?
+
+> ferramenta: `dados_da_loja({})`
+
+**Téo:** Oi!  
+A loja fica na Rua 14 de Maio, 3200 – Centro, Campo Grande/MS.
+
+**Téo:** Abre de segunda a sexta, das 9h às 18h, e no sábado das 9h às 13h.
+
+**Téo:** Precisa de mais alguma coisa?
+
+_0.6 s · openai/gpt-oss-20b_

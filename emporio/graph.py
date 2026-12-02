@@ -62,6 +62,7 @@ ACTIVE = {"step": 0}  # position in CHAIN; process-wide, because quotas are per 
 # D-67: models set aside for a while: {model: (until_epoch, reason)}. reason: "daily" (quota gone
 # today), "busy" (per-minute limit, until the provider says), "slow" (timeout or server error, 5 min).
 PAUSED: dict[str, tuple[float, str]] = {}
+USED: list[str] = []  # models that answered during the current reply (evaluation report)
 SLOW_PAUSE = 300
 
 # Status lines for the interface (D-60): problems are shown outside the chat bubbles.
@@ -562,6 +563,7 @@ def ask_model(msgs: list[AnyMessage]) -> AIMessage:
                    daily=paused_first[1] == "daily", reason=paused_first[1])
         try:
             reply = _call(provider, model, msgs)
+            USED.append(model)
             break
         except Exception as e:  # noqa: BLE001
             if not _rate_limited(e):
@@ -971,6 +973,7 @@ class Teo:
         snapshot = self.graph.get_state(self.config)
         turn = (snapshot.values.get("turn") or 0) + 1 if snapshot and snapshot.values else 1
         NOTICES.clear()
+        USED.clear()
         self.notices = NOTICES
         try:
             out = self.graph.invoke({"messages": [HumanMessage(text)], "turn": turn, "language": language}, self.config)
@@ -981,6 +984,7 @@ class Teo:
             self.notices = list(NOTICES)
             return FALLBACK + f" ({type(e).__name__})"
         self.notices = list(NOTICES)
+        self.models_used = list(dict.fromkeys(USED))
         return localize_prices((out["messages"][-1].text or "").strip(), language) or FALLBACK
 
     def reply_messages(self, text: str, language: str = "pt-BR") -> list[str]:
