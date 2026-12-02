@@ -42,21 +42,24 @@ T = {
               "dark": "Tema escuro", "dark_info": "Fundo escuro na tela. A escolha fica salva neste navegador.",
               "restart": "Nova conversa", "restart_info": "Apaga esta conversa e começa outra do zero.",
               "limit": "Esta conversa chegou ao limite da demonstração. Recarregue a página para começar outra.",
-              "empty": "Oi! Eu sou o Téo, da Empório da Música. Pergunte sobre um instrumento, um pedido ou as regras da loja."},
+              "empty": "Oi, eu sou o Téo! Como posso ajudar?",
+              "lang": "Idioma", "lang_info": "Muda a tela e as respostas do Téo. Preços e pagamentos continuam em reais (R$). A página recarrega."},
     "en": {"placeholder": "Type your message…", "typing": TYPING, "tools_title": "Tools used", "settings": "Settings",
            "show_tools": "Show what Téo checks",
            "show_tools_info": "Shows, above each reply, what he checked in the store: products, orders or rules.",
            "dark": "Dark theme", "dark_info": "Dark background. Your choice is saved in this browser.",
            "restart": "New conversation", "restart_info": "Clears this conversation and starts a new one.",
            "limit": "This conversation reached the demo limit. Reload the page to start another one.",
-           "empty": "Hi! I'm Téo, from Empório da Música. Ask about an instrument, an order or the store rules."},
+           "empty": "Hi, I'm Téo! How can I help?",
+              "lang": "Language", "lang_info": "Changes the screen and Téo's replies. Prices and payments stay in Brazilian reais (R$). The page reloads."},
     "es": {"placeholder": "Escribe tu mensaje…", "typing": TYPING, "tools_title": "Herramientas consultadas",
            "settings": "Configuración", "show_tools": "Mostrar consultas de Téo",
            "show_tools_info": "Muestra, encima de cada respuesta, lo que consultó en la tienda: productos, pedidos o reglas.",
            "dark": "Tema oscuro", "dark_info": "Fondo oscuro. La elección queda guardada en este navegador.",
            "restart": "Nueva conversación", "restart_info": "Borra esta conversación y empieza otra desde cero.",
            "limit": "Esta conversación llegó al límite de la demo. Recarga la página para empezar otra.",
-           "empty": "¡Hola! Soy Téo, de Empório da Música. Pregunta por un instrumento, un pedido o las reglas de la tienda."},
+           "empty": "¡Hola, soy Téo! ¿En qué te ayudo?",
+              "lang": "Idioma", "lang_info": "Cambia la pantalla y las respuestas de Téo. Precios y pagos siguen en reales (R$). La página se recarga."},
 }
 
 
@@ -137,8 +140,20 @@ def new_session() -> dict:
 
 def from_link(request: gr.Request):
     """Reads ?data=, ?idioma= and ?ferramentas= from the link (D-56)."""
+    s = apply_link(new_session(), request)
+    t = T[s["lang"]]
+    return (s, gr.update(value=s["lang"]), lang_title(t), info(t["lang_info"]),
+            gr.update(placeholder=t["empty"]), gr.update(placeholder=t["placeholder"]),
+            gr.update(value=s["tools"], label=t["show_tools"]), gr.update(label=t["dark"]),
+            gr.update(value=t["restart"]), settings_title(t), info(t["show_tools_info"]), info(t["dark_info"]),
+            info(t["restart_info"]))
+
+
+def apply_link(s: dict, request: gr.Request | None) -> dict:
+    """Puts ?idioma=, ?data= and ?ferramentas= into the session. Also called on the first message:
+    the state set by the page load did not always reach the chat events (D-66)."""
     q = dict(request.query_params) if request else {}
-    s = new_session()
+    s = {**s, "linked": True}
     if q.get("idioma") in T:
         s["lang"] = q["idioma"]
     if q.get("data"):
@@ -148,11 +163,14 @@ def from_link(request: gr.Request):
         except ValueError:
             pass
     s["tools"] = q.get("ferramentas") in ("1", "sim", "true")
-    t = T[s["lang"]]
-    return (s, gr.update(placeholder=t["empty"]), gr.update(placeholder=t["placeholder"]),
-            gr.update(value=s["tools"], label=t["show_tools"]), gr.update(label=t["dark"]),
-            gr.update(value=t["restart"]), settings_title(t), info(t["show_tools_info"]), info(t["dark_info"]),
-            info(t["restart_info"]))
+    return s
+
+
+LANG_CHOICES = [("Português", "pt-BR"), ("English", "en"), ("Español", "es")]  # each in its own language
+
+
+def lang_title(t: dict) -> str:
+    return f'<p class="set-label-text">{t["lang"]}</p>'
 
 
 def settings_title(t: dict) -> str:
@@ -169,7 +187,7 @@ def set_tools(on: bool, session: dict) -> dict:
 
 def restart(session: dict):
     """New conversation with the same settings (language, simulated date, tools)."""
-    s = {**new_session(), **{k: session[k] for k in ("lang", "now", "tools")}}
+    s = {**new_session(), **{k: session[k] for k in ("lang", "now", "tools", "linked") if k in session}}
     return s, []
 
 
@@ -307,6 +325,16 @@ footer, .built-with, .show-api { display: none !important; }
 #restart:focus-visible { outline: 2px solid var(--teo-detail) !important; outline-offset: 2px; }
 #settings > div:has(+ #restart) { border-bottom: 1px solid var(--teo-line) !important; padding-bottom: var(--teo-space-3) !important; }
 #settings { width: 300px !important; gap: 0 !important; }
+.set-label-text { margin: var(--teo-space-2) 0 var(--teo-space-2) !important; color: var(--teo-fg) !important; font-size: 14px !important; font-weight: 600 !important; }
+#lang .wrap { display: flex !important; gap: 4px !important; padding: 3px !important; border-radius: 999px !important;
+  background: var(--teo-bg) !important; border: 1px solid var(--teo-line) !important; flex-wrap: nowrap !important; }
+#lang label { flex: 1 1 0 !important; justify-content: center !important; margin: 0 !important; padding: 6px 4px !important;
+  border: 0 !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important;
+  color: var(--teo-muted) !important; font-size: 13px !important; font-weight: 600 !important; cursor: pointer; }
+#lang label:has(input:checked), #lang label.selected { background: var(--teo-accent) !important; color: #fff !important; }
+#lang input { position: absolute !important; opacity: 0 !important; width: 1px !important; height: 1px !important; }
+#lang label:has(input:focus-visible) { outline: 2px solid var(--teo-detail) !important; outline-offset: 2px; }
+#lang label span { color: inherit !important; margin: 0 !important; }
 #settings .set-title, #settings .set-info, #settings .set-title *, #settings .set-info * { padding: 0 !important; min-height: 0 !important; }
 #settings .set-info-text { padding-bottom: var(--teo-space-2) !important; }
 @media (max-width: 860px) { #page { padding-top: 60px !important; } }
@@ -346,12 +374,32 @@ TOGGLE_PANEL = "() => { document.getElementById('settings').classList.toggle('op
 # mid-conversation also reveals the tools of the earlier replies.
 SHOW_TOOLS = "(on, s) => { document.body.classList.toggle('teo-show-tools', !!on); return [on, s]; }"
 CLOSE_PANEL = "() => { document.getElementById('settings').classList.remove('open'); }"
+# Language (D-66): saved in the browser and put in the link (?idioma=), then the page reloads so the
+# whole screen and the conversation start over in that language. The brand is the same in every language.
+SET_LANG = """(v) => { try { localStorage.setItem('teo-lang', v); } catch (e) {}
+  const u = new URL(location.href); u.searchParams.set('idioma', v); location.replace(u.toString()); }"""
+# Runs in <head> before the page draws: a saved language without ?idioma= in the link reloads with it;
+# a language in the link wins and is saved.
+LANG_HEAD = """<script>(function () { try { const u = new URL(location.href), q = u.searchParams.get('idioma');
+  if (q) { localStorage.setItem('teo-lang', q); return; }
+  const saved = localStorage.getItem('teo-lang');
+  if (saved && saved !== 'pt-BR') { u.searchParams.set('idioma', saved); location.replace(u.toString()); }
+} catch (e) {} })();</script>"""
+# Brand animations (D-65): emporio/static/intro.js plays the "Empório da Música" opening on every page
+# load (F5) and the guitar playing on every "Nova conversa". A click skips them.
+INTRO_JS = (ROOT / "emporio" / "static" / "intro.js").read_text(encoding="utf-8")
+PLAY_GUITAR = "() => { if (window.teoIntro) window.teoIntro.guitar(); }"
 SET_THEME = """(on) => { document.body.classList.toggle('dark', !!on);
   try { localStorage.setItem('teo-theme', on ? 'dark' : 'light'); } catch (e) {} }"""
 INIT_THEME = """() => { let saved = null; try { saved = localStorage.getItem('teo-theme'); } catch (e) {}
   const dark = saved ? saved === 'dark' : true;  // dark theme by default (D-62)
   document.body.classList.toggle('dark', dark);
-  const g = document.getElementById('gear'); if (g) { g.setAttribute('aria-label', 'Configurações'); g.title = 'Configurações'; }
+  const lang = new URL(location.href).searchParams.get('idioma');
+  const label = ({ en: 'Settings', es: 'Configuración' })[lang] || 'Configurações';
+  document.documentElement.lang = lang || 'pt-BR';
+  const tools = new URL(location.href).searchParams.get('ferramentas');
+  document.body.classList.toggle('teo-show-tools', ['1', 'sim', 'true'].includes(tools));
+  const g = document.getElementById('gear'); if (g) { g.setAttribute('aria-label', label); g.title = label; }
   return dark; }"""
 
 CSS = (DS / "tokens.css").read_text(encoding="utf-8") + (DS / "components.css").read_text(encoding="utf-8") + GRADIO_MAP + ICON_CSS
@@ -374,6 +422,10 @@ with gr.Blocks(title="Téo · Empório da Música", fill_height=True, fill_width
     with gr.Column(elem_id="settings"):
         t0 = T["pt-BR"]
         title_html = gr.HTML(settings_title(t0), elem_classes="set-title")
+        # Language (D-66): screen + Téo's replies; money stays in reais. Changing it reloads the page.
+        lang_title_html = gr.HTML(lang_title(t0), elem_classes="set-title")
+        lang_rd = gr.Radio(LANG_CHOICES, value="pt-BR", show_label=False, container=False, elem_id="lang")
+        lang_info = gr.HTML(info(t0["lang_info"]), elem_classes="set-info")
         tools_cb = gr.Checkbox(label=t0["show_tools"], value=False, container=False, elem_classes="set-switch")
         tools_info = gr.HTML(info(t0["show_tools_info"]), elem_classes="set-info")
         dark_cb = gr.Checkbox(label=t0["dark"], value=False, container=False, elem_id="dark-toggle", elem_classes="set-switch")
@@ -387,16 +439,22 @@ with gr.Blocks(title="Téo · Empório da Música", fill_height=True, fill_width
         box = gr.MultimodalTextbox(elem_id="composer", placeholder=T["pt-BR"]["placeholder"], show_label=False,
                                    file_count="none", sources=[], submit_btn=True, autofocus=True, container=False)
 
-    def send(message: dict, history: list, sess: dict):
+    def send(message: dict, history: list, sess: dict, request: gr.Request):
+        if not sess.get("linked"):
+            sess = apply_link(sess, request)
         for _, h, s in respond((message or {}).get("text", ""), history, sess):
             yield gr.update(value=None), h, s
 
     box.submit(send, [box, chat, session], [box, chat, session], concurrency_limit=1)
-    demo.load(from_link, None, [session, chat, box, tools_cb, dark_cb, restart_btn,
+    demo.load(from_link, None, [session, lang_rd, lang_title_html, lang_info, chat, box, tools_cb, dark_cb, restart_btn,
                                 title_html, tools_info, dark_info, restart_info])
     gear.click(None, None, None, js=TOGGLE_PANEL)
-    tools_cb.change(set_tools, [tools_cb, session], session, js=SHOW_TOOLS)
+    # .input (only the viewer's click): .change also fired when the page load set the switch from the link
+    # and wrote an old session back, losing ?idioma= (D-66)
+    tools_cb.input(set_tools, [tools_cb, session], session, js=SHOW_TOOLS)
     dark_cb.input(None, dark_cb, None, js=SET_THEME)
+    lang_rd.input(None, lang_rd, None, js=SET_LANG)
+    restart_btn.click(None, None, None, js=PLAY_GUITAR)
     restart_btn.click(restart, session, [session, chat]).then(None, None, None, js=CLOSE_PANEL)
     demo.load(None, None, dark_cb, js=INIT_THEME)
 
@@ -417,6 +475,6 @@ def warm_up() -> None:
 
 if __name__ == "__main__":
     threading.Thread(target=warm_up, daemon=True).start()
-    demo.launch(theme=THEME, css=CSS, allowed_paths=[str(LOGOS)],
+    demo.launch(theme=THEME, css=CSS, head=LANG_HEAD + f"<script>{INTRO_JS}</script>", allowed_paths=[str(LOGOS)],
                 favicon_path=AVATAR, server_name=os.environ.get("HOST", "127.0.0.1"),
                 server_port=int(os.environ.get("PORT", "7860")))

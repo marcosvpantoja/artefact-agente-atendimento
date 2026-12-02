@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Téo, atendente virtual do Empório da Música">
+<title>Téo, atendente virtual do Empório da Música</title>
+<defs>
+ <!-- borda tremida de desenho à mão -->
+ <filter id="hand" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/>
+  <feDisplacementMap in="SourceGraphic" in2="w" scale="7" result="d"/>
+  <!-- textura de lápis/giz dentro das formas -->
+  <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="8" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05" result="speck"/>
+  <feComposite in="speck" in2="d" operator="in" result="sp"/>
+  <feComposite in="d" in2="sp" operator="arithmetic" k1="0" k2="1" k3="-.38" k4="0"/>
+ </filter>
+ <filter id="line" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5"/>
+  <feDisplacementMap in="SourceGraphic" scale="4"/>
+ </filter>
+ <clipPath id="c"><rect width="512" height="512"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+ <rect width="512" height="512" fill="#2F4636" filter="url(#hand)"/>
+ <g transform="translate(-47,-40) scale(1.18)">
+ <g filter="url(#hand)">
+  <!-- tronco: suéter mostarda e alça do violão -->
+  <path d="M 70,560 C 80,440 140,392 214,378 L 300,378 C 380,390 440,440 450,560 Z" fill="#D69A33"/>
+  <path d="M 214,378 C 230,410 285,412 300,378 Z" fill="#B97D24"/>
+  <path d="M 150,420 C 230,460 330,520 380,560 L 340,560 C 290,526 210,478 132,446 Z" fill="#6B3B22"/>
+  <!-- pescoço -->
+  <path d="M 222,318 L 292,318 L 300,384 C 280,404 236,404 214,384 Z" fill="#C9804A"/>
+  <!-- orelha -->
+  <ellipse cx="338" cy="250" rx="24" ry="34" fill="#DC9560" transform="rotate(12 338 250)"/>
+  <!-- rosto em três quartos -->
+  <path d="M 172,210 C 172,140 222,112 268,114 C 318,116 352,150 350,214 C 348,276 322,330 266,346 C 220,352 186,318 176,276 Z" fill="#E3A46C"/>
+  <!-- cabelo curto e cheio, com franja -->
+  <path d="M 160,214 C 140,150 176,92 240,82 C 300,70 356,100 366,160 C 372,196 364,230 352,250 C 350,212 340,184 318,168 C 296,186 248,190 214,176 C 200,196 186,206 180,236 C 170,232 164,226 160,214 Z" fill="#3B2316"/>
+  <path d="M 214,176 C 236,150 280,150 318,168 C 296,176 254,182 214,176 Z" fill="#4E2F1E"/>
+  <g fill="none" stroke="#5A3622" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M 200,120 C 230,100 270,96 300,104"/><path d="M 186,150 C 200,130 220,120 240,116"/><path d="M 320,120 C 340,134 352,152 356,176"/></g>
+  <!-- bochecha -->
+  <ellipse cx="300" cy="266" rx="24" ry="14" fill="#D2714A" opacity=".45"/>
+  <ellipse cx="200" cy="262" rx="16" ry="11" fill="#D2714A" opacity=".35"/>
+ </g>
+ <!-- traços do rosto: olhos fechados sorrindo, nariz em gancho, sorriso -->
+ <g filter="url(#line)" fill="none" stroke="#2A160C" stroke-width="5" stroke-linecap="round">
+  <path d="M 206,228 C 214,218 226,218 234,228"/>
+  <path d="M 276,226 C 285,215 299,215 308,225"/>
+  <path d="M 252,212 C 248,240 238,262 246,276 C 252,284 264,282 270,276"/>
+  <path d="M 248,304 C 262,314 280,310 292,296"/>
+  <path d="M 202,206 C 212,200 226,200 236,204" stroke-width="4.5"/>
+  <path d="M 276,200 C 288,194 302,196 312,202" stroke-width="4.5"/>
+ </g>
+</g>
+</g>
+</svg>

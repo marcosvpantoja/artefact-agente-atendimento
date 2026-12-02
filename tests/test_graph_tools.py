@@ -310,3 +310,11 @@ def test_polish_removes_robot_excuse_and_detects_team_promises():
     assert "assistente virtual" not in out and "Essa trava é automática." in out
     assert graph._PROMISES_TEAM.search("vou pedir para nossa equipe verificar o que houve")
     assert not graph._PROMISES_TEAM.search("Você pode chamar nossa equipe no WhatsApp.")
+
+
+def test_price_sentence_words_follow_language_but_money_stays_in_reais():
+    from emporio.graph import localize_prices
+    s = "Sai por R$ 5.400,00 (R$ 5.130,00 no PIX), ou até 12x de R$ 450,00 sem juros."
+    assert localize_prices(s, "en").endswith("(R$ 5.130,00 with PIX), or up to 12x of R$ 450,00 interest-free.")
+    assert "sin intereses" in localize_prices(s, "es") and "R$ 450,00" in localize_prices(s, "es")
+    assert localize_prices(s, "pt-BR") == s

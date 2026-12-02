@@ -890,6 +890,22 @@ FALLBACK = ("Desculpa, me enrolei aqui. Pode repetir? Se preferir, fale com a eq
             "WhatsApp (67) 3321-4500.")
 
 
+_PRICE_TRANSLATIONS = {
+    "en": [(r"\bno PIX\b", "with PIX"), (r",? ou até (\d+)x de (R\$ ?[\d.,]+) sem juros", r", or up to \1x of \2 interest-free"),
+           (r"\bsem juros\b", "interest-free")],
+    "es": [(r"\bno PIX\b", "con PIX"), (r",? ou até (\d+)x de (R\$ ?[\d.,]+) sem juros", r", o hasta \1x de \2 sin intereses"),
+           (r"\bsem juros\b", "sin intereses")],
+}
+
+
+def localize_prices(text: str, language: str = "pt-BR") -> str:
+    """The price sentence is written by the code in Portuguese (D-57) and the model copies it; in English
+    or Spanish only its words are translated. Values stay in reais (R$), as in the store (D-66)."""
+    for pat, rep in _PRICE_TRANSLATIONS.get(language, []):
+        text = re.sub(pat, rep, text)
+    return text
+
+
 class Teo:
     """Thin wrapper used by the CLI and the evaluation: one instance per conversation id."""
 
@@ -911,7 +927,7 @@ class Teo:
             self.notices = list(NOTICES)
             return FALLBACK + f" ({type(e).__name__})"
         self.notices = list(NOTICES)
-        return (out["messages"][-1].text or "").strip() or FALLBACK
+        return localize_prices((out["messages"][-1].text or "").strip(), language) or FALLBACK
 
     def reply_messages(self, text: str, language: str = "pt-BR") -> list[str]:
         """The reply split into WhatsApp-style messages (D-55)."""
