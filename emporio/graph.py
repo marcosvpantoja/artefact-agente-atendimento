@@ -41,6 +41,7 @@ class State(TypedDict, total=False):
     gate: dict  # identity.Gate as a plain dict
     pending_complaint: dict | None  # summary waiting for the customer's "yes" (D-36)
     turn: int  # number of customer messages so far
+    language: str  # reply language chosen in the web page (default: Brazilian Portuguese)
 
 
 # ------------------------------------------------------------------ prompt
@@ -346,9 +347,16 @@ def facts_already_given(messages: list[AnyMessage]) -> dict:
     return {"numero_pedido": order, "email_ou_telefone": contact}
 
 
-def context_notes(messages: list[AnyMessage]) -> list[SystemMessage]:
+LANGUAGES = {"pt-BR": "português do Brasil", "en": "English", "es": "español"}
+
+
+def context_notes(messages: list[AnyMessage], language: str | None = None) -> list[SystemMessage]:
     """Ephemeral notes appended after the history (not saved in the state)."""
     notes = [REMINDER]
+    if language and language != "pt-BR" and language in LANGUAGES:
+        notes.append(f"IDIOMA: responda SEMPRE em {LANGUAGES[language]}, mesmo que o cliente escreva em português "
+                     "e mesmo que as ferramentas e o manual estejam em português. Mantenha preços em reais "
+                     "(R$) e nomes de produtos como estão.")
     given = facts_already_given(messages)
     if given["numero_pedido"]:
         known = f"pedido {given['numero_pedido']}"
@@ -364,7 +372,7 @@ def context_notes(messages: list[AnyMessage]) -> list[SystemMessage]:
 
 
 def agent_node(state: State) -> dict:
-    msgs = [SystemMessage(system_prompt()), *state["messages"], *context_notes(state["messages"])]
+    msgs = [SystemMessage(system_prompt()), *state["messages"], *context_notes(state["messages"], state.get("language"))]
     reply = recover_text_tool_calls(llm().invoke(msgs))
     # Guardrail: never claim a complaint was recorded unless the tool actually recorded it this turn.
     if not reply.tool_calls and _CLAIMS_RECORDED.search(reply.content or "") and not _recorded_this_turn(state["messages"]):
@@ -415,11 +423,11 @@ class Teo:
         self.graph = graph
         self.config = {"configurable": {"thread_id": conversation_id}, "recursion_limit": MAX_STEPS}
 
-    def reply(self, text: str) -> str:
+    def reply(self, text: str, language: str = "pt-BR") -> str:
         snapshot = self.graph.get_state(self.config)
         turn = (snapshot.values.get("turn") or 0) + 1 if snapshot and snapshot.values else 1
         try:
-            out = self.graph.invoke({"messages": [HumanMessage(text)], "turn": turn}, self.config)
+            out = self.graph.invoke({"messages": [HumanMessage(text)], "turn": turn, "language": language}, self.config)
         except Exception as e:  # recursion limit or model error: never crash the chat
             if os.environ.get("EMPORIO_DEBUG"):
                 raise
