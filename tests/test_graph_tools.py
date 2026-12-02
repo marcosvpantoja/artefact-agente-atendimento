@@ -103,3 +103,62 @@ def test_facts_already_given_are_extracted():
             HumanMessage("Meu e-mail é leticia.rocha@jmail.com")]
     assert graph.facts_already_given(msgs) == {"numero_pedido": "7", "email_ou_telefone": "leticia.rocha@jmail.com"}
     assert graph.facts_already_given([HumanMessage("pedido nº 12, telefone (67) 99789-0123")])["email_ou_telefone"]
+
+
+def test_customer_first_name_note_after_identity():
+    notes = graph.context_notes([], None, {"confirmed_customer": "14"})[0].content
+    assert "Letícia" in notes
+    assert "se chama" not in graph.context_notes([], None, None)[0].content
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Ótimo, Letícia! Vou verificar o seu pedido agora.", True),
+    ("Um momento, já vejo isso pra você.", True),
+    ("Let me check that for you.", True),
+    ("O violão sai por R$ 599,90. Quer comparar com outro?", False),
+])
+def test_promise_without_action_is_detected(text, expected):
+    from langchain_core.messages import AIMessage
+    assert graph._promised_without_acting(AIMessage(text)) is expected
+
+
+def test_forced_call_for_return_with_order_and_contact():
+    from langchain_core.messages import AIMessage, HumanMessage
+    msgs = [HumanMessage("Quero devolver meu pedido 7, veio com defeito"), AIMessage("Me passa o e-mail?"),
+            HumanMessage("Meu e-mail é leticia.rocha@jmail.com")]
+    call = graph.forced_tool_call(msgs).tool_calls[0]
+    assert call["name"] == "verificar_devolucao"
+    assert call["args"] == {"numero_pedido": "7", "email_ou_telefone": "leticia.rocha@jmail.com", "motivo": "defeito"}
+
+
+def test_forced_call_for_vague_price_question():
+    from langchain_core.messages import HumanMessage
+    call = graph.forced_tool_call([HumanMessage("Quanto custa o violão?")]).tool_calls[0]
+    assert call == {**call, "name": "detalhar_produto", "args": {"nome_ou_id": "violao"}}
+
+
+def test_no_forced_call_without_enough_data_or_after_a_tool():
+    from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
+    assert graph.forced_tool_call([HumanMessage("Cadê meu pedido 8?")]) is None  # contact missing: model asks
+    assert graph.forced_tool_call([HumanMessage("Oi, tudo bem?")]) is None
+    msgs = [HumanMessage("Quanto custa o violão?"), AIMessage("", tool_calls=[{"name": "detalhar_produto", "args": {}, "id": "x"}]),
+            ToolMessage("{}", tool_call_id="x", name="detalhar_produto")]
+    assert graph.forced_tool_call(msgs) is None
+
+
+def test_invented_name_is_replaced_or_removed():
+    assert graph.fix_names("Olá, Júlia! Tudo certo.", {"Letícia"}, "Letícia") == "Olá, Letícia! Tudo certo."
+    assert graph.fix_names("Peço desculpas, Júlia. Vou ver.", set(), None) == "Peço desculpas. Vou ver."
+    assert graph.fix_names("Claro, Letícia!", {"Letícia"}, None) == "Claro, Letícia!"
+
+
+def test_complaint_is_forced_when_name_and_problem_are_known():
+    from langchain_core.messages import AIMessage, HumanMessage
+    msgs = [HumanMessage("Meu nome é Letícia. O ukulele do pedido 7 chegou rachado, quero fazer uma reclamação."),
+            AIMessage("Poderia me informar o número do pedido?"), HumanMessage("Isso mesmo, pode registrar.")]
+    call = graph.forced_tool_call(msgs, {}).tool_calls[0]
+    assert call["name"] == "registrar_reclamacao" and call["args"]["nome"] == "Letícia"
+    assert call["args"]["numero_pedido"] == "7"
+    pending = {"nome": "Letícia", "problema": "tampa rachada", "numero_pedido": "7", "turn": 1}
+    call = graph.forced_tool_call(msgs, {"pending_complaint": pending}).tool_calls[0]
+    assert call["args"] == {"nome": "Letícia", "problema": "tampa rachada", "numero_pedido": "7"}

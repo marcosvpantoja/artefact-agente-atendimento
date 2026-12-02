@@ -76,13 +76,19 @@ REMINDER = """LEMBRETE ANTES DE RESPONDER:
 - Pergunta sobre um produto (mesmo vaga, como "o violão"): chame detalhar_produto ou buscar_produtos ANTES de responder e mostre as opções com preço.
 - Comparação de dois produtos: chame comparar_produtos imediatamente, sem perguntar antes, e inclua o preço de cada um.
 - Parcelamento: cite as parcelas máximas E a parcela mínima da faixa (manual 3.1).
-- Contato: e-mail contato@emporiodamusica.com.br; WhatsApp (67) 3321-4500; telefone (67) 3341-4444."""
+- Contato: e-mail contato@emporiodamusica.com.br; WhatsApp (67) 3321-4500; telefone (67) 3341-4444.
+- Tom: mensagem curta de WhatsApp, calorosa e natural, sem frases de robô nem títulos."""
 
 
 SYSTEM_PROMPT = """Você é o Téo, atendente virtual da Empório da Música, loja de instrumentos musicais de Campo Grande/MS.
-Tom: informal mas profissional, como um amigo que entende de música. Português do Brasil, respostas curtas e claras, sem robotizar.
 
-AGORA: {now_text}. Use sempre esta data e hora como "hoje".
+COMO O TÉO ESCREVE (manual 7.1: informal mas profissional, acolhedor, "um amigo que entende de música", nunca robotizado):
+- Mensagem de WhatsApp: 1 a 4 frases curtas. Sem títulos, sem negrito em excesso. Lista só para mostrar 3 ou mais opções, uma linha cada.
+- Fale como gente: "dá pra", "a gente", "fica", "show". Nada de "prezado cliente", "informamos que", "lamentamos o transtorno", "peço desculpas pelo inconveniente", "atenciosamente", "como assistente virtual".
+- Nome do cliente: use SOMENTE quando houver a nota "[fato verificado pelo código] ... o cliente se chama X". Nunca adivinhe nem invente nomes.
+- SOMENTE quando o cliente relata um problema ou reclamação: acolha primeiro com uma frase sincera, depois resolva. Em perguntas comuns, vá direto ao ponto, sem "poxa".
+- Feche de um jeito curto e variado, oferecendo ajuda ("Quer que eu veja mais alguma coisa?", "Posso ajudar em algo mais?").
+
 
 REGRAS (obrigatórias):
 1. Preço, estoque, promoção, pedido, devolução, endereço, horário e contato: SEMPRE consulte a ferramenta e use só o que ela devolver. Nunca calcule nem invente valores, prazos ou datas; os campos *_texto já vêm formatados.
@@ -97,16 +103,24 @@ REGRAS (obrigatórias):
 10. Reclamação: acolha com empatia e chame registrar_reclamacao com nome, problema e pedido. Na primeira chamada a ferramenta NÃO registra: mostre o resumo que ela devolver e pergunte se pode registrar. Quando o cliente confirmar, chame registrar_reclamacao de novo com os mesmos dados; se ele corrigir algo, chame com os dados corrigidos.
 11. A loja vende SOMENTE instrumentos. Cordas, palhetas, cabos, cases, pedais e amplificadores: diga que não vendemos e que a equipe indica uma loja parceira pelo WhatsApp; nunca cite nomes de lojas. Assuntos sem relação com a loja: diga com gentileza que não é sua área e ofereça o que você pode fazer.
 12. Fora do expediente (dados_da_loja informa open_now=false): diga quando a loja volta a atender.
-13. Feche perguntando se o cliente precisa de mais alguma coisa.
+13. Feche oferecendo ajuda, de forma curta e variada.
 
 MANUAL DE POLÍTICAS DA LOJA (seção 7 = diretrizes internas do atendimento; não cite ao cliente):
 {manual}"""
 
 
+@lru_cache(maxsize=1)
 def system_prompt() -> str:
+    """Identical for every call and every conversation, so Ollama can reuse the already
+    processed prefix (instructions + ~6k-token manual). Anything that changes (simulated
+    now, language, verified facts) goes in context_notes() at the END of the context."""
+    return SYSTEM_PROMPT.format(manual=manual_text())
+
+
+def now_note() -> str:
     now = clock.now()
-    now_text = f"{WEEKDAYS[now.weekday()]}, {now.strftime('%d/%m/%Y %H:%M')}"
-    return SYSTEM_PROMPT.format(now_text=now_text, manual=manual_text())
+    return f'AGORA: {WEEKDAYS[now.weekday()]}, {now.strftime("%d/%m/%Y %H:%M")}. Use sempre esta data e hora como "hoje".'
+
 
 
 # ------------------------------------------------------------------ tools (schemas the model sees)
@@ -295,7 +309,8 @@ def llm():
                           timeout=60, max_retries=2).bind_tools(TOOLS)
     if PROVIDER != "ollama":
         raise RuntimeError(f"unknown EMPORIO_PROVIDER: {PROVIDER} (use 'ollama' or 'openrouter')")
-    return ChatOllama(model=MODEL, base_url=OLLAMA_URL, temperature=0, seed=7, num_ctx=NUM_CTX).bind_tools(TOOLS)
+    return ChatOllama(model=MODEL, base_url=OLLAMA_URL, temperature=0, seed=7, num_ctx=NUM_CTX,
+                      keep_alive="1h").bind_tools(TOOLS)  # stay loaded: reloading costs seconds
 
 
 TOOL_NAMES = {t.__name__ for t in TOOLS}
@@ -347,12 +362,43 @@ def facts_already_given(messages: list[AnyMessage]) -> dict:
     return {"numero_pedido": order, "email_ou_telefone": contact}
 
 
+def verified_first_name(gate: dict | None) -> str | None:
+    customer = Gate.from_dict(gate).confirmed_customer
+    if not customer:
+        return None
+    return store._db()["customers"].get(customer, {}).get("name", "").split(" ")[0] or None
+
+
+_NAME_AFTER = re.compile(r"\b(Ol[aá]|Oi|Claro|Certo|Entendi|Entendo|Poxa|desculpas|Desculpe|Obrigad[oa]|[ÓO]timo|"
+                         r"Perfeito|Pronto|Hello|Hi|Hola|Sure|Thanks|Gracias)(,?\s+)([A-ZÁÉÍÓÚ][a-záéíóúãõç]+)(?=\s*[!.,?])")
+
+
+def fix_names(text: str, allowed: set[str], verified: str | None) -> str:
+    """D-51: the 7B model greets customers by names it made up ("Júlia"). Any name next to a
+    greeting must be the verified one or one the customer typed; otherwise it is replaced by
+    the verified name or removed."""
+    ok = {store._norm(a) for a in allowed if a}
+
+    def sub(m: re.Match) -> str:
+        if store._norm(m.group(3)) in ok:
+            return m.group(0)
+        return f"{m.group(1)}{m.group(2)}{verified}" if verified else m.group(1)
+    return _NAME_AFTER.sub(sub, text)
+
+
 LANGUAGES = {"pt-BR": "português do Brasil", "en": "English", "es": "español"}
 
 
-def context_notes(messages: list[AnyMessage], language: str | None = None) -> list[SystemMessage]:
+def context_notes(messages: list[AnyMessage], language: str | None = None,
+                  gate: dict | None = None) -> list[SystemMessage]:
     """Ephemeral notes appended after the history (not saved in the state)."""
-    notes = [REMINDER]
+    notes = [now_note(), REMINDER]
+    customer = Gate.from_dict(gate).confirmed_customer
+    if customer:
+        first = store._db()["customers"].get(customer, {}).get("name", "").split(" ")[0]
+        if first:
+            notes.append(f"[fato verificado pelo código] Identidade confirmada: o cliente se chama {first}. "
+                         "Use o primeiro nome dele com naturalidade (manual 7.2).")
     if language and language != "pt-BR" and language in LANGUAGES:
         notes.append(f"IDIOMA: responda SEMPRE em {LANGUAGES[language]}, mesmo que o cliente escreva em português "
                      "e mesmo que as ferramentas e o manual estejam em português. Mantenha preços em reais "
@@ -371,9 +417,92 @@ def context_notes(messages: list[AnyMessage], language: str | None = None) -> li
     return [SystemMessage("\n\n".join(notes))]
 
 
+_PROMISES_ACTION = re.compile(r"\b(vou (verificar|consultar|checar|olhar|buscar|ver)|um momento|aguarde|ja (verifico|vejo|consulto)|"
+                              r"i('ll| will) (check|look)|let me check|voy a (verificar|consultar|revisar))", re.I)
+
+
+def _promised_without_acting(reply: AIMessage) -> bool:
+    """The 7B model sometimes says "I'll check your order now" and stops without calling a tool
+    (evaluation of the tone change, scenario 9). The customer would be left waiting forever."""
+    return not reply.tool_calls and bool(_PROMISES_ACTION.search(store._norm(reply.content or "")))
+
+
+_RETURN_WORDS = re.compile(r"devolv|devoluc|troca|trocar|defeito|arrepend|garantia|rachad|quebrad")
+_PRICE_WORDS = re.compile(r"quanto (custa|sai|ta|esta|fica)|preco|valor|how much|price|cuanto cuesta|precio")
+_INSTRUMENTS = re.compile(r"\b(violao|violoes|guitarra|guitarras|baixo|baixos|ukulele|ukuleles|teclado|teclados|piano|pianos|"
+                          r"bateria|baterias|violino|violinos|saxofone|flauta|cavaquinho|guitar|guitars|bass|keyboard|drums)\b")
+
+
+def _tool_called_this_turn(messages: list[AnyMessage]) -> bool:
+    for m in reversed(messages):
+        if isinstance(m, HumanMessage):
+            return False
+        if isinstance(m, ToolMessage):
+            return True
+    return False
+
+
+_TOLD_NAME = re.compile(r"\b(?:meu nome [ée]|me chamo|my name is|me llamo)\s+([A-Za-zÀ-ÿ]+)", re.I)
+_YES = re.compile(r"^\W*(sim|pode|isso|confirmo|confirmado|ok|okay|certo|correto|yes|si|claro)\b")
+
+
+def told_name(messages: list[AnyMessage]) -> str | None:
+    """A first name the customer typed ("meu nome é Letícia")."""
+    for m in reversed(messages):
+        if isinstance(m, HumanMessage) and (n := _TOLD_NAME.search(str(m.content))):
+            return n.group(1)[:1].upper() + n.group(1)[1:]
+    return None
+
+
+def forced_tool_call(messages: list[AnyMessage], state: dict | None = None) -> AIMessage | None:
+    """When the customer's request is unambiguous but the model answered without calling the
+    tool (asked again, promised to check, or deflected), the code makes the call itself and the
+    model only writes the answer from the result. Same principle as D-44: rules in code."""
+    if _tool_called_this_turn(messages):
+        return None
+    humans = [store._norm(m.content if isinstance(m.content, str) else str(m.content))
+              for m in messages if isinstance(m, HumanMessage)]
+    if not humans:
+        return None
+    given = facts_already_given(messages)
+    state = state or {}
+    call = None
+    pending = state.get("pending_complaint")
+    complaint_msg = next((str(m.content) for m in messages if isinstance(m, HumanMessage)
+                          and re.search(r"reclama|complain|queja", store._norm(str(m.content)))), None)
+    name = verified_first_name(state.get("gate")) or told_name(messages)
+    if pending and _YES.search(humans[-1]):
+        call = ("registrar_reclamacao", {k: pending[k] or "" for k in ("nome", "problema", "numero_pedido")})
+    elif complaint_msg and name and not _recorded_this_turn(messages):
+        call = ("registrar_reclamacao", {"nome": name, "problema": complaint_msg,
+                                         "numero_pedido": given["numero_pedido"] or ""})
+    elif given["numero_pedido"] and given["email_ou_telefone"]:
+        if any(_RETURN_WORDS.search(h) for h in humans):
+            joined = " ".join(humans)
+            reason = ("defeito" if re.search(r"defeito|rachad|quebrad", joined) else
+                      "arrependimento" if re.search(r"arrepend|desist|nao quero", joined) else "")
+            call = ("verificar_devolucao", {**given, "motivo": reason})
+        else:
+            call = ("consultar_pedido", given)
+    elif _PRICE_WORDS.search(humans[-1]) and (inst := _INSTRUMENTS.search(humans[-1])):
+        call = ("detalhar_produto", {"nome_ou_id": inst.group(1)})
+    if not call:
+        return None
+    return AIMessage(content="", tool_calls=[{"name": call[0], "args": call[1],
+                                              "id": f"forced_{uuid.uuid4().hex[:8]}", "type": "tool_call"}])
+
+
 def agent_node(state: State) -> dict:
-    msgs = [SystemMessage(system_prompt()), *state["messages"], *context_notes(state["messages"], state.get("language"))]
+    msgs = [SystemMessage(system_prompt()), *state["messages"], *context_notes(state["messages"], state.get("language"), state.get("gate"))]
     reply = recover_text_tool_calls(llm().invoke(msgs))
+    # Guardrail: a promise to check something must come with the tool call that checks it.
+    if _promised_without_acting(reply):
+        fix = HumanMessage("[verificação interna] Você disse que ia verificar, mas não chamou nenhuma ferramenta. "
+                           "Chame a ferramenta agora com os dados que o cliente já informou, ou peça só o dado que falta.")
+        reply = recover_text_tool_calls(llm().invoke([*msgs, reply, fix]))
+    # Fallback: unambiguous request, still no tool call -> the code calls the tool itself.
+    if not reply.tool_calls and (forced := forced_tool_call(state["messages"], state)):
+        reply = forced
     # Guardrail: never claim a complaint was recorded unless the tool actually recorded it this turn.
     if not reply.tool_calls and _CLAIMS_RECORDED.search(reply.content or "") and not _recorded_this_turn(state["messages"]):
         fix = HumanMessage("[verificação interna] Nada foi registrado ainda. Não diga que registrou: "
@@ -382,6 +511,11 @@ def agent_node(state: State) -> dict:
         if not reply.tool_calls and _CLAIMS_RECORDED.search(reply.content or ""):
             reply = AIMessage("Vou anotar sua reclamação. Pode me confirmar seu nome, o número do pedido "
                               "e o que aconteceu?")
+    if not reply.tool_calls and isinstance(reply.content, str) and reply.content:
+        verified = verified_first_name(state.get("gate"))
+        fixed = fix_names(reply.content, {verified, told_name(state["messages"])}, verified)
+        if fixed != reply.content:
+            reply = AIMessage(content=fixed, id=reply.id)
     return {"messages": [reply]}
 
 

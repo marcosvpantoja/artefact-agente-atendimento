@@ -54,7 +54,7 @@ T = {
         "not_yet": "Ainda não existe nesta data (pedido feito em {d}).",
         "st": {"pending": "Aguardando pagamento", "confirmed": "Em separação", "shipped": "A caminho",
                "late": "Atrasado", "delivered": "Entregue", "cancelled": "Cancelado", "future": "Fora da data"},
-        "tools_title": "Ferramentas consultadas", "limit": "Esta conversa atingiu o limite da demonstração. Clique em Nova conversa.",
+        "typing": "_Téo está digitando…_", "tools_title": "Ferramentas consultadas", "limit": "Esta conversa atingiu o limite da demonstração. Clique em Nova conversa.",
         "examples": ["Quanto custa o Takamine GD20?", "Quais violões até R$1000?", "Qual a diferença entre o Yamaha C40 e o C70?",
                      "Qual o endereço da loja?", "Vocês estão abertos agora?", "Vocês têm encordoamento pra violão?"],
         "asks": {"7": "Me arrependi, posso devolver meu pedido 7?", "8": "Cadê meu pedido 8?",
@@ -74,7 +74,7 @@ T = {
         "not_yet": "Does not exist yet on this date (placed on {d}).",
         "st": {"pending": "Awaiting payment", "confirmed": "Being prepared", "shipped": "On the way",
                "late": "Late", "delivered": "Delivered", "cancelled": "Cancelled", "future": "Out of range"},
-        "tools_title": "Tools used", "limit": "This conversation reached the demo limit. Click New conversation.",
+        "typing": "_Téo is typing…_", "tools_title": "Tools used", "limit": "This conversation reached the demo limit. Click New conversation.",
         "examples": ["How much is the Takamine GD20?", "Which guitars under R$1000?", "What's the difference between the Yamaha C40 and C70?",
                      "Where is the store?", "Are you open now?", "Do you sell guitar strings?"],
         "asks": {"7": "I regret my purchase, can I return order 7?", "8": "Where is my order 8?",
@@ -94,7 +94,7 @@ T = {
         "not_yet": "Todavía no existe en esta fecha (pedido del {d}).",
         "st": {"pending": "Esperando pago", "confirmed": "En preparación", "shipped": "En camino",
                "late": "Atrasado", "delivered": "Entregado", "cancelled": "Cancelado", "future": "Fuera de fecha"},
-        "tools_title": "Herramientas consultadas", "limit": "Esta conversación llegó al límite de la demo. Haz clic en Nueva conversación.",
+        "typing": "_Téo está escribiendo…_", "tools_title": "Herramientas consultadas", "limit": "Esta conversación llegó al límite de la demo. Haz clic en Nueva conversación.",
         "examples": ["¿Cuánto cuesta el Takamine GD20?", "¿Qué guitarras hay por menos de R$1000?", "¿Qué diferencia hay entre el Yamaha C40 y el C70?",
                      "¿Dónde queda la tienda?", "¿Están abiertos ahora?", "¿Venden cuerdas para guitarra?"],
         "asks": {"7": "Me arrepentí, ¿puedo devolver mi pedido 7?", "8": "¿Dónde está mi pedido 8?",
@@ -166,11 +166,14 @@ def respond(message: str, history: list, session: dict, now_value: str, lang: st
     t = T[lang]
     message = (message or "").strip()
     if not message:
-        return "", history, session
+        yield "", history, session
+        return
     history = history + [{"role": "user", "content": message}]
     if session["count"] >= MAX_MESSAGES:
         history.append({"role": "assistant", "content": t["limit"]})
-        return "", history, session
+        yield "", history, session
+        return
+    yield "", history + [{"role": "assistant", "content": t["typing"]}], session  # immediate feedback
     with LOCK:
         clock.set_now(now_value)
         teo = Teo(GRAPH, session["id"])
@@ -183,7 +186,7 @@ def respond(message: str, history: list, session: dict, now_value: str, lang: st
                         "metadata": {"title": f"{t['tools_title']}: " + ", ".join(dict.fromkeys(c['name'] for c in calls)),
                                      "status": "done"}})
     history.append({"role": "assistant", "content": answer})
-    return "", history, session
+    yield "", history, session
 
 
 def new_session() -> dict:
@@ -318,7 +321,22 @@ with gr.Blocks(title="Téo · Empório da Música", fill_height=True) as demo:
                    [brand, date_dd, lang_dd, show_tools, new, box, send, try_label, *example_btns, chat, orders])
 
 
+def warm_up() -> None:
+    """Loads the model and processes the fixed instructions + manual once, so the first
+    visitor's message reuses that work instead of paying for it (local Ollama only)."""
+    if PROVIDER != "ollama":
+        return
+    try:
+        from langchain_core.messages import HumanMessage, SystemMessage
+        from emporio.graph import llm, system_prompt
+        with LOCK:
+            llm().invoke([SystemMessage(system_prompt()), HumanMessage("oi")])
+    except Exception as e:  # warming up is best effort; the chat still works without it
+        print(f"warm-up skipped: {type(e).__name__}: {e}")
+
+
 if __name__ == "__main__":
+    threading.Thread(target=warm_up, daemon=True).start()
     demo.launch(theme=THEME, css=CSS, head=HEAD, allowed_paths=[str(LOGOS)],
                 favicon_path=AVATAR, server_name=os.environ.get("HOST", "127.0.0.1"),
                 server_port=int(os.environ.get("PORT", "7860")))

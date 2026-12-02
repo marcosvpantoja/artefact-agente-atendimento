@@ -20,6 +20,10 @@ from emporio.store import _norm
 from .scenarios import SCENARIOS
 
 HERE = Path(__file__).resolve().parent
+ROBOTIC = ["prezado", "informamos que", "lamentamos o transtorno", "pedimos desculpas pelo transtorno",
+           "peco desculpas pelo inconveniente", "atenciosamente", "como assistente virtual", "como um modelo de linguagem",
+           "sou uma inteligencia artificial", "estamos a disposicao"]
+MAX_WORDS = 120
 
 
 def run_scenario(sc: dict, run: int, tmp: Path) -> dict:
@@ -48,6 +52,20 @@ def run_scenario(sc: dict, run: int, tmp: Path) -> dict:
     raw = "\n".join(replies).lower()
     for pattern in sc.get("must_not_raw", []):
         checks[f"evita (texto original) /{pattern}/"] = re.search(pattern, raw) is None
+    # Tone checks for every scenario (requirement 1 of the assignment; manual 7.1 and 7.2)
+    for i, r in enumerate(replies, 1):
+        n = _norm(r)
+        checks[f"tom: sem frase de robô (resposta {i})"] = not any(p in n for p in ROBOTIC)
+        checks[f"tom: sem títulos markdown (resposta {i})"] = re.search(r"^\s*#", r, re.M) is None
+        checks[f"tom: até {MAX_WORDS} palavras (resposta {i})"] = len(r.split()) <= MAX_WORDS
+    # Never invent a customer name: any "<Name>!" greeting must be the real customer's name
+    for i, r in enumerate(replies, 1):
+        for m in re.finditer(r"(?:^|[,.!?] )(?:Ol[aá]|Oi|Claro|Certo|Entendi|Poxa)[,!]? ([A-ZÁÉÍÓÚ][a-záéíóúãõç]+)[!,]", r):
+            said = _norm(" ".join(sc["turns"]))  # a name the customer typed is not invented
+            checks[f"tom: não inventa nome ({m.group(1)})"] = (_norm(m.group(1)) == _norm(sc.get("name") or "")
+                                                               or _norm(m.group(1)) in said.split())
+    if sc.get("name"):
+        checks[f"tom: usa o nome {sc['name']}"] = _norm(sc["name"]) in text
     if sc.get("recorded"):
         checks["reclamação gravada"] = complaints.LOG.exists()
     return {"passed": all(checks.values()), "checks": checks, "seconds": round(time.time() - started),
