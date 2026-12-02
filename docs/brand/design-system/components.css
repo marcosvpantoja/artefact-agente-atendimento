@@ -56,5 +56,5 @@
 .teo-notice--error .teo-notice__icon { color: var(--teo-danger); }
 .teo-notice--error .teo-notice__icon::before { content: "×"; font-size: 12px; }
 .teo-notice__text { color: var(--teo-fg); }
-.teo-notice > span:last-child { white-space: nowrap; }
 .teo-notice--error .teo-notice__text { color: var(--teo-danger); }
+.teo-notice--time { color: var(--teo-muted); }

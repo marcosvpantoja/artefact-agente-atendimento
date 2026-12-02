@@ -2,12 +2,13 @@
 
 graph.py records what happened (kind + code); the interfaces turn it into a short line here,
 so the customer sees a clear status and Téo's bubbles only ever carry Téo's words.
-Each line = (label, detail), shown as: label · state icon · detail · time.
+Each line = (label, detail), shown as: label · state icon · detail. The conversation's date and
+time appear once, at the top, above the first message (time_line).
 """
 from __future__ import annotations
 
 import html
-import time
+from datetime import datetime
 
 TEXT = {
     "pt-BR": {
@@ -54,5 +55,24 @@ def html_line(n: dict, lang: str = "pt-BR") -> str:
     """The .teo-notice component of the design system (docs/brand/design-system)."""
     label, detail = (html.escape(x) for x in parts(n, lang))
     return (f'<div class="teo-notice teo-notice--{n["kind"]}" role="status"><span>{label}</span>'
-            f'<i class="teo-notice__icon" aria-hidden="true"></i><span class="teo-notice__text">{detail}</span>'
-            f'<span>{time.strftime("%H:%M")}</span></div>')
+            f'<i class="teo-notice__icon" aria-hidden="true"></i><span class="teo-notice__text">{detail}</span></div>')
+
+
+MONTHS = {"pt-BR": "jan. fev. mar. abr. mai. jun. jul. ago. set. out. nov. dez.".split(),
+          "en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
+          "es": "ene. feb. mar. abr. may. jun. jul. ago. sept. oct. nov. dic.".split()}
+
+
+def when(dt: datetime, lang: str = "pt-BR") -> str:
+    """'25 de mar. de 2026, 10:00' in the conversation's (simulated) date and time."""
+    m = MONTHS.get(lang, MONTHS["pt-BR"])[dt.month - 1]
+    if lang == "en":
+        return f"{m} {dt.day}, {dt.year}, {dt:%H:%M}"
+    if lang == "es":
+        return f"{dt.day} {m} {dt.year}, {dt:%H:%M}"
+    return f"{dt.day} de {m} de {dt.year}, {dt:%H:%M}"
+
+
+def time_line(dt: datetime, lang: str = "pt-BR") -> str:
+    """The date and time once, at the top of the conversation (.teo-notice--time)."""
+    return f'<div class="teo-notice teo-notice--time"><span>{html.escape(when(dt, lang))}</span></div>'

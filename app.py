@@ -55,6 +55,9 @@ def respond(message: str, history: list, session: dict):
     if not message:
         yield "", history, session
         return
+    if not any(m.get("role") == "user" for m in history if isinstance(m, dict)):
+        # Date and time once, on top of the first message: the conversation's simulated now (D-60).
+        history = history + [{"role": "assistant", "content": notices.time_line(clock.parse(now_value), lang)}]
     history = history + [{"role": "user", "content": message}]
     if session["count"] >= MAX_MESSAGES:
         history.append({"role": "assistant", "content": t["limit"]})
