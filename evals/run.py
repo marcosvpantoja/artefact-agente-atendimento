@@ -2,7 +2,7 @@
 
     python -m evals.run                 # all scenarios, 3 runs each
     python -m evals.run --runs 1 --only 9 14
-Report: evals/report.md · transcripts: evals/transcripts/scenario-XX-run-N.md
+Output per model: evals/results/<provider>-<model>/report.md and transcripts/scenario-XX-run-N.md
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from pathlib import Path
 from langgraph.checkpoint.memory import InMemorySaver
 
 from emporio import clock, complaints
-from emporio.graph import MODEL, Teo, build
+from emporio.graph import MODEL, PROVIDER, Teo, build
 from emporio.store import _norm
 
 from .scenarios import SCENARIOS
@@ -79,7 +79,8 @@ def main() -> None:
     args = ap.parse_args()
     tmp = HERE / ".tmp"
     tmp.mkdir(exist_ok=True)
-    (HERE / "transcripts").mkdir(exist_ok=True)
+    OUT = HERE / "results" / f"{PROVIDER}-{MODEL}".replace("/", "-").replace(":", "-")
+    (OUT / "transcripts").mkdir(parents=True, exist_ok=True)
     rows, details = [], []
     for sc in SCENARIOS:
         if args.only and sc["id"] not in args.only:
@@ -88,7 +89,7 @@ def main() -> None:
         for run in range(1, args.runs + 1):
             r = run_scenario(sc, run, tmp)
             results.append(r)
-            (HERE / "transcripts" / f"scenario-{sc['id']:02d}-run-{run}.md").write_text(
+            (OUT / "transcripts" / f"scenario-{sc['id']:02d}-run-{run}.md").write_text(
                 f"# Cenário {sc['id']} — {sc['use_case']} (rodada {run})\n\n"
                 f"Agora simulado: {sc['now'] or clock.DEFAULT_NOW}\n\n{r['transcript']}", encoding="utf-8")
             print(f"cenário {sc['id']:2d} rodada {run}: {'OK ' if r['passed'] else 'FALHOU'} ({r['seconds']}s)"
@@ -100,11 +101,11 @@ def main() -> None:
             details.append(f"- Cenário {sc['id']}: " + "; ".join(sorted(failed)))
     total = sum(int(r.split("|")[4].split("/")[0]) for r in rows)
     runs = sum(int(r.split("|")[4].split("/")[1]) for r in rows)
-    report = [f"# Relatório de avaliação\n", f"Modelo: `{MODEL}` · rodadas por cenário: {args.runs} · "
+    report = [f"# Relatório de avaliação\n", f"Modelo: `{MODEL}` ({PROVIDER}) · rodadas por cenário: {args.runs} · "
               f"acerto total: **{total}/{runs}**\n",
               "| # | Caso de uso | Agora simulado | Rodadas que passaram |", "|---|---|---|---|", *rows,
               "\n## Checagens que falharam\n", *(details or ["Nenhuma."])]
-    (HERE / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+    (OUT / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     print("\n".join(report))
 
 

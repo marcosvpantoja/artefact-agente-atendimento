@@ -183,3 +183,14 @@ def test_catalog_question_and_unknown_instrument():
     overview = store.catalog_overview()
     assert "Instrumentos de Sopro (Madeiras)" in overview["categorias_sem_produtos_no_momento"]
     assert graph._promised_without_acting(graph.AIMessage("Chamando a ferramenta para detalhar a flauta..."))
+
+
+def test_env_file_does_not_override_existing_variables(tmp_path, monkeypatch):
+    from emporio import env
+    f = tmp_path / ".env"
+    f.write_text("# comment\nEMPORIO_X=from_file\nEMPORIO_Y='quoted'\n", encoding="utf-8")
+    monkeypatch.setenv("EMPORIO_X", "from_shell")
+    monkeypatch.delenv("EMPORIO_Y", raising=False)
+    env.load(f)
+    import os
+    assert os.environ["EMPORIO_X"] == "from_shell" and os.environ["EMPORIO_Y"] == "quoted"

@@ -21,15 +21,20 @@ from langchain_ollama import ChatOllama
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 
-from . import clock, complaints, returns, store, store_info
+from . import clock, complaints, env, returns, store, store_info
 from .identity import Gate
+
+env.load()  # .env with EMPORIO_PROVIDER / API keys, if present (git-ignored)
 
 # Provider switch (D-43). Default: local Ollama, the setup that was evaluated.
 # "openrouter" serves the SAME open model (Qwen2.5 7B Instruct) for the public demo link.
 PROVIDER = os.environ.get("EMPORIO_PROVIDER", "ollama").lower()
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 OPENROUTER_URL = "https://openrouter.ai/api/v1"
-DEFAULT_MODELS = {"ollama": "qwen2.5:7b", "openrouter": "qwen/qwen-2.5-7b-instruct"}
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"  # OpenAI-compatible endpoint (D-54)
+DEFAULT_MODELS = {"ollama": "qwen2.5:7b", "openrouter": "qwen/qwen-2.5-7b-instruct", "gemini": "gemini-2.5-flash"}
+API_KEYS = {"openrouter": "OPENROUTER_API_KEY", "gemini": "GEMINI_API_KEY"}
+BASE_URLS = {"openrouter": OPENROUTER_URL, "gemini": GEMINI_URL}
 MODEL = os.environ.get("EMPORIO_MODEL", DEFAULT_MODELS.get(PROVIDER, "qwen2.5:7b"))
 NUM_CTX = 16384  # the full manual (~4.5k tokens) + history must fit; Ollama's default would truncate it
 
@@ -323,15 +328,16 @@ def complaint_step(a: dict, state: State) -> tuple[dict, dict]:
 
 @lru_cache(maxsize=1)
 def llm():
-    if PROVIDER == "openrouter":
-        from langchain_openai import ChatOpenAI  # optional dependency, only for the hosted demo
-        key = os.environ.get("OPENROUTER_API_KEY")
+    if PROVIDER in API_KEYS:
+        from langchain_openai import ChatOpenAI  # optional dependency, only for hosted models
+        key = os.environ.get(API_KEYS[PROVIDER])
         if not key:
-            raise RuntimeError("EMPORIO_PROVIDER=openrouter requires OPENROUTER_API_KEY")
-        return ChatOpenAI(model=MODEL, base_url=OPENROUTER_URL, api_key=key, temperature=0, seed=7,
-                          timeout=60, max_retries=2).bind_tools(TOOLS)
+            raise RuntimeError(f"EMPORIO_PROVIDER={PROVIDER} requires {API_KEYS[PROVIDER]} (in the environment or .env)")
+        extra = {"seed": 7} if PROVIDER == "openrouter" else {}
+        return ChatOpenAI(model=MODEL, base_url=BASE_URLS[PROVIDER], api_key=key, temperature=0,
+                          timeout=60, max_retries=3, **extra).bind_tools(TOOLS)
     if PROVIDER != "ollama":
-        raise RuntimeError(f"unknown EMPORIO_PROVIDER: {PROVIDER} (use 'ollama' or 'openrouter')")
+        raise RuntimeError(f"unknown EMPORIO_PROVIDER: {PROVIDER} (use 'ollama', 'gemini' or 'openrouter')")
     return ChatOllama(model=MODEL, base_url=OLLAMA_URL, temperature=0, seed=7, num_ctx=NUM_CTX,
                       keep_alive="1h").bind_tools(TOOLS)  # stay loaded: reloading costs seconds
 
