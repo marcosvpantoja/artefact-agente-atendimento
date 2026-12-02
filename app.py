@@ -20,7 +20,6 @@ import gradio as gr
 from langgraph.checkpoint.memory import InMemorySaver
 
 from emporio import clock, notices
-from emporio import graph as teo_graph
 from emporio.graph import MODEL, PROVIDER, Teo, active_model, build
 
 ROOT = Path(__file__).resolve().parent
@@ -63,40 +62,21 @@ def respond(message: str, history: list, session: dict):
         return
     typing = {"role": "assistant", "content": t["typing"]}
     yield "", history + [typing], session  # immediate feedback
-    result: dict = {}
-
-    def work() -> None:
-        with LOCK:
-            clock.set_now(now_value)
-            teo = Teo(GRAPH, session["id"])
-            result["answers"] = teo.reply_messages(message, language=lang)
-            result["calls"], result["notices"] = teo.tool_calls(), teo.notices
-
-    worker = threading.Thread(target=work, daemon=True)
-    worker.start()
-    # Problems are status lines OUTSIDE the bubbles (D-60). While Téo waits for a per-minute limit
-    # or moves to a reserve model, the line shows up right away, above the typing dots.
-    shown: list[dict] = []
-    while worker.is_alive():
-        worker.join(0.4)
-        live = [n for n in list(teo_graph.NOTICES) if n["kind"] != "error" and n not in shown]
-        if live:
-            shown += live
-            history = history + [notice_msg(n, lang) for n in live]
-            yield "", history + [typing], session
-    found = result.get("notices", [])
-    history = history + [notice_msg(n, lang) for n in found if n not in shown]
+    with LOCK:
+        clock.set_now(now_value)
+        teo = Teo(GRAPH, session["id"])
+        answers = teo.reply_messages(message, language=lang)
+        calls, found = teo.tool_calls(), list(teo.notices)
+    # Problems are status lines OUTSIDE the bubbles, placed after Téo finishes answering (D-60).
+    status = [notice_msg(n, lang) for n in found]
     if active_model() != MODEL and not session.get("reserve_told"):
         if not any(n["code"] == "fallback" for n in found):
-            history.append(notice_msg({"kind": "warn", "code": "on_reserve", "model": active_model()}, lang))
+            status.append(notice_msg({"kind": "warn", "code": "on_reserve", "model": active_model()}, lang))
         session = {**session, "reserve_told": True}
     session = {**session, "count": session["count"] + 1}
-    if any(n["kind"] == "error" for n in found) or "answers" not in result:
-        if "answers" not in result:  # the worker itself crashed
-            history.append(notice_msg({"kind": "error", "code": "model_error", "error": "?"}, lang))
-        yield "", history, session  # no error text inside Téo's bubble
+    if any(n["kind"] == "error" for n in found):
+        yield "", history + status, session  # no error text inside Téo's bubble
         return
-    answers, calls = result["answers"], result["calls"]
     if show_tools and calls:
         lines = "\n".join(f"- `{c['name']}` {c['args']}" for c in calls)
         history.append({"role": "assistant", "content": lines,
@@ -109,6 +89,8 @@ def respond(message: str, history: list, session: dict):
             time.sleep(min(0.6 + len(part) / 250, 1.8))
         history = history + [{"role": "assistant", "content": part}]
         yield "", history, session
+    if status:
+        yield "", history + status, session
 
 
 def notice_msg(n: dict, lang: str) -> dict:
