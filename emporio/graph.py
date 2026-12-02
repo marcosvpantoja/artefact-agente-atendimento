@@ -218,6 +218,17 @@ def with_text_prices(obj: Any) -> Any:
     return obj
 
 
+def for_the_model(result: dict) -> dict:
+    """D-52: the model mixed up the day counts (said "36 dias" against the 30 days counted
+    from the purchase). It now gets only the conclusion written by the code, to repeat."""
+    if "answer" not in result:
+        return result
+    keep = ("order_id", "reason", "answer", "conditions", "needs", "instruction")
+    return {**{k: result[k] for k in keep if k in result},
+            "instruction": result.get("instruction") or "Repita a resposta com as mesmas datas e prazos, "
+                           "em tom de conversa, citando o prazo em dias. Não calcule outros números."}
+
+
 def run_tool(name: str, args: dict, state: State) -> tuple[Any, dict]:
     """Executes one tool call. Returns (result for the model, state updates)."""
     gate = Gate.from_dict(state.get("gate"))
@@ -242,7 +253,7 @@ def run_tool(name: str, args: dict, state: State) -> tuple[Any, dict]:
             return check, updates
         if name == "consultar_pedido":
             return store.order_details(order), updates
-        return returns.eligibility(order, a.get("motivo")), updates
+        return for_the_model(returns.eligibility(order, a.get("motivo"))), updates
     if name == "dados_da_loja":
         return store_info.store_info(), updates
     if name == "registrar_reclamacao":
@@ -428,6 +439,8 @@ def _promised_without_acting(reply: AIMessage) -> bool:
 
 
 _RETURN_WORDS = re.compile(r"devolv|devoluc|troca|trocar|defeito|arrepend|garantia|rachad|quebrad")
+_STORE_WORDS = re.compile(r"\b(aberto|abertos|abre|abrem|fecha|fecham|horario|endereco|onde fica|telefone|whatsapp|"
+                          r"open|hours|address|abierto|horario)\b")
 _PRICE_WORDS = re.compile(r"quanto (custa|sai|ta|esta|fica)|preco|valor|how much|price|cuanto cuesta|precio")
 _INSTRUMENTS = re.compile(r"\b(violao|violoes|guitarra|guitarras|baixo|baixos|ukulele|ukuleles|teclado|teclados|piano|pianos|"
                           r"bateria|baterias|violino|violinos|saxofone|flauta|cavaquinho|guitar|guitars|bass|keyboard|drums)\b")
@@ -484,6 +497,8 @@ def forced_tool_call(messages: list[AnyMessage], state: dict | None = None) -> A
             call = ("verificar_devolucao", {**given, "motivo": reason})
         else:
             call = ("consultar_pedido", given)
+    elif _STORE_WORDS.search(humans[-1]):
+        call = ("dados_da_loja", {})
     elif _PRICE_WORDS.search(humans[-1]) and (inst := _INSTRUMENTS.search(humans[-1])):
         call = ("detalhar_produto", {"nome_ou_id": inst.group(1)})
     if not call:

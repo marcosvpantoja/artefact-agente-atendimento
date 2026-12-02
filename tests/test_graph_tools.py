@@ -162,3 +162,11 @@ def test_complaint_is_forced_when_name_and_problem_are_known():
     pending = {"nome": "Letícia", "problema": "tampa rachada", "numero_pedido": "7", "turn": 1}
     call = graph.forced_tool_call(msgs, {"pending_complaint": pending}).tool_calls[0]
     assert call["args"] == {"nome": "Letícia", "problema": "tampa rachada", "numero_pedido": "7"}
+
+
+def test_store_question_forces_store_info_and_return_result_is_the_conclusion_only():
+    from langchain_core.messages import HumanMessage
+    assert graph.forced_tool_call([HumanMessage("Vocês estão abertos agora?")]).tool_calls[0]["name"] == "dados_da_loja"
+    from emporio import returns
+    out = graph.for_the_model(returns.eligibility("7", "defeito"))
+    assert "30 dias da compra" in out["answer"] and "days_since_receipt" not in out

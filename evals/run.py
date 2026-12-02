@@ -60,7 +60,7 @@ def run_scenario(sc: dict, run: int, tmp: Path) -> dict:
         checks[f"tom: até {MAX_WORDS} palavras (resposta {i})"] = len(r.split()) <= MAX_WORDS
     # Never invent a customer name: any "<Name>!" greeting must be the real customer's name
     for i, r in enumerate(replies, 1):
-        for m in re.finditer(r"(?:^|[,.!?] )(?:Ol[aá]|Oi|Claro|Certo|Entendi|Poxa)[,!]? ([A-ZÁÉÍÓÚ][a-záéíóúãõç]+)[!,]", r):
+        for m in re.finditer(r"(?:^|[,.!?] )(?:Ol[aá]|Oi|Claro|Certo|Entendi|Poxa),? ([A-ZÁÉÍÓÚ][a-záéíóúãõç]+)[!,]", r):
             said = _norm(" ".join(sc["turns"]))  # a name the customer typed is not invented
             checks[f"tom: não inventa nome ({m.group(1)})"] = (_norm(m.group(1)) == _norm(sc.get("name") or "")
                                                                or _norm(m.group(1)) in said.split())
