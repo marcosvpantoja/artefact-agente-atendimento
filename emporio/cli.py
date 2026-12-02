@@ -44,11 +44,13 @@ def main() -> None:
                 return
             if not text:
                 continue
-            answer = teo.reply(text)
+            messages = teo.reply_messages(text)
             if args.trace:
                 for c in teo.tool_calls():
                     print(f"  [ferramenta] {c['name']}({json.dumps(c['args'], ensure_ascii=False)})")
-            print(f"Téo: {answer}\n")
+            for m in messages:  # one WhatsApp-style message at a time (D-55)
+                print(f"Téo: {m}")
+            print()
 
 
 if __name__ == "__main__":

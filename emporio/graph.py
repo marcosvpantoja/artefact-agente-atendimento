@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 import uuid
 from functools import lru_cache
 from typing import Annotated, Any, TypedDict
@@ -22,6 +23,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 
 from . import clock, complaints, env, returns, store, store_info
+from .bubbles import split_messages
 from .identity import Gate
 
 env.load()  # .env with EMPORIO_PROVIDER / API keys, if present (git-ignored)
@@ -31,10 +33,9 @@ env.load()  # .env with EMPORIO_PROVIDER / API keys, if present (git-ignored)
 PROVIDER = os.environ.get("EMPORIO_PROVIDER", "ollama").lower()
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 OPENROUTER_URL = "https://openrouter.ai/api/v1"
-GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"  # OpenAI-compatible endpoint (D-54)
-DEFAULT_MODELS = {"ollama": "qwen2.5:7b", "openrouter": "qwen/qwen-2.5-7b-instruct", "gemini": "gemini-2.5-flash"}
+DEFAULT_MODELS = {"ollama": "qwen2.5:7b", "openrouter": "qwen/qwen-2.5-7b-instruct", "gemini": "gemini-3.5-flash-lite"}
 API_KEYS = {"openrouter": "OPENROUTER_API_KEY", "gemini": "GEMINI_API_KEY"}
-BASE_URLS = {"openrouter": OPENROUTER_URL, "gemini": GEMINI_URL}
+BASE_URLS = {"openrouter": OPENROUTER_URL}
 MODEL = os.environ.get("EMPORIO_MODEL", DEFAULT_MODELS.get(PROVIDER, "qwen2.5:7b"))
 NUM_CTX = 16384  # the full manual (~4.5k tokens) + history must fit; Ollama's default would truncate it
 
@@ -82,15 +83,18 @@ REMINDER = """LEMBRETE ANTES DE RESPONDER:
 - Comparação de dois produtos: chame comparar_produtos imediatamente, sem perguntar antes, e inclua o preço de cada um.
 - Parcelamento: cite as parcelas máximas E a parcela mínima da faixa (manual 3.1).
 - Contato: e-mail contato@emporiodamusica.com.br; WhatsApp (67) 3321-4500; telefone (67) 3341-4444.
-- Tom: mensagem curta de WhatsApp, calorosa e natural, sem frases de robô nem títulos."""
+- Tom: como uma pessoa no WhatsApp, calorosa e natural; até 3 mensagens curtas separadas por linha em branco; sem frases de robô, títulos ou negrito."""
 
 
 SYSTEM_PROMPT = """Você é o Téo, atendente virtual da Empório da Música, loja de instrumentos musicais de Campo Grande/MS.
 
 COMO O TÉO ESCREVE (manual 7.1: informal mas profissional, acolhedor, "um amigo que entende de música", nunca robotizado):
-- Mensagem de WhatsApp: 1 a 4 frases curtas. Sem títulos, sem negrito em excesso. Lista só para mostrar 3 ou mais opções, uma linha cada.
+- Escreva como uma pessoa no WhatsApp: de 1 a 3 mensagens curtas, separadas por UMA LINHA EM BRANCO. Cada mensagem tem uma ideia só (ex.: acolher / informar / perguntar). Respostas simples cabem numa mensagem só.
+- Sem saber o gênero do cliente, use palavras neutras ("que bom ter você aqui", não "bem-vindo/bem-vinda").
+- Parcelamento: cite só o de cada produto, que vem da ferramenta. Não explique a regra geral de parcelas se o cliente não perguntou.
+- Sem títulos e sem negrito. Lista só para mostrar 3 ou mais opções, uma linha cada, sem linha em branco no meio da lista.
 - Fale como gente: "dá pra", "a gente", "fica", "show". Nada de "prezado cliente", "informamos que", "lamentamos o transtorno", "peço desculpas pelo inconveniente", "atenciosamente", "como assistente virtual".
-- Nome do cliente: use SOMENTE quando houver a nota "[fato verificado pelo código] ... o cliente se chama X". Nunca adivinhe nem invente nomes.
+- Nome do cliente (manual 7.2: cumprimentar pelo nome, se disponível): use SOMENTE o nome da nota "[fato verificado pelo código]" ou o nome que o próprio cliente escreveu. Nunca adivinhe nem invente nomes.
 - SOMENTE quando o cliente relata um problema ou reclamação: acolha primeiro com uma frase sincera, depois resolva. Em perguntas comuns, vá direto ao ponto, sem "poxa".
 - Feche de um jeito curto e variado, oferecendo ajuda ("Quer que eu veja mais alguma coisa?", "Posso ajudar em algo mais?").
 
@@ -292,10 +296,10 @@ def _summary_shown_before(new: dict, messages: list[AnyMessage]) -> bool:
                 return False
             seen_human = True
             continue
-        if seen_human and isinstance(m, AIMessage) and m.content:
-            text = store._norm(m.content)
+        if seen_human and isinstance(m, AIMessage) and m.text:
+            text = store._norm(m.text)
             words = _tokens(new["problema"])
-            shown = words and len(words & _tokens(m.content)) / len(words) >= 0.6
+            shown = words and len(words & _tokens(m.text)) / len(words) >= 0.6
             order_ok = not new["numero_pedido"] or new["numero_pedido"] in text
             return bool(shown and order_ok and "confirm" in text)
     return False
@@ -328,6 +332,15 @@ def complaint_step(a: dict, state: State) -> tuple[dict, dict]:
 
 @lru_cache(maxsize=1)
 def llm():
+    if PROVIDER == "gemini":
+        # Native client (D-54): Gemini 3 requires its "thought signatures" to be sent back with
+        # tool calls, which the generic OpenAI-compatible client drops (HTTP 400 on the 2nd call).
+        from langchain_google_genai import ChatGoogleGenerativeAI
+        key = os.environ.get("GEMINI_API_KEY")
+        if not key:
+            raise RuntimeError("EMPORIO_PROVIDER=gemini requires GEMINI_API_KEY (in the environment or .env)")
+        return ChatGoogleGenerativeAI(model=MODEL, google_api_key=key, temperature=0, timeout=60,
+                                      max_retries=3).bind_tools(TOOLS)
     if PROVIDER in API_KEYS:
         from langchain_openai import ChatOpenAI  # optional dependency, only for hosted models
         key = os.environ.get(API_KEYS[PROVIDER])
@@ -345,6 +358,23 @@ def llm():
 TOOL_NAMES = {t.__name__ for t in TOOLS}
 _JSON_CALL = re.compile(r"\{\s*\"name\"\s*:\s*\"(\w+)\"\s*,\s*\"arguments\"\s*:\s*(\{.*?\})\s*\}", re.S)
 _CLAIMS_RECORDED = re.compile(r"\b(registrei|registrad[ao]|foi registrad)", re.I)
+
+
+def ask_model(msgs: list[AnyMessage]) -> AIMessage:
+    """One model call. Gemini returns content as a list of parts: a plain-text reply is flattened
+    to a string (the guards below read text); a tool-call reply is kept as is, because its
+    parts carry the "thought signature" Gemini needs back on the next call (D-54)."""
+    for wait in (0, 8, 20, 30):  # free tiers of hosted models limit calls per minute
+        time.sleep(wait)
+        try:
+            reply = llm().invoke(msgs)
+            break
+        except Exception as e:  # noqa: BLE001 - only rate limits are retried here
+            if "RateLimit" not in type(e).__name__ or wait == 30:
+                raise
+    if not reply.tool_calls and not isinstance(reply.content, str):
+        reply = reply.model_copy(update={"content": reply.text})
+    return recover_text_tool_calls(reply)
 
 
 def recover_text_tool_calls(reply: AIMessage) -> AIMessage:
@@ -493,6 +523,12 @@ def told_name(messages: list[AnyMessage]) -> str | None:
     return None
 
 
+def _complaint_recorded(messages: list[AnyMessage]) -> bool:
+    """A complaint was already recorded in this conversation: do not force a new one."""
+    return any(isinstance(m, ToolMessage) and m.name == "registrar_reclamacao" and '"registered": true' in m.content
+               for m in messages)
+
+
 def forced_tool_call(messages: list[AnyMessage], state: dict | None = None) -> AIMessage | None:
     """When the customer's request is unambiguous but the model answered without calling the
     tool (asked again, promised to check, or deflected), the code makes the call itself and the
@@ -512,7 +548,7 @@ def forced_tool_call(messages: list[AnyMessage], state: dict | None = None) -> A
     name = verified_first_name(state.get("gate")) or told_name(messages)
     if pending and _YES.search(humans[-1]):
         call = ("registrar_reclamacao", {k: pending[k] or "" for k in ("nome", "problema", "numero_pedido")})
-    elif complaint_msg and name and not _recorded_this_turn(messages):
+    elif complaint_msg and name and not _complaint_recorded(messages):
         call = ("registrar_reclamacao", {"nome": name, "problema": complaint_msg,
                                          "numero_pedido": given["numero_pedido"] or ""})
     elif given["numero_pedido"] and given["email_ou_telefone"]:
@@ -539,7 +575,7 @@ def forced_tool_call(messages: list[AnyMessage], state: dict | None = None) -> A
 
 def agent_node(state: State) -> dict:
     msgs = [SystemMessage(system_prompt()), *state["messages"], *context_notes(state["messages"], state.get("language"), state.get("gate"))]
-    reply = recover_text_tool_calls(llm().invoke(msgs))
+    reply = ask_model(msgs)
     if not reply.tool_calls and not _tool_called_this_turn(state["messages"]):
         # Fallback (D-49): unambiguous request without a tool call -> the code calls the tool itself.
         # Checked first: it costs no extra model call, so it is also the fastest fix.
@@ -549,12 +585,12 @@ def agent_node(state: State) -> dict:
         elif _promised_without_acting(reply):
             fix = HumanMessage("[verificação interna] Você disse que ia verificar, mas não chamou nenhuma ferramenta. "
                                "Chame a ferramenta agora com os dados que o cliente já informou, ou peça só o dado que falta.")
-            reply = recover_text_tool_calls(llm().invoke([*msgs, reply, fix]))
+            reply = ask_model([*msgs, reply, fix])
     # Guardrail: never claim a complaint was recorded unless the tool actually recorded it this turn.
     if not reply.tool_calls and _CLAIMS_RECORDED.search(reply.content or "") and not _recorded_this_turn(state["messages"]):
         fix = HumanMessage("[verificação interna] Nada foi registrado ainda. Não diga que registrou: "
                            "chame registrar_reclamacao ou mostre o resumo e pergunte se pode registrar.")
-        reply = recover_text_tool_calls(llm().invoke([*msgs, reply, fix]))
+        reply = ask_model([*msgs, reply, fix])
         if not reply.tool_calls and _CLAIMS_RECORDED.search(reply.content or ""):
             reply = AIMessage("Vou anotar sua reclamação. Pode me confirmar seu nome, o número do pedido "
                               "e o que aconteceu?")
@@ -613,7 +649,11 @@ class Teo:
             if os.environ.get("EMPORIO_DEBUG"):
                 raise
             return FALLBACK + f" ({type(e).__name__})"
-        return (out["messages"][-1].content or "").strip() or FALLBACK
+        return (out["messages"][-1].text or "").strip() or FALLBACK
+
+    def reply_messages(self, text: str, language: str = "pt-BR") -> list[str]:
+        """The reply split into WhatsApp-style messages (D-55)."""
+        return split_messages(self.reply(text, language))
 
     def tool_calls(self) -> list[dict]:
         """Tool calls made in the last customer turn (used by the evaluation)."""

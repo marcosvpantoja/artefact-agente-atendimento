@@ -194,3 +194,20 @@ def test_env_file_does_not_override_existing_variables(tmp_path, monkeypatch):
     env.load(f)
     import os
     assert os.environ["EMPORIO_X"] == "from_shell" and os.environ["EMPORIO_Y"] == "quoted"
+
+
+def test_no_forced_complaint_after_it_was_recorded():
+    from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
+    msgs = [HumanMessage("Meu nome é Letícia. O ukulele do pedido 7 chegou rachado, quero fazer uma reclamação."),
+            AIMessage("", tool_calls=[{"name": "registrar_reclamacao", "args": {}, "id": "r1"}]),
+            ToolMessage('{"registered": true, "protocol": "REC-0001"}', tool_call_id="r1", name="registrar_reclamacao"),
+            AIMessage("Registrado: REC-0001."), HumanMessage("Sim, pode registrar.")]
+    assert graph.forced_tool_call(msgs, {}) is None
+
+
+def test_reply_is_split_into_whatsapp_messages_keeping_lists_together():
+    from emporio.bubbles import split_messages
+    text = "Poxa, que chato!\n\nTemos estas opções:\n\n- A: R$ 1\n- B: R$ 2\n\nQual te interessa?"
+    assert split_messages(text) == ["Poxa, que chato!", "Temos estas opções:\n- A: R$ 1\n- B: R$ 2", "Qual te interessa?"]
+    assert split_messages("Uma só.") == ["Uma só."]
+    assert len(split_messages("\n\n".join(f"m{i}" for i in range(7)))) == 4

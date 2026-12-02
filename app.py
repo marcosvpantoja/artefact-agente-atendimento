@@ -12,6 +12,7 @@ from __future__ import annotations
 import html
 import os
 import threading
+import time
 import uuid
 from datetime import date
 from pathlib import Path
@@ -177,7 +178,7 @@ def respond(message: str, history: list, session: dict, now_value: str, lang: st
     with LOCK:
         clock.set_now(now_value)
         teo = Teo(GRAPH, session["id"])
-        answer = teo.reply(message, language=lang)
+        answers = teo.reply_messages(message, language=lang)
         calls = teo.tool_calls()
     session = {**session, "count": session["count"] + 1}
     if show_tools and calls:
@@ -185,8 +186,13 @@ def respond(message: str, history: list, session: dict, now_value: str, lang: st
         history.append({"role": "assistant", "content": lines,
                         "metadata": {"title": f"{t['tools_title']}: " + ", ".join(dict.fromkeys(c['name'] for c in calls)),
                                      "status": "done"}})
-    history.append({"role": "assistant", "content": answer})
-    yield "", history, session
+    # One message at a time, with "typing…" in between, like a person on WhatsApp (D-55).
+    for i, part in enumerate(answers):
+        if i:
+            yield "", history + [{"role": "assistant", "content": t["typing"]}], session
+            time.sleep(min(0.6 + len(part) / 250, 1.8))
+        history = history + [{"role": "assistant", "content": part}]
+        yield "", history, session
 
 
 def new_session() -> dict:

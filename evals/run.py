@@ -33,14 +33,15 @@ def run_scenario(sc: dict, run: int, tmp: Path) -> dict:
     replies, tools, lines = [], [], []
     started = time.time()
     for text in sc["turns"]:
-        answer = teo.reply(text)
+        messages = teo.reply_messages(text)
+        answer = "\n\n".join(messages)
         called = teo.tool_calls()
         tools += [c["name"] for c in called]
         replies.append(answer)
         lines.append(f"**Cliente:** {text}\n")
         for c in called:
             lines.append(f"> ferramenta: `{c['name']}({c['args']})`\n")
-        lines.append(f"**Téo:** {answer}\n")
+        lines += [f"**Téo:** {m}\n" for m in messages]  # one WhatsApp-style message per line (D-55)
     text = _norm("\n".join(replies))
     checks = {}
     for pattern in sc["tools"]:
@@ -61,15 +62,18 @@ def run_scenario(sc: dict, run: int, tmp: Path) -> dict:
     # Never invent a customer name: any "<Name>!" greeting must be the real customer's name
     for i, r in enumerate(replies, 1):
         for m in re.finditer(r"(?:^|[,.!?] )(?:Ol[aá]|Oi|Claro|Certo|Entendi|Poxa),? ([A-ZÁÉÍÓÚ][a-záéíóúãõç]+)[!,]", r):
-            said = _norm(" ".join(sc["turns"]))  # a name the customer typed is not invented
+            said = re.findall(r"\w+", _norm(" ".join(sc["turns"])))  # a name the customer typed is not invented
             checks[f"tom: não inventa nome ({m.group(1)})"] = (_norm(m.group(1)) == _norm(sc.get("name") or "")
-                                                               or _norm(m.group(1)) in said.split())
+                                                               or _norm(m.group(1)) in said)
     if sc.get("name"):
         checks[f"tom: usa o nome {sc['name']}"] = _norm(sc["name"]) in text
     if sc.get("recorded"):
         checks["reclamação gravada"] = complaints.LOG.exists()
     return {"passed": all(checks.values()), "checks": checks, "seconds": round(time.time() - started),
             "transcript": "\n".join(lines)}
+
+
+PAUSE = 4  # seconds between conversations on hosted models (free-tier calls per minute)
 
 
 def main() -> None:
@@ -82,12 +86,23 @@ def main() -> None:
     OUT = HERE / "results" / f"{PROVIDER}-{MODEL}".replace("/", "-").replace(":", "-")
     (OUT / "transcripts").mkdir(parents=True, exist_ok=True)
     rows, details = [], []
+    rate_limited = 0
     for sc in SCENARIOS:
         if args.only and sc["id"] not in args.only:
             continue
         results = []
         for run in range(1, args.runs + 1):
             r = run_scenario(sc, run, tmp)
+            # Free tiers of hosted models limit calls per minute. A conversation cut by that limit
+            # says nothing about the agent, so it is redone after a pause and the redo is counted.
+            for _ in range(3):
+                if "RateLimit" not in r["transcript"]:
+                    break
+                rate_limited += 1
+                time.sleep(60)
+                r = run_scenario(sc, run, tmp)
+            if PROVIDER != "ollama":
+                time.sleep(PAUSE)
             results.append(r)
             (OUT / "transcripts" / f"scenario-{sc['id']:02d}-run-{run}.md").write_text(
                 f"# Cenário {sc['id']} — {sc['use_case']} (rodada {run})\n\n"
@@ -105,6 +120,8 @@ def main() -> None:
               f"acerto total: **{total}/{runs}**\n",
               "| # | Caso de uso | Agora simulado | Rodadas que passaram |", "|---|---|---|---|", *rows,
               "\n## Checagens que falharam\n", *(details or ["Nenhuma."])]
+    if rate_limited:
+        report.append(f"\nConversas refeitas por limite de uso da API (não contam como falha do agente): {rate_limited}")
     (OUT / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     print("\n".join(report))
 

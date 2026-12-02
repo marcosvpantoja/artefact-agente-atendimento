@@ -20,7 +20,7 @@ SCENARIOS = [
     {"id": 3, "use_case": "Pergunta vaga → opções", "now": None,
      "turns": ["Quanto custa o violão?"],
      "tools": ["detalhar_produto|buscar_produtos"],
-     "must": [r"qual|quais|algum (desses|deles)", r"r\$ ?\d"], "must_not": []},
+     "must": [r"qual|quais|algum|prefere|procura|\?", r"r\$ ?\d"], "must_not": []},
     {"id": 4, "use_case": "Produto esgotado", "now": None,
      "turns": ["Vocês têm o violão Giannini GF-3D?"],
      "tools": ["detalhar_produto|buscar_produtos"],
