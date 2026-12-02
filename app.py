@@ -5,11 +5,12 @@
 Minimal by design (D-56). Scenario settings live in the link instead of the screen:
     ?data=2026-02-22            simulated date (or 2026-03-25T20:00 with time; default 2026-03-25 10h)
     ?idioma=en                  interface and reply language: pt-BR (default), en, es
-    ?ferramentas=1              show which tools Téo consulted under each reply
+    ?ferramentas=1              show which tools Téo consulted under each reply (also in the ⚙ settings panel)
 Each browser tab is its own conversation; reloading the page starts a new one.
 """
 from __future__ import annotations
 
+import json
 import os
 import threading
 import time
@@ -34,13 +35,18 @@ TYPING = '<span class="teo-typing" role="status" aria-label="…"><i></i><i></i>
 
 T = {
     "pt-BR": {"placeholder": "Escreva sua mensagem…", "typing": TYPING,
-              "tools_title": "Ferramentas consultadas",
+              "tools_title": "Ferramentas consultadas", "settings": "Configurações",
+              "show_tools": "Mostrar as ferramentas que o Téo consulta", "dark": "Tema escuro",
+              "restart": "Reiniciar conversa",
               "limit": "Esta conversa chegou ao limite da demonstração. Recarregue a página para começar outra.",
               "empty": "Oi! Eu sou o Téo, da Empório da Música. Pergunte sobre um instrumento, um pedido ou as regras da loja."},
-    "en": {"placeholder": "Type your message…", "typing": TYPING, "tools_title": "Tools used",
+    "en": {"placeholder": "Type your message…", "typing": TYPING, "tools_title": "Tools used", "settings": "Settings",
+           "show_tools": "Show the tools Téo checks", "dark": "Dark theme", "restart": "Restart conversation",
            "limit": "This conversation reached the demo limit. Reload the page to start another one.",
            "empty": "Hi! I'm Téo, from Empório da Música. Ask about an instrument, an order or the store rules."},
     "es": {"placeholder": "Escribe tu mensaje…", "typing": TYPING, "tools_title": "Herramientas consultadas",
+           "settings": "Configuración", "show_tools": "Mostrar las herramientas que Téo consulta",
+           "dark": "Tema oscuro", "restart": "Reiniciar conversación",
            "limit": "Esta conversación llegó al límite de la demo. Recarga la página para empezar otra.",
            "empty": "¡Hola! Soy Téo, de Empório da Música. Pregunta por un instrumento, un pedido o las reglas de la tienda."},
 }
@@ -77,6 +83,7 @@ def respond(message: str, history: list, session: dict):
             status.append(notice_msg({"kind": "warn", "code": "on_reserve", "model": active_model()}, lang))
         session = {**session, "reserve_told": True}
     session = {**session, "count": session["count"] + 1}
+    log_turn(session, message, answers, calls, found)
     if any(n["kind"] == "error" for n in found):
         yield "", history + status, session  # no error text inside Téo's bubble
         return
@@ -96,13 +103,31 @@ def respond(message: str, history: list, session: dict):
         yield "", history + status, session
 
 
+LOGS = ROOT / "var" / "conversas"  # git-ignored: lets the developer read test conversations
+
+
+def log_turn(session: dict, message: str, answers: list[str], calls: list[dict], found: list[dict]) -> None:
+    """One JSON line per customer message, one file per conversation (local only, never committed)."""
+    try:
+        LOGS.mkdir(parents=True, exist_ok=True)
+        row = {"hora_real": time.strftime("%Y-%m-%d %H:%M:%S"), "agora_simulado": session["now"],
+               "modelo": active_model(), "cliente": message,
+               "teo": [] if any(n["kind"] == "error" for n in found) else answers,
+               "ferramentas": calls, "avisos": found}
+        with open(LOGS / f"{session['started']}-{session['id'][:8]}.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except OSError:
+        pass  # logging must never break the chat
+
+
 def notice_msg(n: dict, lang: str) -> dict:
     """A status line in the chat flow; GRADIO_MAP strips the bubble around .teo-notice."""
     return {"role": "assistant", "content": notices.html_line(n, lang)}
 
 
 def new_session() -> dict:
-    return {"id": uuid.uuid4().hex, "count": 0, "lang": "pt-BR", "now": clock.DEFAULT_NOW, "tools": False}
+    return {"id": uuid.uuid4().hex, "count": 0, "lang": "pt-BR", "now": clock.DEFAULT_NOW, "tools": False,
+            "started": time.strftime("%Y-%m-%d_%H%M%S")}
 
 
 def from_link(request: gr.Request):
@@ -119,7 +144,19 @@ def from_link(request: gr.Request):
             pass
     s["tools"] = q.get("ferramentas") in ("1", "sim", "true")
     t = T[s["lang"]]
-    return s, gr.update(placeholder=t["empty"]), gr.update(placeholder=t["placeholder"])
+    return (s, gr.update(placeholder=t["empty"]), gr.update(placeholder=t["placeholder"]),
+            gr.update(value=s["tools"], label=t["show_tools"]), gr.update(label=t["dark"]),
+            gr.update(value=t["restart"]))
+
+
+def set_tools(on: bool, session: dict) -> dict:
+    return {**session, "tools": bool(on)}
+
+
+def restart(session: dict):
+    """New conversation with the same settings (language, simulated date, tools)."""
+    s = {**new_session(), **{k: session[k] for k in ("lang", "now", "tools")}}
+    return s, []
 
 
 # ------------------------------------------------------------------ layout (brand: docs/brand)
@@ -183,6 +220,8 @@ html, body, gradio-app, .gradio-container { background: var(--teo-bg) !important
 #chat .bot-row:has(.teo-notice) { justify-content: center !important; }
 #chat .bot-row:has(.teo-notice) .avatar-container { display: none !important; }
 #chat .bot-row:has(.teo-notice) .flex-wrap { max-width: 100% !important; width: 100% !important; }
+#chat .message.bot:has(.teo-notice), #chat .bot-row:has(.teo-notice) .message-content, #chat .bot-row:has(.teo-notice) .bubble,
+#chat .bot-row:has(.teo-notice) .flex-wrap { box-shadow: none !important; border: 0 !important; background: transparent !important; }
 #chat .message.bot:has(.teo-notice) { background: transparent !important; border: 0 !important; padding: 2px 0 !important;
   width: 100% !important; max-width: 100% !important; }
 #chat .message.bot .teo-notice, #chat .message.bot .teo-notice span { font-size: 13px !important; color: var(--teo-muted) !important; }
@@ -211,12 +250,45 @@ html, body, gradio-app, .gradio-container { background: var(--teo-bg) !important
   width: 40px !important; height: 40px !important; min-width: 40px !important; padding: 0 !important; }
 footer, .built-with, .show-api { display: none !important; }
 
+/* settings (.teo-settings, D-62): gear outside the message box + small panel */
+#gear { position: fixed !important; top: var(--teo-space-3) !important; right: var(--teo-space-4) !important; z-index: 50;
+  width: 40px !important; min-width: 40px !important; max-width: 40px !important; height: 40px !important; padding: 0 !important;
+  border-radius: 50% !important; background: var(--teo-surface) !important; border: 1px solid var(--teo-line) !important;
+  color: var(--teo-fg) !important; font-size: 18px !important; box-shadow: none !important; }
+#gear:focus-visible { outline: 2px solid var(--teo-detail) !important; outline-offset: 2px; }
+#settings { display: none !important; position: fixed !important; top: 60px !important; right: var(--teo-space-4) !important; z-index: 50;
+  width: 280px !important; max-width: calc(100vw - 32px) !important; padding: var(--teo-space-4) !important; gap: var(--teo-space-3) !important;
+  background: var(--teo-surface) !important; border: 1px solid var(--teo-line) !important; border-radius: 16px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .14) !important; }
+#settings.open { display: flex !important; }
+#settings .block, #settings .form, #settings fieldset, #settings > div { background: transparent !important; border: 0 !important;
+  box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+#settings label, #settings label span { color: var(--teo-fg) !important; font-size: 14px !important; gap: var(--teo-space-2) !important; }
+#settings input[type="checkbox"] { accent-color: var(--teo-accent); border: 1.5px solid var(--teo-muted) !important;
+  background-color: transparent !important; width: 18px !important; height: 18px !important; flex: none; }
+#settings input[type="checkbox"]:checked { background-color: var(--teo-accent) !important; border-color: var(--teo-accent) !important; }
+#restart { background: transparent !important; color: var(--teo-fg) !important; border: 1px solid var(--teo-line) !important;
+  border-radius: var(--teo-radius-pill) !important; box-shadow: none !important; font-weight: 500 !important; }
+#restart:hover { border-color: var(--teo-accent) !important; }
+@media (max-width: 860px) { #page { padding-top: 60px !important; } }
+
 /* No visible scrollbars (D-56): the page fits the screen and the chat still scrolls by wheel, touch or keys. */
 html, body { overflow: hidden !important; height: 100% !important; }
 * { scrollbar-width: none !important; }
 *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
 #page { box-sizing: border-box !important; }
 """
+# Theme and panel run in the browser only (no server round trip). The choice is kept per viewer.
+TOGGLE_PANEL = "() => { document.getElementById('settings').classList.toggle('open'); }"
+CLOSE_PANEL = "() => { document.getElementById('settings').classList.remove('open'); }"
+SET_THEME = """(on) => { document.body.classList.toggle('dark', !!on);
+  try { localStorage.setItem('teo-theme', on ? 'dark' : 'light'); } catch (e) {} }"""
+INIT_THEME = """() => { let saved = null; try { saved = localStorage.getItem('teo-theme'); } catch (e) {}
+  const dark = saved ? saved === 'dark' : document.body.classList.contains('dark');
+  document.body.classList.toggle('dark', dark);
+  const g = document.getElementById('gear'); if (g) { g.setAttribute('aria-label', 'Configurações'); g.title = 'Configurações'; }
+  return dark; }"""
+
 CSS = (DS / "tokens.css").read_text(encoding="utf-8") + (DS / "components.css").read_text(encoding="utf-8") + GRADIO_MAP
 
 THEME = gr.themes.Base(
@@ -232,6 +304,12 @@ THEME = gr.themes.Base(
 
 with gr.Blocks(title="Téo · Empório da Música", fill_height=True, fill_width=True) as demo:
     session = gr.State(new_session)
+    # Settings (D-62): a gear outside the message box opens a small panel.
+    gear = gr.Button("⚙", elem_id="gear", size="sm")  # aria-label set in the browser (INIT_THEME)
+    with gr.Column(elem_id="settings"):
+        tools_cb = gr.Checkbox(label=T["pt-BR"]["show_tools"], value=False, container=False)
+        dark_cb = gr.Checkbox(label=T["pt-BR"]["dark"], value=False, container=False, elem_id="dark-toggle")
+        restart_btn = gr.Button(T["pt-BR"]["restart"], elem_id="restart", size="sm")
     with gr.Column(elem_id="page"):
         chat = gr.Chatbot(elem_id="chat", show_label=False, layout="bubble", avatar_images=(None, AVATAR),
                           placeholder=T["pt-BR"]["empty"], scale=1, height="100%", buttons=[],
@@ -244,7 +322,12 @@ with gr.Blocks(title="Téo · Empório da Música", fill_height=True, fill_width
             yield gr.update(value=None), h, s
 
     box.submit(send, [box, chat, session], [box, chat, session], concurrency_limit=1)
-    demo.load(from_link, None, [session, chat, box])
+    demo.load(from_link, None, [session, chat, box, tools_cb, dark_cb, restart_btn])
+    gear.click(None, None, None, js=TOGGLE_PANEL)
+    tools_cb.change(set_tools, [tools_cb, session], session)
+    dark_cb.input(None, dark_cb, None, js=SET_THEME)
+    restart_btn.click(restart, session, [session, chat]).then(None, None, None, js=CLOSE_PANEL)
+    demo.load(None, None, dark_cb, js=INIT_THEME)
 
 
 def warm_up() -> None:
