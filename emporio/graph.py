@@ -422,7 +422,7 @@ def complaint_step(a: dict, state: State) -> tuple[dict, dict]:
     built. A later call with the same complaint records the version the customer saw; a call
     with a different order or a clearly different problem replaces the summary and asks again."""
     new = {"nome": a.get("nome", ""), "problema": a.get("problema", ""),
-           "numero_pedido": str(a.get("numero_pedido") or "").lstrip("#") or None, "turn": state.get("turn", 0)}
+           "numero_pedido": store.order_key(str(a.get("numero_pedido") or "")) or None, "turn": state.get("turn", 0)}
     pending = state.get("pending_complaint")
     if not pending and _summary_shown_before(new, state.get("messages", [])):
         # The model wrote the summary itself last turn and the customer answered after it.
@@ -624,7 +624,7 @@ def facts_already_given(messages: list[AnyMessage]) -> dict:
         if isinstance(m, HumanMessage):
             text = m.content if isinstance(m.content, str) else str(m.content)
             if (o := _ORDER_NUM.search(text)):
-                order = o.group(1)
+                order = store.order_key(o.group(1))
             if (e := _EMAIL.search(text)) or (e := _PHONE.search(text)):
                 contact = e.group(0)
     return {"numero_pedido": order, "email_ou_telefone": contact}

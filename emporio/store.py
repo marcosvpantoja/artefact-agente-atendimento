@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import unicodedata
 from datetime import date
 from functools import lru_cache
@@ -243,9 +244,18 @@ def compare_products(first: str, second: str) -> dict:
 
 # ---------------------------------------------------------------- orders
 
+_ORDER_KEY = re.compile(r"\s*(?:pedido\s*)?(?:n[ºo°.]*\s*)?#?\s*0*(\d+)\s*", re.I)
+
+
+def order_key(order_id: str) -> str:
+    """"007", "#7", "nº 7" and "Pedido 07" are all order 7, as a customer would write it."""
+    m = _ORDER_KEY.fullmatch(str(order_id))
+    return m.group(1) if m else str(order_id).strip()
+
+
 def _order_exists(order_id: str, today: date | None = None) -> dict | None:
     """Orders placed after the simulated today do not exist yet (needed for --hoje 2026-02-22)."""
-    o = _db()["orders"].get(str(order_id).strip().lstrip("#"))
+    o = _db()["orders"].get(order_key(order_id))
     if not o:
         return None
     if date.fromisoformat(o["order_date"]) > (today or clock.today()):

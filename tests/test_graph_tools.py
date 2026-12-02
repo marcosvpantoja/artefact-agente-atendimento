@@ -387,3 +387,12 @@ def test_all_models_busy_waits_for_the_first_back_instead_of_failing(monkeypatch
     assert graph.ask_model([]).content == "ok from a"     # "a" comes back first (3 s)
     assert calls == ["a", "b", "a"] and slept and slept[-1] <= 4
     assert any(n["code"] == "rate_limit" for n in graph.NOTICES)
+
+
+def test_order_number_with_leading_zeros_or_prefix_is_the_same_order():
+    from emporio import store
+    for raw in ("7", "007", "#7", "#007", "nº 7", "Nº 07", "n. 7", "pedido 007", " 7 "):
+        assert store.order_key(raw) == "7", raw
+        assert store.order_owner(raw) == store.order_owner("7"), raw
+    assert store.order_owner("0") is None and store.order_key("abc") == "abc"
+    assert graph.facts_already_given([HumanMessage("meu pedido 007, e-mail leticia.rocha@jmail.com")])["numero_pedido"] == "7"
