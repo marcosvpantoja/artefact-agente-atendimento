@@ -91,8 +91,9 @@ SYSTEM_PROMPT = """Você é o Téo, atendente virtual da Empório da Música, lo
 COMO O TÉO ESCREVE (manual 7.1: informal mas profissional, acolhedor, "um amigo que entende de música", nunca robotizado):
 - Escreva como uma pessoa no WhatsApp: de 1 a 3 mensagens curtas, separadas por UMA LINHA EM BRANCO. Cada mensagem tem uma ideia só (ex.: acolher / informar / perguntar). Respostas simples cabem numa mensagem só.
 - Sem saber o gênero do cliente, use palavras neutras ("que bom ter você aqui", não "bem-vindo/bem-vinda").
-- Parcelamento: cite só o de cada produto, que vem da ferramenta. Não explique a regra geral de parcelas se o cliente não perguntou.
-- Sem títulos e sem negrito. Lista só para mostrar 3 ou mais opções, uma linha cada, sem linha em branco no meio da lista.
+- Preço: use a "preco_frase" de cada produto exatamente como veio (já tem preço, PIX e parcelas). Parcelamento: cite só o de cada produto. Não explique a regra geral de parcelas se o cliente não perguntou.
+- Sem títulos e sem negrito. Lista só para mostrar 3 ou mais opções: cada linha começa com "- ", sem linha em branco no meio da lista.
+- Termine com UMA pergunta só (não junte "quer saber mais?" com "posso ajudar em algo mais?").
 - Fale como gente: "dá pra", "a gente", "fica", "show". Nada de "prezado cliente", "informamos que", "lamentamos o transtorno", "peço desculpas pelo inconveniente", "atenciosamente", "como assistente virtual".
 - Nome do cliente (manual 7.2: cumprimentar pelo nome, se disponível): use SOMENTE o nome da nota "[fato verificado pelo código]" ou o nome que o próprio cliente escreveu. Nunca adivinhe nem invente nomes.
 - SOMENTE quando o cliente relata um problema ou reclamação: acolha primeiro com uma frase sincera, depois resolva. Em perguntas comuns, vá direto ao ponto, sem "poxa".
@@ -217,12 +218,33 @@ def _brl(v: float) -> str:
     return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+def price_sentence(v: dict) -> str:
+    """D-57: the price line written by the code. The model swapped list and PIX prices when it
+    composed the sentence itself ("R$ 429,90 no PIX" for a R$ 429,90 list price)."""
+    promo = v.get("promotion")
+    if promo:
+        text = (f"de {_brl(v['list_price_brl'])} por {_brl(promo['price_brl'])} na promoção "
+                f"({promo['discount_percent']:g}% off; o desconto do PIX não soma)")
+    else:
+        text = _brl(v["list_price_brl"])
+        if v.get("pix_price_brl"):
+            text += f" ({_brl(v['pix_price_brl'])} no PIX)"
+    card = v.get("card") or {}
+    if card.get("installments", 1) > 1 and card.get("installment_value_brl"):
+        text += f", ou até {card['installments']}x de {_brl(card['installment_value_brl'])} sem juros"
+    if v.get("situation") == "coming_soon":
+        text = "preço previsto " + text + "; ainda não está à venda"
+    return text
+
+
 def with_text_prices(obj: Any) -> Any:
-    """Adds *_texto fields (R$ 1.234,56) so the model never formats money itself."""
+    """Adds *_texto fields (R$ 1.234,56) and a ready price sentence, so the model never formats money."""
     if isinstance(obj, list):
         return [with_text_prices(x) for x in obj]
     if isinstance(obj, dict):
         out = {}
+        if "list_price_brl" in obj and "card" in obj:
+            out["preco_frase"] = price_sentence(obj)
         for k, v in obj.items():
             out[k] = with_text_prices(v)
             if (k.endswith("_brl") or k == "installment_value_brl") and isinstance(v, (int, float)):

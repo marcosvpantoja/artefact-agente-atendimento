@@ -211,3 +211,19 @@ def test_reply_is_split_into_whatsapp_messages_keeping_lists_together():
     assert split_messages(text) == ["Poxa, que chato!", "Temos estas opções:\n- A: R$ 1\n- B: R$ 2", "Qual te interessa?"]
     assert split_messages("Uma só.") == ["Uma só."]
     assert len(split_messages("\n\n".join(f"m{i}" for i in range(7)))) == 4
+
+
+def test_price_sentence_is_written_by_code():
+    from emporio import store
+    v = store.find_product("Tagima Memphis AC-39")["product"]
+    assert graph.price_sentence(v) == "R$ 429,90 (R$ 408,40 no PIX), ou até 5x de R$ 85,98 sem juros"
+    promo = store.find_product("Crafter HT-100")["product"]
+    assert graph.price_sentence(promo).startswith("de R$ 2.399,00 por R$ 1.967,18 na promoção (18% off")
+
+
+def test_price_lines_without_marker_stay_in_one_message():
+    from emporio.bubbles import split_messages
+    text = ("Separei algumas opções:\nTagima: R$ 429,90\n\nShelby: R$ 549,00\n\nYamaha: R$ 599,90\n\n"
+            "Prefere nylon ou aço?")
+    assert split_messages(text) == ["Separei algumas opções:\nTagima: R$ 429,90\nShelby: R$ 549,00\nYamaha: R$ 599,90",
+                                    "Prefere nylon ou aço?"]
