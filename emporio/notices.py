@@ -15,6 +15,7 @@ TEXT = {
         "rate_limit": ("Aguardando", "Muitas mensagens por minuto · esperando o limite do modelo {model}"),
         "fallback_daily": ("Modelo reserva ativo", "{main} sem cota hoje · respondendo com {model}"),
         "fallback_minute": ("Modelo reserva", "{main} não respondeu a tempo · esta resposta veio de {model}"),
+        "fallback_busy": ("Modelo reserva", "{main} no limite por minuto · esta resposta veio de {model}"),
         "on_reserve": ("Modelo reserva ativo", "Respondendo com {model} · cota principal renova às 5h"),
         "quota": ("Sem resposta", "Cota gratuita de todos os modelos esgotada · fale com a equipe no WhatsApp (67) 3321-4500"),
         "model_error": ("Sem resposta", "Erro no modelo de IA ({error}) · tente de novo em instantes"),
@@ -23,6 +24,7 @@ TEXT = {
         "rate_limit": ("Waiting", "Too many messages per minute · waiting for the {model} limit"),
         "fallback_daily": ("Reserve model on", "{main} out of quota today · answering with {model}"),
         "fallback_minute": ("Reserve model", "{main} did not answer in time · this reply came from {model}"),
+        "fallback_busy": ("Reserve model", "{main} hit its per-minute limit · this reply came from {model}"),
         "on_reserve": ("Reserve model on", "Answering with {model} · main quota resets at 5 a.m."),
         "quota": ("No reply", "Free quota of every model used up · reach the team on WhatsApp (67) 3321-4500"),
         "model_error": ("No reply", "AI model error ({error}) · please try again shortly"),
@@ -31,6 +33,7 @@ TEXT = {
         "rate_limit": ("Esperando", "Demasiados mensajes por minuto · esperando el límite del modelo {model}"),
         "fallback_daily": ("Modelo de reserva activo", "{main} sin cuota hoy · respondiendo con {model}"),
         "fallback_minute": ("Modelo de reserva", "{main} no respondió a tiempo · esta respuesta vino de {model}"),
+        "fallback_busy": ("Modelo de reserva", "{main} llegó a su límite por minuto · esta respuesta vino de {model}"),
         "on_reserve": ("Modelo de reserva activo", "Respondiendo con {model} · la cuota principal se renueva a las 5 h"),
         "quota": ("Sin respuesta", "Cuota gratuita de todos los modelos agotada · habla con el equipo por WhatsApp (67) 3321-4500"),
         "model_error": ("Sin respuesta", "Error del modelo de IA ({error}) · inténtalo de nuevo en un momento"),
@@ -41,7 +44,8 @@ TEXT = {
 def parts(n: dict, lang: str = "pt-BR") -> tuple[str, str]:
     code = n["code"]
     if code == "fallback":
-        code = "fallback_daily" if n.get("daily") else "fallback_minute"
+        code = ("fallback_daily" if n.get("daily") else
+                "fallback_busy" if n.get("reason") == "busy" else "fallback_minute")
     label, detail = TEXT.get(lang, TEXT["pt-BR"])[code]
     return label, detail.format(model=n.get("model", ""), main=n.get("main", ""), error=n.get("error", ""))
 

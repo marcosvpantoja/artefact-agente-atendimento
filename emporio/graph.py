@@ -42,6 +42,10 @@ MODEL = os.environ.get("EMPORIO_MODEL", DEFAULT_MODELS.get(PROVIDER, "qwen2.5:7b
 # failing the customer: main model -> reserve of the same provider -> Groq (only if GROQ_API_KEY is set).
 FALLBACK_MODEL = os.environ.get("EMPORIO_FALLBACK_MODEL", {"gemini": "gemini-3.1-flash-lite"}.get(PROVIDER, ""))
 GROQ_MODEL = os.environ.get("EMPORIO_GROQ_MODEL", DEFAULT_MODELS["groq"])
+# D-67: on Groq's free tier each model has its own tokens-per-minute limit (8,000) and one Téo reply
+# uses ~4,000 tokens per call. Instead of waiting up to a minute, a busy model hands over to the next.
+GROQ_MODELS = [GROQ_MODEL] + [m for m in os.environ.get(
+    "EMPORIO_GROQ_MODELS", "openai/gpt-oss-20b,qwen/qwen3.8-27b").split(",") if m and m != GROQ_MODEL]
 # D-61: Gemini 3 "thinks" before answering, at its highest level by default. Téo's hard rules live
 # in code, so a low level is enough and answers come back faster. Empty value = model default.
 THINKING = os.environ.get("EMPORIO_THINKING", "low")
@@ -51,8 +55,14 @@ CHAIN = [(PROVIDER, MODEL)]
 if FALLBACK_MODEL:
     CHAIN.append((PROVIDER, FALLBACK_MODEL))
 if os.environ.get("GROQ_API_KEY") and PROVIDER != "groq":
-    CHAIN.append(("groq", GROQ_MODEL))
+    CHAIN.extend(("groq", m) for m in GROQ_MODELS)
+elif PROVIDER == "groq":
+    CHAIN.extend(("groq", m) for m in GROQ_MODELS[1:])
 ACTIVE = {"step": 0}  # position in CHAIN; process-wide, because quotas are per API key
+# D-67: models set aside for a while: {model: (until_epoch, reason)}. reason: "daily" (quota gone
+# today), "busy" (per-minute limit, until the provider says), "slow" (timeout or server error, 5 min).
+PAUSED: dict[str, tuple[float, str]] = {}
+SLOW_PAUSE = 300
 
 # Status lines for the interface (D-60): problems are shown outside the chat bubbles.
 # kind: "wait" (calls-per-minute limit, waiting), "warn" (moved to a reserve model),
@@ -452,6 +462,10 @@ def llm(provider: str | None = None, model: str | None = None):
         if not key:
             raise RuntimeError(f"provider {provider} requires {API_KEYS[provider]} (in the environment or .env)")
         extra = {"seed": 7} if provider == "openrouter" else {}
+        if provider == "groq" and model.startswith("openai/gpt-oss"):
+            extra["reasoning_effort"] = "low"  # D-67: ~20% fewer tokens per call, same tool calls
+        elif provider == "groq" and model.startswith("qwen/"):
+            extra["reasoning_effort"] = "none"  # D-67: it sometimes thought for 9 s before a tool call
         # Groq: no hidden client retries, so a per-minute wait goes through _call and shows as a notice.
         retries = 0 if provider == "groq" else 2
         return ChatOpenAI(model=model, base_url=BASE_URLS[provider], api_key=key, temperature=0,
@@ -470,7 +484,7 @@ _CLAIMS_RECORDED = re.compile(r"\b(registrei|registrad[ao]|foi registrad)", re.I
 _DAILY = re.compile(r"PerDay|per day|\bRPD\b|\bTPD\b", re.I)
 
 
-_TRANSIENT = re.compile(r"\b(429|503|500)\b|RESOURCE_EXHAUSTED|UNAVAILABLE|overloaded|high demand|Deadline", re.I)
+_TRANSIENT = re.compile(r"\b(429|413|498|500|502|503)\b|RESOURCE_EXHAUSTED|UNAVAILABLE|overloaded|high demand|Deadline", re.I)
 
 
 def _rate_limited(e: Exception) -> bool:
@@ -488,43 +502,83 @@ def _portable(msgs: list[AnyMessage], provider: str) -> list[AnyMessage]:
             else m for m in msgs]
 
 
+def _retry_after(e: Exception) -> float:
+    """Seconds the provider asks to wait ("try again in 7.5s" / "retry in 12s"), else 20."""
+    m = re.search(r"(?:try again|retry) in (?:(\d+)m)?([\d.]+)s", str(e)[:800])
+    return (int(m.group(1) or 0) * 60 + float(m.group(2))) if m else 20.0
+
+
 def _call(provider: str, model: str, msgs: list[AnyMessage]) -> AIMessage:
-    """One model, retried on the calls-per-minute limit of free tiers. A daily-quota error is
-    raised at once: waiting does not help, the next model in the chain does."""
-    for wait in (0, 8, 20, 30):
-        if wait:
-            notice("wait", "rate_limit", model=model)
-        time.sleep(wait)
-        try:
-            return llm(provider, model).invoke(_portable(msgs, provider))
-        except Exception as e:  # noqa: BLE001 - only rate limits are retried here
-            # Only a per-minute limit is worth waiting for; a daily quota, a timeout or a server error
-            # goes straight to the next model in the chain.
-            per_minute = "RateLimit" in type(e).__name__ or re.search(r"\b429\b|RESOURCE_EXHAUSTED", str(e)[:500])
-            if not per_minute or _DAILY.search(str(e)) or wait == 30:
-                raise
+    """One attempt on one model. Waiting and changing models is ask_model's job (D-67)."""
+    return llm(provider, model).invoke(_portable(msgs, provider))
+
+
+def _pause(model: str, e: Exception) -> str:
+    """Sets a model aside after a failure and says why: daily, busy or slow (D-67)."""
+    text = str(e)
+    if _DAILY.search(text):
+        reason, secs = "daily", 6 * 3600
+    elif "RateLimit" in type(e).__name__ or re.search(r"\b429\b|RESOURCE_EXHAUSTED", text[:500]):
+        reason, secs = "busy", _retry_after(e) + 1
+    else:
+        reason, secs = "slow", SLOW_PAUSE
+    PAUSED[model] = (time.time() + secs, reason)
+    return reason
+
+
+def _candidates() -> list[int]:
+    """Chain positions to try now: from the active one on, skipping models set aside. If every
+    model is set aside, the one that comes back first (it will be waited for)."""
+    now = time.time()
+    steps = list(range(ACTIVE["step"], len(CHAIN)))
+    free = [s for s in steps if PAUSED.get(CHAIN[s][1], (0, ""))[0] <= now]
+    return free or [min(steps, key=lambda s: PAUSED[CHAIN[s][1]][0])]
+
+
+MAX_WAIT = 45  # seconds a reply may spend waiting for a busy model before giving up
 
 
 def ask_model(msgs: list[AnyMessage]) -> AIMessage:
-    """One model call along the free-model chain (D-59, D-60). Gemini returns content as a list of
-    parts: a plain-text reply is flattened to a string (the guards below read text); a tool-call
-    reply is kept as is, because its parts carry the "thought signature" Gemini needs back (D-54)."""
-    step = ACTIVE["step"]
-    while True:
+    """One model call along the free-model chain (D-59, D-60, D-67): one attempt per model; a model
+    that fails is set aside (daily / busy / slow) and the next one answers. Only when every model is
+    set aside does Téo wait, and only as long as the provider says the first one needs.
+    Gemini returns content as a list of parts: a plain-text reply is flattened to a string; a
+    tool-call reply is kept as is, because its parts carry the "thought signature" (D-54)."""
+    first, waited, reply, last_error = ACTIVE["step"], 0.0, None, None
+    for _ in range(2 * len(CHAIN) + 2):
+        now = time.time()
+        paused_first = PAUSED.get(CHAIN[first][1], (0, ""))
+        step = _candidates()[0]
         provider, model = CHAIN[step]
+        until = PAUSED.get(model, (0, ""))[0]
+        if until > now:  # every model is set aside: wait for the first one back
+            if waited + (until - now) > MAX_WAIT:
+                break
+            notice("wait", "rate_limit", model=model)
+            time.sleep(until - now)
+            waited += until - now
+        elif step != first and paused_first[0] > now and not any(n["code"] == "fallback" for n in NOTICES):
+            notice("warn", "fallback", model=model, main=CHAIN[first][1],
+                   daily=paused_first[1] == "daily", reason=paused_first[1])
         try:
             reply = _call(provider, model, msgs)
             break
         except Exception as e:  # noqa: BLE001
-            if not _rate_limited(e) or step + 1 >= len(CHAIN):
+            if not _rate_limited(e):
                 raise
-            daily = bool(_DAILY.search(str(e)))
-            nxt = CHAIN[step + 1][1]
-            print(f"[téo] {model}: {'cota diária esgotada' if daily else 'sem resposta a tempo'} ({type(e).__name__}); usando {nxt}", flush=True)
-            notice("warn", "fallback", model=nxt, main=model, daily=daily)
-            step += 1
-            if daily:  # the daily quota does not come back today: stay on the next model
-                ACTIVE["step"] = step
+            last_error = e
+            why = _pause(model, e)
+            nxt = CHAIN[_candidates()[0]][1]
+            label = {"daily": "cota diária esgotada", "busy": "limite por minuto", "slow": "sem resposta a tempo"}[why]
+            print(f"[téo] {model}: {label} ({type(e).__name__}); usando {nxt}", flush=True)
+            if nxt != model:
+                notice("warn", "fallback", model=nxt, main=model, daily=why == "daily", reason=why)
+            if why == "daily" and step == ACTIVE["step"] and step + 1 < len(CHAIN):
+                ACTIVE["step"] = step + 1  # the quota does not come back today
+    if reply is None:
+        raise last_error or RuntimeError("no model available")
+    if isinstance(reply.content, str) and "<think>" in reply.content:  # reasoning models on Groq
+        reply = reply.model_copy(update={"content": re.sub(r"<think>.*?</think>\s*", "", reply.content, flags=re.S)})
     if not reply.tool_calls and not isinstance(reply.content, str):
         reply = reply.model_copy(update={"content": reply.text})
     return recover_text_tool_calls(reply)

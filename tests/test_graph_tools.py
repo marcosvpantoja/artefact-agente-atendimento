@@ -318,3 +318,72 @@ def test_price_sentence_words_follow_language_but_money_stays_in_reais():
     assert localize_prices(s, "en").endswith("(R$ 5.130,00 with PIX), or up to 12x of R$ 450,00 interest-free.")
     assert "sin intereses" in localize_prices(s, "es") and "R$ 450,00" in localize_prices(s, "es")
     assert localize_prices(s, "pt-BR") == s
+
+
+def test_busy_groq_model_hands_over_instead_of_waiting(monkeypatch):
+    """D-67: a per-minute limit on one model goes to the next one at once; a slow model is set aside."""
+    from langchain_core.messages import AIMessage
+    chain = [("gemini", "g35"), ("gemini", "g31"), ("groq", "big"), ("groq", "small")]
+    monkeypatch.setattr(graph, "CHAIN", chain)
+    monkeypatch.setattr(graph, "ACTIVE", {"step": 0})
+    monkeypatch.setattr(graph, "PAUSED", {})
+    graph.NOTICES.clear()
+    calls = []
+
+    class RateLimitError(Exception):
+        pass
+
+    class ReadTimeout(Exception):
+        pass
+
+    def fake_call(provider, model, msgs):
+        calls.append(model)
+        if model == "g35":
+            raise RateLimitError("429 RESOURCE_EXHAUSTED GenerateRequestsPerDay")
+        if model == "g31":
+            raise ReadTimeout("timed out")
+        if model == "big":
+            raise RateLimitError("Error code: 429 - Rate limit reached ... Please try again in 7.5s")
+        return AIMessage("ok")
+
+    monkeypatch.setattr(graph, "_call", fake_call)
+    monkeypatch.setattr(graph.time, "sleep", lambda s: None)
+    assert graph.ask_model([]).content == "ok"
+    assert calls == ["g35", "g31", "big", "small"]
+    assert graph.ACTIVE["step"] == 1                      # daily quota: stays off for the day
+    assert graph.PAUSED["g31"][1] == "slow" and graph.PAUSED["big"][1] == "busy"
+    calls.clear()
+    assert graph.ask_model([]).content == "ok"            # next call skips the paused ones
+    assert calls == ["small"]
+    reasons = [n.get("reason") for n in graph.NOTICES if n["code"] == "fallback"]
+    assert {"daily", "slow", "busy"} <= set(reasons)
+
+
+def test_retry_after_reads_the_provider_wait():
+    assert graph._retry_after(Exception("Please try again in 7.5s.")) == 7.5
+    assert graph._retry_after(Exception("try again in 1m2.5s")) == 62.5
+    assert graph._retry_after(Exception("no hint")) == 20.0
+
+
+def test_all_models_busy_waits_for_the_first_back_instead_of_failing(monkeypatch):
+    from langchain_core.messages import AIMessage
+    monkeypatch.setattr(graph, "CHAIN", [("groq", "a"), ("groq", "b")])
+    monkeypatch.setattr(graph, "ACTIVE", {"step": 0})
+    monkeypatch.setattr(graph, "PAUSED", {})
+    graph.NOTICES.clear()
+    calls, slept = [], []
+
+    class RateLimitError(Exception):
+        pass
+
+    def fake_call(provider, model, msgs):
+        calls.append(model)
+        if len(calls) <= 2:
+            raise RateLimitError(f"429 Rate limit reached. Please try again in {3 if model == 'a' else 9}s")
+        return AIMessage(f"ok from {model}")
+
+    monkeypatch.setattr(graph, "_call", fake_call)
+    monkeypatch.setattr(graph.time, "sleep", lambda s: slept.append(s))
+    assert graph.ask_model([]).content == "ok from a"     # "a" comes back first (3 s)
+    assert calls == ["a", "b", "a"] and slept and slept[-1] <= 4
+    assert any(n["code"] == "rate_limit" for n in graph.NOTICES)

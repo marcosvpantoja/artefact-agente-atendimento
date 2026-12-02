@@ -6,14 +6,14 @@
 flowchart LR
     subgraph ui["Interfaces"]
         direction TB
-        web["Página web — app.py (Gradio)<br/>só o chat, mensagens uma a uma<br/>?data= · ?idioma= · ?ferramentas=1"]
+        web["Página web — app.py (Gradio)<br/>só o chat, mensagens uma a uma<br/>configurações: idioma · consultas · tema · nova conversa<br/>abertura da marca e violão (emporio/static/intro.js)<br/>?data= · ?idioma= · ?ferramentas=1"]
         cli["Linha de comando — python -m emporio<br/>(--hoje, --conversa, --trace)"]
     end
 
     subgraph grafo["Grafo LangGraph — emporio/graph.py"]
         direction TB
         st[("Estado da conversa<br/>mensagens · cliente confirmado ·<br/>tentativas · bloqueio ·<br/>reclamação pendente · idioma")]
-        ag["Nó agente<br/>instruções fixas + manual inteiro +<br/>avisos do código no fim do contexto"]
+        ag["Nó agente<br/>instruções fixas + seções do manual do assunto +<br/>avisos do código no fim do contexto"]
         gd["Proteções no código<br/>chama a ferramenta que o modelo pulou ·<br/>bloqueia 'registrei' falso e promessa sem ação ·<br/>corrige nome inventado"]
         tl["Nó ferramentas<br/>executa, atualiza o estado e<br/>entrega frases prontas (preço, prazos)"]
         ag --> gd
@@ -38,8 +38,10 @@ flowchart LR
         direction TB
         gem["Gemini 3.5 Flash Lite<br/>principal (plano gratuito)"]
         res["Gemini 3.1 Flash Lite<br/>reserva automática quando<br/>a cota do dia acaba"]
+        gq["Groq (plano gratuito)<br/>gpt-oss-120b → gpt-oss-20b → qwen3.8-27b<br/>cota por minuto separada em cada um"]
         oll["Ollama · qwen2.5:7b<br/>local, sem internet (opcional)"]
         gem -. cota diária esgotada .-> res
+        res -. lento ou sem cota .-> gq
     end
 
     dados[("data/<br/>CSVs + manual em texto")]
@@ -62,7 +64,8 @@ flowchart LR
 | Grafo LangGraph | ciclo agente ↔ ferramentas, estado e histórico | regra de negócio |
 | Proteções no código (nó agente) | consultar quando o pedido é inequívoco e o modelo não consultou (D-49, D-52, D-53); impedir "registrei" sem registro e "vou verificar" sem ação (D-42, D-48); trocar nome inventado pelo confirmado (D-51) | escrever a resposta no lugar do modelo |
 | Regras de negócio | todas as contas e checagens, a partir dos dados e da data simulada; frases prontas de preço (D-57) e de prazos de devolução (D-52) | depender do framework ou do modelo |
-| Interfaces | mostrar a conversa; a página mostra uma mensagem por vez com "digitando" (D-55, D-56) | lógica de atendimento |
+| Fila de modelos (`ask_model`) | uma tentativa por modelo; quem falha fica de lado por um tempo (cota do dia, limite por minuto, lentidão) e o próximo responde; só espera quando todos estão ocupados, com aviso na tela (D-59, D-60, D-67) | esconder do cliente que a resposta veio de um modelo reserva |
+| Interfaces | mostrar a conversa; a página mostra uma mensagem por vez com "digitando" (D-55, D-56), avisos de status fora dos balões (D-60), painel de configurações (D-62, D-66) e as animações da marca (D-65) | lógica de atendimento |
 
 ## Ferramentas que o modelo pode chamar
 
