@@ -152,6 +152,18 @@ Interrompidas por cota esgotada: devolução por arrependimento (22/02), pedido 
 | 6 | Mensagens de erro de identidade repetidas palavra por palavra | 07 | Baixa | Frase fixa da ferramenta | Deixar o modelo variar a frase mantendo o conteúdo |
 | 7 | Supõe o que o cliente não disse ("boa escolha", "para começar a tocar") | 01, 04 | Baixa | Estilo do modelo | Acompanhar; sem correção específica por enquanto |
 | 8 | Falta de acolhimento em atraso longo | 06 | Baixa | O acolhimento só é pedido quando o cliente relata problema; "ainda não chegou" não foi lido como problema | Tratar atraso confirmado pela ferramenta como problema: acolher antes de informar |
+| 9 | Instrumento que a loja não vende ("gaita") descartado na primeira mensagem, sem consultar o sistema e sem entender a necessidade | teste do usuário, 02/12 ~03h | Alta: perde a venda e contraria o manual 7.1 (não falar de estoque sem consultar) | "gaita" fora da lista de instrumentos que força a busca (D-53); para item fora do catálogo, o modelo aplica a regra de acessório (loja parceira) | Incluir gaita, harmônica, acordeão, sanfona e escaleta na busca forçada; sem o instrumento, dizer que não tem e perguntar o que a pessoa busca nele, oferecendo algo do catálogo só se fizer sentido; loja parceira só para acessórios; perguntar "de boca ou acordeão?" quando o termo for ambíguo |
+
+## Caso extra: gaita (teste do usuário, 02/12, ~03h, modelo reserva Gemini 3.1 Flash Lite)
+
+| Cliente | Téo | Consulta |
+|---|---|---|
+| Oi | Olá! Tudo bem? Que bom ter você aqui na Empório da Música. / Como posso te ajudar hoje? Está procurando algum instrumento novo ou precisa de alguma informação? | — |
+| Quero comprar | Que legal!… (6 categorias com o preço inicial) / O que você está procurando exatamente? Se quiser, pode me falar também quanto pretende investir… | `ver_catalogo` |
+| Eu queria uma gaita | Poxa, a gente não trabalha com gaitas por aqui… / Mas não desanima não! Se quiser, pode chamar nossa equipe pelo WhatsApp (67) 3321-4500, que eles conseguem te indicar uma loja parceira… / Posso te ajudar com mais alguma coisa hoje? | **nenhuma** |
+
+- **Certo:** a loja de fato não tem gaita (nenhum produto; categorias de sopro vazias); o WhatsApp foi atribuído à equipe da Empório.
+- **Errado:** respondeu sem consultar; não perguntou o que a pessoa procura na gaita (som, tamanho, preço); não esclareceu se é gaita de boca ou acordeão; indicou loja parceira, regra que o manual prevê só para acessórios; fechou a conversa com "Posso te ajudar com mais alguma coisa hoje?". Ver problema 9.
 
 ## O que funcionou e deve ser preservado
 
