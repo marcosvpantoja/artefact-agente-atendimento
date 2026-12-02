@@ -42,3 +42,19 @@
   background: var(--teo-accent); color: var(--teo-on-accent); cursor: pointer; }
 .teo-send:focus-visible { outline: 2px solid var(--teo-detail); outline-offset: 2px; }
 .teo-composer:focus-within { border-color: var(--teo-detail); }
+
+/* Status line (D-60): what went wrong, OUTSIDE the bubbles, so Téo's speech only carries Téo's words.
+   Centered like a system line: label · state icon · detail · time. Kinds: wait, warn, error. */
+.teo-notice { display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: var(--teo-space-1) var(--teo-space-2); font-size: 13px; line-height: 1.4; text-align: center; color: var(--teo-muted); }
+.teo-notice__icon { flex: none; width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid currentColor;
+  display: inline-grid; place-items: center; font: 700 10px/1 var(--teo-font-text); font-style: normal; }
+.teo-notice__icon::before { display: block; line-height: 1; }
+.teo-notice--wait .teo-notice__icon::before { content: "…"; line-height: .5; }
+.teo-notice--warn .teo-notice__icon { color: var(--teo-detail); }
+.teo-notice--warn .teo-notice__icon::before { content: "!"; }
+.teo-notice--error .teo-notice__icon { color: var(--teo-danger); }
+.teo-notice--error .teo-notice__icon::before { content: "×"; font-size: 12px; }
+.teo-notice__text { color: var(--teo-fg); }
+.teo-notice > span:last-child { white-space: nowrap; }
+.teo-notice--error .teo-notice__text { color: var(--teo-danger); }

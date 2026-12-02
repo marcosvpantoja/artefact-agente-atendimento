@@ -12,6 +12,7 @@
   --teo-accent: #9C3D22;        /* terra: customer bubble, send button */
   --teo-on-accent: #F5EEE3;     /* text on terra */
   --teo-detail: #E8A317;        /* ipê: small details only, never text on areia */
+  --teo-danger: #B3261E;        /* status line: Téo could not answer (D-60) */
 
   /* type */
   --teo-font-display: "Fraunces", Georgia, "Times New Roman", serif;
@@ -44,12 +45,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --teo-bg: #1E1611; --teo-fg: #F2E9DC; --teo-muted: #B5A08C; --teo-line: #3A2C22;
-    --teo-surface: #2F241C; --teo-accent: #D2693F; --teo-on-accent: #1E1611;
+    --teo-surface: #2F241C; --teo-accent: #D2693F; --teo-on-accent: #1E1611; --teo-danger: #F2B8B5;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"], .dark {
   --teo-bg: #1E1611; --teo-fg: #F2E9DC; --teo-muted: #B5A08C; --teo-line: #3A2C22;
-  --teo-surface: #2F241C; --teo-accent: #D2693F; --teo-on-accent: #1E1611;
+  --teo-surface: #2F241C; --teo-accent: #D2693F; --teo-on-accent: #1E1611; --teo-danger: #F2B8B5;
   color-scheme: dark;
 }

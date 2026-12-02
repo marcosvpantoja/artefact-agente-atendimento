@@ -19,8 +19,9 @@ from pathlib import Path
 import gradio as gr
 from langgraph.checkpoint.memory import InMemorySaver
 
-from emporio import clock
-from emporio.graph import MODEL, PROVIDER, Teo, build
+from emporio import clock, notices
+from emporio import graph as teo_graph
+from emporio.graph import MODEL, PROVIDER, Teo, active_model, build
 
 ROOT = Path(__file__).resolve().parent
 LOGOS = ROOT / "docs" / "brand" / "logos"
@@ -60,13 +61,42 @@ def respond(message: str, history: list, session: dict):
         history.append({"role": "assistant", "content": t["limit"]})
         yield "", history, session
         return
-    yield "", history + [{"role": "assistant", "content": t["typing"]}], session  # immediate feedback
-    with LOCK:
-        clock.set_now(now_value)
-        teo = Teo(GRAPH, session["id"])
-        answers = teo.reply_messages(message, language=lang)
-        calls = teo.tool_calls()
+    typing = {"role": "assistant", "content": t["typing"]}
+    yield "", history + [typing], session  # immediate feedback
+    result: dict = {}
+
+    def work() -> None:
+        with LOCK:
+            clock.set_now(now_value)
+            teo = Teo(GRAPH, session["id"])
+            result["answers"] = teo.reply_messages(message, language=lang)
+            result["calls"], result["notices"] = teo.tool_calls(), teo.notices
+
+    worker = threading.Thread(target=work, daemon=True)
+    worker.start()
+    # Problems are status lines OUTSIDE the bubbles (D-60). While Téo waits for a per-minute limit
+    # or moves to a reserve model, the line shows up right away, above the typing dots.
+    shown: list[dict] = []
+    while worker.is_alive():
+        worker.join(0.4)
+        live = [n for n in list(teo_graph.NOTICES) if n["kind"] != "error" and n not in shown]
+        if live:
+            shown += live
+            history = history + [notice_msg(n, lang) for n in live]
+            yield "", history + [typing], session
+    found = result.get("notices", [])
+    history = history + [notice_msg(n, lang) for n in found if n not in shown]
+    if active_model() != MODEL and not session.get("reserve_told"):
+        if not any(n["code"] == "fallback" for n in found):
+            history.append(notice_msg({"kind": "warn", "code": "on_reserve", "model": active_model()}, lang))
+        session = {**session, "reserve_told": True}
     session = {**session, "count": session["count"] + 1}
+    if any(n["kind"] == "error" for n in found) or "answers" not in result:
+        if "answers" not in result:  # the worker itself crashed
+            history.append(notice_msg({"kind": "error", "code": "model_error", "error": "?"}, lang))
+        yield "", history, session  # no error text inside Téo's bubble
+        return
+    answers, calls = result["answers"], result["calls"]
     if show_tools and calls:
         lines = "\n".join(f"- `{c['name']}` {c['args']}" for c in calls)
         history.append({"role": "assistant", "content": lines,
@@ -75,10 +105,15 @@ def respond(message: str, history: list, session: dict):
     # One message at a time, with "typing…" in between, like a person on WhatsApp (D-55).
     for i, part in enumerate(answers):
         if i:
-            yield "", history + [{"role": "assistant", "content": t["typing"]}], session
+            yield "", history + [typing], session
             time.sleep(min(0.6 + len(part) / 250, 1.8))
         history = history + [{"role": "assistant", "content": part}]
         yield "", history, session
+
+
+def notice_msg(n: dict, lang: str) -> dict:
+    """A status line in the chat flow; GRADIO_MAP strips the bubble around .teo-notice."""
+    return {"role": "assistant", "content": notices.html_line(n, lang)}
 
 
 def new_session() -> dict:
@@ -158,6 +193,21 @@ html, body, gradio-app, .gradio-container { background: var(--teo-bg) !important
 /* tail: the first bubble of a run points to its author */
 #chat .message-row:not(.bot-row) + .bot-row .message.bot, #chat .bot-row:first-child .message.bot { border-top-left-radius: var(--teo-radius-tail) !important; }
 #chat .message-row:not(.user-row) + .user-row .message.user, #chat .user-row:first-child .message.user { border-top-right-radius: var(--teo-radius-tail) !important; }
+
+/* status line (.teo-notice, D-60): outside the bubbles, centered, no avatar */
+#chat .bot-row:has(.teo-notice) { justify-content: center !important; }
+#chat .bot-row:has(.teo-notice) .avatar-container { display: none !important; }
+#chat .bot-row:has(.teo-notice) .flex-wrap { max-width: 100% !important; width: 100% !important; }
+#chat .message.bot:has(.teo-notice) { background: transparent !important; border: 0 !important; padding: 2px 0 !important;
+  width: 100% !important; max-width: 100% !important; }
+#chat .message.bot .teo-notice, #chat .message.bot .teo-notice span { font-size: 13px !important; color: var(--teo-muted) !important; }
+#chat .message.bot .teo-notice .teo-notice__text { color: var(--teo-fg) !important; }
+#chat .message.bot .teo-notice--warn .teo-notice__icon { color: var(--teo-detail) !important; }
+#chat .message.bot .teo-notice--wait .teo-notice__icon { color: var(--teo-muted) !important; }
+#chat .message.bot .teo-notice--error .teo-notice__icon, #chat .message.bot .teo-notice--error .teo-notice__text { color: var(--teo-danger) !important; }
+#chat .message-row + .bot-row:has(.teo-notice), #chat .bot-row:has(.teo-notice) + .message-row { margin-top: var(--teo-gap-turn) !important; }
+#chat .bot-row:has(.teo-notice) + .bot-row .avatar-container { visibility: visible !important; }
+#chat .bot-row:has(.teo-notice) + .bot-row .message.bot { border-top-left-radius: var(--teo-radius-tail) !important; }
 
 #chat .placeholder { color: var(--teo-muted); text-align: center; max-width: 420px; margin: auto; }
 #chat button[aria-label="Limpar conversa"], #chat button[aria-label="Clear"], #chat button[aria-label="Clear chat"] { display: none !important; }

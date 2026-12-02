@@ -15,7 +15,7 @@ from pathlib import Path
 
 from langgraph.checkpoint.sqlite import SqliteSaver
 
-from . import clock
+from . import clock, notices
 from .graph import Teo, build
 
 HISTORY = Path(__file__).resolve().parent.parent / "var" / "historico.sqlite"
@@ -48,6 +48,11 @@ def main() -> None:
             if args.trace:
                 for c in teo.tool_calls():
                     print(f"  [ferramenta] {c['name']}({json.dumps(c['args'], ensure_ascii=False)})")
+            for n in teo.notices:  # problems as status lines, apart from Téo's words (D-60)
+                print(f"  [{n['kind']}] {notices.text(n)}")
+            if any(n["kind"] == "error" for n in teo.notices):
+                print()
+                continue
             for m in messages:  # one WhatsApp-style message at a time (D-55)
                 print(f"Téo: {m}")
             print()
