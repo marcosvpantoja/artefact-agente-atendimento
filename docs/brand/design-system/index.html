@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Téo · Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+/* Page layout only. Everything about the chat comes from tokens.css and components.css. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--teo-bg); color: var(--teo-fg); font: 16px/1.6 var(--teo-font-text);
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 48px 72px; }
+section { padding-block: 40px; border-top: 1px solid var(--teo-line); display: grid; gap: 18px; }
+section:first-of-type { border-top: 0; padding-top: 0; }
+h1, h2, h3 { font-family: var(--teo-font-display); font-weight: 600; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+h2 { font-size: clamp(1.4rem, 4vw, 1.8rem); }
+h3 { font-size: 1.05rem; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--teo-muted); font-weight: 600; }
+.muted { color: var(--teo-muted); font-size: .9rem; }
+code { font: .85em ui-monospace, "SF Mono", Menlo, monospace; }
+.head { display: flex; gap: 16px; align-items: center; }
+.head img { width: 64px; height: 64px; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.swatch { border: 1px solid var(--teo-line); border-radius: 12px; overflow: hidden; background: var(--teo-surface); }
+.swatch b { display: block; height: 56px; }
+.swatch div { padding: 8px 12px; font-size: .85rem; }
+.swatch div span { display: block; color: var(--teo-muted); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--teo-line); vertical-align: top; }
+th { font-weight: 600; color: var(--teo-muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+.stage { background: var(--teo-bg); border: 1px solid var(--teo-line); border-radius: 16px; padding: 24px 16px; display: grid; gap: 20px; }
+.spacer { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.spacer i { display: block; background: var(--teo-accent); border-radius: 2px; }
+.rules { display: grid; gap: 10px; padding-left: 1.1em; margin: 0; }
+.theme-toggle { justify-self: start; font: 500 .85rem var(--teo-font-text); color: var(--teo-fg); background: var(--teo-surface);
+  border: 1px solid var(--teo-line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section>
+  <div class="head">
+    <img src="../logos/teo-avatar.svg" alt="Avatar do Téo">
+    <div>
+      <p class="eyebrow">Empório da Música · loja fictícia</p>
+      <h1>Téo · Design System</h1>
+    </div>
+  </div>
+  <p>O sistema visual do chat do Téo, o atendente virtual. Ele é pequeno de propósito: a interface é só a conversa. Os tokens e componentes desta página são os mesmos arquivos que a página do chat (<code>app.py</code>) carrega, então o que está aqui é o que está no ar.</p>
+  <p class="muted">Arquivos: <code>tokens.css</code> (cores, tipo, espaço, forma) · <code>components.css</code> (balão, avatar, digitando, campo de mensagem) · base visual no <a href="../branding-book.html" style="color:inherit">brand book</a>.</p>
+  <button class="theme-toggle" type="button" id="toggle">Alternar tema claro / escuro</button>
+</section>
+
+<section>
+  <p class="eyebrow">01 · Princípios</p>
+  <h2>Só a conversa, como no WhatsApp</h2>
+  <ol class="rules">
+    <li><b>Uma ideia por balão.</b> O Téo responde em até 3 mensagens curtas; uma lista fica num balão só, junto da frase que a apresenta.</li>
+    <li><b>Quem fala, aponta.</b> O primeiro balão de cada sequência tem o canto de saída voltado para o autor; o avatar do Téo aparece só ali, alinhado ao topo.</li>
+    <li><b>Cor com peso.</b> Terracota marca o cliente e a ação de enviar. O resto é areia, branco e madeira. Ipê só em detalhes, como o foco.</li>
+  </ol>
+</section>
+
+<section>
+  <p class="eyebrow">02 · Cores</p>
+  <h2>Papéis, não só cores</h2>
+  <div class="grid">
+    <div class="swatch"><b style="background:var(--teo-bg)"></b><div><code>--teo-bg</code><span>Fundo da tela · areia</span></div></div>
+    <div class="swatch"><b style="background:var(--teo-surface)"></b><div><code>--teo-surface</code><span>Balão do Téo, campo</span></div></div>
+    <div class="swatch"><b style="background:var(--teo-accent)"></b><div><code>--teo-accent</code><span>Balão do cliente, enviar · terra</span></div></div>
+    <div class="swatch"><b style="background:var(--teo-fg)"></b><div><code>--teo-fg</code><span>Texto · madeira</span></div></div>
+    <div class="swatch"><b style="background:var(--teo-muted)"></b><div><code>--teo-muted</code><span>Texto secundário</span></div></div>
+    <div class="swatch"><b style="background:var(--teo-line)"></b><div><code>--teo-line</code><span>Fios e bordas</span></div></div>
+    <div class="swatch"><b style="background:var(--teo-detail)"></b><div><code>--teo-detail</code><span>Foco e detalhes · ipê</span></div></div>
+  </div>
+  <p class="muted">No tema escuro os mesmos papéis trocam de valor (fundo madeira, terra mais clara). Contraste do texto: madeira sobre branco e areia sobre terracota passam o nível AA.</p>
+</section>
+
+<section>
+  <p class="eyebrow">03 · Tipografia</p>
+  <h2>Inter no chat, Fraunces na marca</h2>
+  <table>
+    <tr><th>Uso</th><th>Fonte</th><th>Tamanho</th></tr>
+    <tr><td>Mensagens</td><td>Inter 400</td><td><code>--teo-text-size</code> 15px · entrelinha 1,45</td></tr>
+    <tr><td>Campo de mensagem</td><td>Inter 400</td><td>16px (evita zoom no celular)</td></tr>
+    <tr><td>Títulos de marca</td><td>Fraunces 600–800</td><td>fora do chat</td></tr>
+  </table>
+</section>
+
+<section>
+  <p class="eyebrow">04 · Espaço e forma</p>
+  <h2>Grade de 4 px e ritmo de conversa</h2>
+  <div class="spacer" aria-hidden="true">
+    <i style="width:4px;height:4px"></i><i style="width:8px;height:8px"></i><i style="width:12px;height:12px"></i>
+    <i style="width:16px;height:16px"></i><i style="width:24px;height:24px"></i><i style="width:32px;height:32px"></i>
+  </div>
+  <table>
+    <tr><th>Token</th><th>Valor</th><th>Uso</th></tr>
+    <tr><td><code>--teo-gap-run</code></td><td>4px</td><td>Entre balões do mesmo autor</td></tr>
+    <tr><td><code>--teo-gap-turn</code></td><td>16px</td><td>Quando o autor muda</td></tr>
+    <tr><td><code>--teo-bubble-pad</code></td><td>10px 14px</td><td>Respiro interno do balão</td></tr>
+    <tr><td><code>--teo-bubble-max</code></td><td>78%</td><td>Largura máxima do balão</td></tr>
+    <tr><td><code>--teo-radius-bubble</code></td><td>18px</td><td>Cantos do balão</td></tr>
+    <tr><td><code>--teo-radius-tail</code></td><td>4px</td><td>Canto de saída da fala</td></tr>
+    <tr><td><code>--teo-avatar</code></td><td>32px</td><td>Avatar do Téo</td></tr>
+  </table>
+</section>
+
+<section>
+  <p class="eyebrow">05 · Componentes</p>
+  <h2>A conversa montada</h2>
+  <div class="stage">
+    <div class="teo-chat">
+      <div class="teo-run teo-run--cliente">
+        <div class="teo-bubble teo-bubble--cliente"><p>Quero um violão para começar, até 600 reais</p></div>
+      </div>
+      <div class="teo-run teo-run--teo">
+        <img class="teo-avatar" src="../logos/teo-avatar.svg" alt="">
+        <div class="teo-bubble teo-bubble--teo"><p>Que bom ter você aqui! Separei três opções que cabem no orçamento:</p>
+          <ul><li>Tagima Memphis AC-39: R$ 429,90 (R$ 408,40 no PIX)</li><li>Shelby SN-100: R$ 549,00 (R$ 521,55 no PIX)</li><li>Yamaha C40: R$ 599,90 (R$ 569,90 no PIX)</li></ul></div>
+        <div class="teo-bubble teo-bubble--teo"><p>Prefere cordas de nylon ou de aço?</p></div>
+      </div>
+      <div class="teo-run teo-run--cliente">
+        <div class="teo-bubble teo-bubble--cliente"><p>Nylon</p></div>
+      </div>
+      <div class="teo-run teo-run--teo">
+        <img class="teo-avatar" src="../logos/teo-avatar.svg" alt="">
+        <div class="teo-bubble teo-bubble--teo"><span class="teo-typing" role="status" aria-label="Téo está digitando"><i></i><i></i><i></i></span></div>
+      </div>
+    </div>
+    <form class="teo-composer" onsubmit="return false">
+      <input type="text" placeholder="Escreva sua mensagem…" aria-label="Mensagem">
+      <button class="teo-send" type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </form>
+  </div>
+  <table>
+    <tr><th>Componente</th><th>Classe</th><th>Regra</th></tr>
+    <tr><td>Sequência</td><td><code>.teo-run--teo</code> / <code>--cliente</code></td><td>Balões seguidos do mesmo autor; 4px entre eles, 16px quando o autor muda</td></tr>
+    <tr><td>Balão</td><td><code>.teo-bubble--teo</code> / <code>--cliente</code></td><td>Uma ideia por balão; só o primeiro da sequência tem o canto de saída</td></tr>
+    <tr><td>Avatar</td><td><code>.teo-avatar</code></td><td>Uma vez por sequência, no topo, alinhado ao primeiro balão</td></tr>
+    <tr><td>Digitando</td><td><code>.teo-typing</code></td><td>Três pontos entre os balões; parado se o sistema pede menos movimento</td></tr>
+    <tr><td>Campo de mensagem</td><td><code>.teo-composer</code> + <code>.teo-send</code></td><td>Pílula com botão redondo em terracota; foco em ipê</td></tr>
+  </table>
+</section>
+
+<section>
+  <p class="eyebrow">06 · No código</p>
+  <h2>Como a página do chat usa o sistema</h2>
+  <p><code>app.py</code> carrega <code>tokens.css</code> e traduz a marcação do Gradio para os mesmos tokens (<code>.message.bot</code> → balão do Téo, <code>.message.user</code> → balão do cliente). Mudou um token aqui, mudou no chat.</p>
+</section>
+
+</main>
+<script>
+// Theme toggle for reviewing both themes; the page follows the system theme by default.
+document.getElementById("toggle").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+});
+</script>
+</body>
+</html>

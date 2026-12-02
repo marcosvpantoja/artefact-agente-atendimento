@@ -30,15 +30,17 @@ MAX_MESSAGES = int(os.environ.get("EMPORIO_MAX_MESSAGES", "30"))  # abuse guard 
 GRAPH = build(InMemorySaver())
 LOCK = threading.Lock()  # the simulated clock is process-wide: one reply at a time
 
+TYPING = '<span class="teo-typing" role="status" aria-label="…"><i></i><i></i><i></i></span>'  # .teo-typing
+
 T = {
-    "pt-BR": {"placeholder": "Escreva sua mensagem…", "typing": "_digitando…_",
+    "pt-BR": {"placeholder": "Escreva sua mensagem…", "typing": TYPING,
               "tools_title": "Ferramentas consultadas",
               "limit": "Esta conversa chegou ao limite da demonstração. Recarregue a página para começar outra.",
               "empty": "Oi! Eu sou o Téo, da Empório da Música. Pergunte sobre um instrumento, um pedido ou as regras da loja."},
-    "en": {"placeholder": "Type your message…", "typing": "_typing…_", "tools_title": "Tools used",
+    "en": {"placeholder": "Type your message…", "typing": TYPING, "tools_title": "Tools used",
            "limit": "This conversation reached the demo limit. Reload the page to start another one.",
            "empty": "Hi! I'm Téo, from Empório da Música. Ask about an instrument, an order or the store rules."},
-    "es": {"placeholder": "Escribe tu mensaje…", "typing": "_escribiendo…_", "tools_title": "Herramientas consultadas",
+    "es": {"placeholder": "Escribe tu mensaje…", "typing": TYPING, "tools_title": "Herramientas consultadas",
            "limit": "Esta conversación llegó al límite de la demo. Recarga la página para empezar otra.",
            "empty": "¡Hola! Soy Téo, de Empório da Música. Pregunta por un instrumento, un pedido o las reglas de la tienda."},
 }
@@ -102,45 +104,57 @@ def from_link(request: gr.Request):
 
 # ------------------------------------------------------------------ layout (brand: docs/brand)
 
-CSS = """
-:root { --terra:#9C3D22; --areia:#F5EEE3; --madeira:#3B2A20; --branco:#FFFFFF; --linha:#E2D6C5; }
-.dark { --terra:#D2693F; --areia:#1E1611; --madeira:#F2E9DC; --branco:#2F241C; --linha:#3A2C22; }
-html, body, gradio-app, .gradio-container { background: var(--areia) !important; }
-.gradio-container { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+DS = ROOT / "docs" / "brand" / "design-system"  # Téo design system (D-58): tokens + components
+
+# Gradio's chat markup mapped onto the design-system tokens. Values live in tokens.css only.
+GRADIO_MAP = """
+html, body, gradio-app, .gradio-container { background: var(--teo-bg) !important; }
+.gradio-container { max-width: none !important; padding: 0 !important; margin: 0 !important; font-family: var(--teo-font-text) !important; }
 .gradio-container > main, .gradio-container .main { padding: 0 !important; }
-#page { height: 100dvh; max-width: 860px; margin: 0 auto; padding: 12px 16px 16px; gap: 10px; }
+#page { height: 100dvh; max-width: var(--teo-content-max); margin: 0 auto; padding: var(--teo-space-3) var(--teo-space-4) var(--teo-space-4); gap: var(--teo-space-3); }
 #chat { flex: 1 1 auto; min-height: 0; border: none !important; background: transparent !important; box-shadow: none !important; }
 #chat .bubble-wrap, #chat > div { background: transparent !important; }
-#chat .message.user { background: var(--terra) !important; border: none !important; padding: 8px 14px !important;
-  border-radius: 18px !important; }
-#chat .message.bot { background: var(--branco) !important; border: 1px solid var(--linha) !important; padding: 8px 14px !important;
-  border-radius: 18px !important; }
-#chat .message.user * { color: var(--areia) !important; background: transparent !important; }
-#chat .message.bot * { color: var(--madeira) !important; background: transparent !important; }
+#chat .message-wrap { gap: 0 !important; }
+
+/* bubble (.teo-bubble) */
+#chat .message { padding: var(--teo-bubble-pad) !important; border-radius: var(--teo-radius-bubble) !important;
+  font-size: var(--teo-text-size) !important; line-height: var(--teo-text-leading) !important; }
+#chat .message.bot { background: var(--teo-surface) !important; border: 1px solid var(--teo-line) !important; }
+#chat .message.user { background: var(--teo-accent) !important; border: 1px solid var(--teo-accent) !important; }
+#chat .message.bot * { color: var(--teo-fg) !important; background: transparent !important; }
+#chat .message.user * { color: var(--teo-on-accent) !important; background: transparent !important; }
 #chat .message p { margin: 0 !important; }
-/* The bubble "leaves" the avatar at the top corner (D-56): avatar and bubble share the same top line. */
-#chat .message-row { align-items: flex-start !important; }
-#chat .avatar-container { align-self: flex-start !important; margin-top: 0 !important; width: 32px !important; height: 32px !important; }
-#chat .message-row .flex-wrap, #chat .message-row .role { margin-top: 0 !important; padding-top: 0 !important; }
-/* WhatsApp-style sequence: only the first bubble of a run has the avatar and the pointed corner. */
-#chat .message-row:not(.bot-row) + .bot-row .message.bot, #chat .bot-row:first-child .message.bot { border-top-left-radius: 2px !important; }
-#chat .message-row:not(.user-row) + .user-row .message.user, #chat .user-row:first-child .message.user { border-top-right-radius: 2px !important; }
+#chat .message ul, #chat .message ol { margin: var(--teo-space-1) 0 0 !important; }
+
+/* run rhythm (.teo-run): 4px inside a run, 16px when the author changes */
+#chat .message-row { margin: 0 !important; padding: 0 !important; align-items: flex-start !important; }
+#chat .message-row + .message-row { margin-top: var(--teo-gap-turn) !important; }
+#chat .bot-row + .bot-row, #chat .user-row + .user-row { margin-top: var(--teo-gap-run) !important; }
+#chat .message-row .flex-wrap, #chat .message-row .role { margin: 0 !important; padding: 0 !important; }
+
+/* avatar (.teo-avatar): once per run, top-aligned with the first bubble */
+#chat .avatar-container { align-self: flex-start !important; margin: 0 !important;
+  width: var(--teo-avatar) !important; height: var(--teo-avatar) !important; }
 #chat .bot-row + .bot-row .avatar-container { visibility: hidden !important; }
-#chat .bot-row + .bot-row, #chat .user-row + .user-row { margin-top: -4px !important; }
-#chat .message-row:not(.bot-row) + .bot-row, #chat .message-row:not(.user-row) + .user-row { margin-top: 10px !important; }
+
+/* tail: the first bubble of a run points to its author */
+#chat .message-row:not(.bot-row) + .bot-row .message.bot, #chat .bot-row:first-child .message.bot { border-top-left-radius: var(--teo-radius-tail) !important; }
+#chat .message-row:not(.user-row) + .user-row .message.user, #chat .user-row:first-child .message.user { border-top-right-radius: var(--teo-radius-tail) !important; }
+
+#chat .placeholder { color: var(--teo-muted); text-align: center; max-width: 420px; margin: auto; }
 #chat button[aria-label="Limpar conversa"], #chat button[aria-label="Clear"], #chat button[aria-label="Clear chat"] { display: none !important; }
-#chat .message-row { margin: 2px 0 !important; }
-#chat .placeholder { color: var(--madeira); opacity: .7; text-align: center; max-width: 420px; margin: auto; }
-#composer { border: 1px solid var(--linha) !important; border-radius: 999px !important; background: var(--branco) !important;
-  padding: 4px 6px 4px 12px !important; box-shadow: none !important; }
-#composer .full-container, #composer .input-wrapper, #composer .wrap { border: none !important; background: transparent !important;
-  box-shadow: none !important; }
-#composer textarea { background: transparent !important; border: none !important; box-shadow: none !important;
-  color: var(--madeira) !important; font-size: 16px !important; }
-#composer textarea::placeholder { color: var(--madeira) !important; opacity: .5; }
-#composer .submit-button { background: var(--terra) !important; color: var(--areia) !important; border-radius: 999px !important; }
+
+/* composer (.teo-composer + .teo-send) */
+#composer { border: 1px solid var(--teo-line) !important; border-radius: var(--teo-radius-pill) !important; background: var(--teo-surface) !important;
+  padding: var(--teo-space-1) var(--teo-space-1) var(--teo-space-1) var(--teo-space-3) !important; box-shadow: none !important; }
+#composer:focus-within { border-color: var(--teo-detail) !important; }
+#composer .full-container, #composer .input-wrapper, #composer .wrap { border: none !important; background: transparent !important; box-shadow: none !important; }
+#composer textarea { background: transparent !important; border: none !important; box-shadow: none !important; color: var(--teo-fg) !important; font-size: 16px !important; }
+#composer textarea::placeholder { color: var(--teo-muted) !important; }
+#composer .submit-button { background: var(--teo-accent) !important; color: var(--teo-on-accent) !important; border-radius: 50% !important; }
 footer, .built-with, .show-api { display: none !important; }
 """
+CSS = (DS / "tokens.css").read_text(encoding="utf-8") + (DS / "components.css").read_text(encoding="utf-8") + GRADIO_MAP
 
 THEME = gr.themes.Base(
     primary_hue=gr.themes.Color(c50="#FBF1EC", c100="#F4DCD1", c200="#E9B8A3", c300="#DB8E70", c400="#C9653F",

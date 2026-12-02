@@ -1,0 +1,55 @@
+/* Téo design system · tokens (D-58)
+   Single source of truth for the chat page (app.py) and the design system page (index.html).
+   Palette from the brand book: terra, ipê, madeira, areia. Light by default; dark via
+   prefers-color-scheme, [data-theme="dark"] or Gradio's .dark class. */
+:root {
+  /* color · roles */
+  --teo-bg: #F5EEE3;            /* areia: page background */
+  --teo-fg: #3B2A20;            /* madeira: text */
+  --teo-muted: #7A6656;         /* secondary text, placeholders */
+  --teo-line: #E2D6C5;          /* hairlines, bubble border */
+  --teo-surface: #FFFFFF;       /* Téo bubble, composer */
+  --teo-accent: #9C3D22;        /* terra: customer bubble, send button */
+  --teo-on-accent: #F5EEE3;     /* text on terra */
+  --teo-detail: #E8A317;        /* ipê: small details only, never text on areia */
+
+  /* type */
+  --teo-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --teo-font-text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --teo-text-size: 15px;
+  --teo-text-leading: 1.45;
+
+  /* space · 4px grid */
+  --teo-space-1: 4px;
+  --teo-space-2: 8px;
+  --teo-space-3: 12px;
+  --teo-space-4: 16px;
+  --teo-space-5: 24px;
+  --teo-space-6: 32px;
+
+  /* chat rhythm */
+  --teo-gap-run: var(--teo-space-1);   /* between bubbles of the same author */
+  --teo-gap-turn: var(--teo-space-4);  /* when the author changes */
+  --teo-bubble-pad: 10px 14px;
+  --teo-bubble-max: 78%;
+  --teo-avatar: 32px;
+  --teo-content-max: 760px;
+
+  /* shape */
+  --teo-radius-bubble: 18px;
+  --teo-radius-tail: 4px;              /* the corner the speech comes out of */
+  --teo-radius-pill: 999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --teo-bg: #1E1611; --teo-fg: #F2E9DC; --teo-muted: #B5A08C; --teo-line: #3A2C22;
+    --teo-surface: #2F241C; --teo-accent: #D2693F; --teo-on-accent: #1E1611;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"], .dark {
+  --teo-bg: #1E1611; --teo-fg: #F2E9DC; --teo-muted: #B5A08C; --teo-line: #3A2C22;
+  --teo-surface: #2F241C; --teo-accent: #D2693F; --teo-on-accent: #1E1611;
+  color-scheme: dark;
+}

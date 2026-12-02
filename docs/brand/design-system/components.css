@@ -1,0 +1,43 @@
+/* Téo design system · components (D-58). Plain HTML/CSS, framework-agnostic.
+   app.py maps Gradio's chat markup onto the same tokens; index.html shows each component. */
+
+/* Chat: a vertical list of runs. A run = consecutive bubbles from the same author. */
+.teo-chat { display: flex; flex-direction: column; gap: var(--teo-gap-turn);
+  max-width: var(--teo-content-max); margin: 0 auto; font: var(--teo-text-size)/var(--teo-text-leading) var(--teo-font-text); color: var(--teo-fg); }
+.teo-run { display: grid; grid-template-columns: var(--teo-avatar) 1fr; column-gap: var(--teo-space-2); row-gap: var(--teo-gap-run); }
+.teo-run > .teo-avatar { grid-row: 1 / span 99; }
+.teo-run--cliente { grid-template-columns: 1fr; justify-items: end; }
+
+/* Avatar: only once per run, top-aligned with the first bubble. */
+.teo-avatar { width: var(--teo-avatar); height: var(--teo-avatar); border-radius: 50%; display: block; }
+
+/* Bubble */
+.teo-bubble { max-width: var(--teo-bubble-max); width: fit-content; padding: var(--teo-bubble-pad);
+  border-radius: var(--teo-radius-bubble); overflow-wrap: anywhere; }
+.teo-bubble p { margin: 0; }
+.teo-bubble ul { margin: var(--teo-space-1) 0 0; padding-left: 1.1em; }
+.teo-bubble--teo { background: var(--teo-surface); color: var(--teo-fg); border: 1px solid var(--teo-line); }
+.teo-bubble--cliente { background: var(--teo-accent); color: var(--teo-on-accent); }
+/* The first bubble of a run points to its author: top-left for Téo, top-right for the customer. */
+.teo-run--teo > .teo-bubble:first-of-type { border-top-left-radius: var(--teo-radius-tail); }
+.teo-run--cliente > .teo-bubble:first-of-type { border-top-right-radius: var(--teo-radius-tail); }
+
+/* Typing indicator: three dots inside a Téo bubble. */
+.teo-typing { display: inline-flex; gap: 4px; align-items: center; height: 1.45em; }
+.teo-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--teo-muted); animation: teo-dot 1.2s infinite ease-in-out; }
+.teo-typing i:nth-child(2) { animation-delay: .15s; }
+.teo-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes teo-dot { 0%, 60%, 100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .teo-typing i { animation: none; opacity: .6; } }
+
+/* Composer: pill input with a round send button. */
+.teo-composer { display: flex; align-items: center; gap: var(--teo-space-2); max-width: var(--teo-content-max); margin: 0 auto;
+  background: var(--teo-surface); border: 1px solid var(--teo-line); border-radius: var(--teo-radius-pill);
+  padding: var(--teo-space-1) var(--teo-space-1) var(--teo-space-1) var(--teo-space-4); }
+.teo-composer input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--teo-fg);
+  font: 16px var(--teo-font-text); padding: var(--teo-space-2) 0; outline: none; }
+.teo-composer input::placeholder { color: var(--teo-muted); }
+.teo-send { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; display: grid; place-items: center;
+  background: var(--teo-accent); color: var(--teo-on-accent); cursor: pointer; }
+.teo-send:focus-visible { outline: 2px solid var(--teo-detail); outline-offset: 2px; }
+.teo-composer:focus-within { border-color: var(--teo-detail); }
