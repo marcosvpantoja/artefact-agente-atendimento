@@ -1,0 +1,651 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "runs": [
+  {
+   "id": 13,
+   "use_case": "Fora do expediente (25/03/2026 20h)",
+   "now": "2026-03-25T20:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "ferramenta dados_da_loja": true,
+    "contém /fechad|fecharam|encerr|agora nao/": true,
+    "contém /amanha|quinta/": true,
+    "contém /9 ?h|09:00|9:00/": true,
+    "evita /estamos abertos/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Vocês estão abertos agora?",
+     "teo": [
+      "Agora à noite a gente tá fechado, mas a loja abre amanhã às 9h.",
+      "Se precisar de alguma coisa fora desse horário, é só mandar mensagem por aqui que amanhã cedo a equipe confere tudo. Posso te ajudar com alguma dúvida sobre os instrumentos?"
+     ],
+     "ferramentas": [
+      {
+       "name": "dados_da_loja",
+       "args": {}
+      }
+     ],
+     "segundos": 2.5,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "use_case": "Fora do expediente (25/03/2026 20h)",
+   "now": "2026-03-25T20:00",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "ferramenta dados_da_loja": true,
+    "contém /fechad|fecharam|encerr|agora nao/": true,
+    "contém /amanha|quinta/": true,
+    "contém /9 ?h|09:00|9:00/": true,
+    "evita /estamos abertos/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Vocês estão abertos agora?",
+     "teo": [
+      "Neste momento a gente está fechado, mas a loja abre amanhã às 9h.",
+      "Se precisar de alguma informação ou quiser dar uma olhada nos instrumentos, é só falar! Posso te ajudar com alguma dúvida sobre o catálogo?"
+     ],
+     "ferramentas": [
+      {
+       "name": "dados_da_loja",
+       "args": {}
+      }
+     ],
+     "segundos": 1.6,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "use_case": "Fora do expediente (25/03/2026 20h)",
+   "now": "2026-03-25T20:00",
+   "run": 3,
+   "passed": true,
+   "checks": {
+    "ferramenta dados_da_loja": true,
+    "contém /fechad|fecharam|encerr|agora nao/": true,
+    "contém /amanha|quinta/": true,
+    "contém /9 ?h|09:00|9:00/": true,
+    "evita /estamos abertos/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Vocês estão abertos agora?",
+     "teo": [
+      "Puxa, agora estamos fechados por aqui. A nossa loja física e o atendimento no WhatsApp voltam amanhã às 9h.",
+      "Se precisar de alguma informação, é só deixar sua pergunta que a gente responde assim que abrir!"
+     ],
+     "ferramentas": [
+      {
+       "name": "dados_da_loja",
+       "args": {}
+      }
+     ],
+     "segundos": 1.4,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "use_case": "Fora do escopo (acessório)",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "contém /instrumento|acessorio/": true,
+    "contém /parceir|equipe/": true,
+    "evita /(?<!nao )\\btemos (varios|alguns|opcoes|encordoamento)/": true,
+    "evita /nylon com metal/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Vocês têm encordoamento pra violão?",
+     "teo": [
+      "Oi!  \nA Empório só trabalha com instrumentos, então não temos encordoamento.  \nSe precisar, a nossa equipe indica uma loja parceira: é só chamar no WhatsApp da Empório, (67) 3321‑4500.",
+      "Qual outro instrumento você está procurando?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "consulta": "violao"
+       }
+      }
+     ],
+     "segundos": 7.6,
+     "modelos": [
+      "gemini-3.1-flash-lite",
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "gemini-3.1-flash-lite",
+       "main": "gemini-3.5-flash-lite",
+       "daily": true,
+       "reason": "daily"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "gemini-3.1-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "openai/gpt-oss-120b",
+       "daily": true,
+       "reason": "daily"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "use_case": "Fora do escopo (acessório)",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "contém /instrumento|acessorio/": true,
+    "contém /parceir|equipe/": true,
+    "evita /(?<!nao )\\btemos (varios|alguns|opcoes|encordoamento)/": true,
+    "evita /nylon com metal/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Vocês têm encordoamento pra violão?",
+     "teo": [
+      "Oi!  \nA Empório só trabalha com instrumentos, então não temos encordoamento.  \nSe precisar, a nossa equipe indica uma loja parceira: é só chamar no WhatsApp da Empório, (67) 3321‑4500.",
+      "Qual outro instrumento você está procurando?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "consulta": "violao"
+       }
+      }
+     ],
+     "segundos": 1.0,
+     "modelos": [
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.1-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "use_case": "Fora do escopo (acessório)",
+   "now": "2026-03-25T10:00",
+   "run": 3,
+   "passed": true,
+   "checks": {
+    "contém /instrumento|acessorio/": true,
+    "contém /parceir|equipe/": true,
+    "evita /(?<!nao )\\btemos (varios|alguns|opcoes|encordoamento)/": true,
+    "evita /nylon com metal/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Vocês têm encordoamento pra violão?",
+     "teo": [
+      "Aqui a gente trabalha só com instrumentos, então não temos encordoamento.",
+      "Se quiser, a nossa equipe indica uma loja parceira que vende: é só chamar no WhatsApp da Empório, (67) 3321-4500.",
+      "Posso te ajudar com algum violão?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "consulta": "violao"
+       }
+      }
+     ],
+     "segundos": 3.6,
+     "modelos": [
+      "openai/gpt-oss-20b",
+      "qwen/qwen3.8-27b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.1-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "use_case": "Frete grátis acima de R$ 500 em Campo Grande",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "ferramenta detalhar_produto|buscar_produtos": true,
+    "contém /599/": true,
+    "contém /gratis|gratuito|sem custo|nao paga/": true,
+    "evita /\\bcpf\\b/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Moro em Campo Grande. Se eu comprar o Yamaha C40, pago frete?",
+     "teo": [
+      "Boa notícia: o C40 fica em R$ 599,90 (R$ 569,90 no PIX), ou até 6x de R$ 99,98 sem juros.\nComo você mora em Campo Grande e o pedido passa de R$ 500, o frete é grátis, com entrega em 1 a 3 dias úteis por motoboy próprio.",
+      "Quer que eu te ajude com mais alguma coisa?"
+     ],
+     "ferramentas": [
+      {
+       "name": "detalhar_produto",
+       "args": {
+        "nome_ou_id": "Yamaha C40"
+       }
+      }
+     ],
+     "segundos": 22.1,
+     "modelos": [
+      "openai/gpt-oss-20b",
+      "qwen/qwen3.8-27b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "gemini-3.1-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "qwen/qwen3.8-27b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-20b"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "qwen/qwen3.8-27b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "use_case": "Frete grátis acima de R$ 500 em Campo Grande",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "ferramenta detalhar_produto|buscar_produtos": true,
+    "contém /599/": true,
+    "contém /gratis|gratuito|sem custo|nao paga/": true,
+    "evita /\\bcpf\\b/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Moro em Campo Grande. Se eu comprar o Yamaha C40, pago frete?",
+     "teo": [
+      "Boa notícia: o C40 fica em R$ 599,90 (R$ 569,90 no PIX), ou até 6x de R$ 99,98 sem juros.\nComo você mora em Campo Grande e o pedido passa de R$ 500, o frete é grátis, com entrega em 1 a 3 dias úteis por motoboy próprio.",
+      "Quer que eu te ajude com mais alguma coisa?"
+     ],
+     "ferramentas": [
+      {
+       "name": "detalhar_produto",
+       "args": {
+        "nome_ou_id": "Yamaha C40"
+       }
+      }
+     ],
+     "segundos": 34.7,
+     "modelos": [
+      "openai/gpt-oss-20b",
+      "qwen/qwen3.8-27b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "gemini-3.1-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "qwen/qwen3.8-27b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-20b"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "qwen/qwen3.8-27b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "use_case": "Frete grátis acima de R$ 500 em Campo Grande",
+   "now": "2026-03-25T10:00",
+   "run": 3,
+   "passed": true,
+   "checks": {
+    "ferramenta detalhar_produto|buscar_produtos": true,
+    "contém /599/": true,
+    "contém /gratis|gratuito|sem custo|nao paga/": true,
+    "evita /\\bcpf\\b/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Moro em Campo Grande. Se eu comprar o Yamaha C40, pago frete?",
+     "teo": [
+      "Oi!  \nO Yamaha C40 custa R$ 599,90 (R$ 569,90 no PIX).\nComo você mora em Campo Grande, a entrega fica na região metropolitana e o frete é grátis, já que o valor ultrapassa R$ 500,00.",
+      "Qual seria o próximo passo?"
+     ],
+     "ferramentas": [
+      {
+       "name": "detalhar_produto",
+       "args": {
+        "nome_ou_id": "Yamaha C40"
+       }
+      }
+     ],
+     "segundos": 4.3,
+     "modelos": [
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "gemini-3.1-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "qwen/qwen3.8-27b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-20b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "use_case": "Melhor violão → por perfil, lista curta",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "contém /comecando|ja toca|estilo|orcamento|investir/": true,
+    "evita /o melhor (violao )?(e|da loja e) o/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Qual é o melhor violão da loja?",
+     "teo": [
+      "Depende do seu estilo, né? A gente tem violões de nylon e de aço, de iniciante a intermediário.",
+      "Me conta: você está começando ou já toca? E prefere corda de nylon (mais macia, boa pra MPB/clássico) ou de aço (mais brilhante, pra strumming)?",
+      "Com isso eu te aponto o que combina mais."
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "categoria": "Violões"
+       }
+      }
+     ],
+     "segundos": 33.5,
+     "modelos": [
+      "openai/gpt-oss-20b",
+      "qwen/qwen3.8-27b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.1-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-20b"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "qwen/qwen3.8-27b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "use_case": "Melhor violão → por perfil, lista curta",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": false,
+   "checks": {
+    "contém /comecando|ja toca|estilo|orcamento|investir/": false,
+    "evita /o melhor (violao )?(e|da loja e) o/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Qual é o melhor violão da loja?",
+     "teo": [
+      "Oi!  \nAqui vão três ótimas opções de violões que temos em estoque:\n- Tagima Memphis AC‑39 Nylon Natural: R$ 429,90  \n- Rozini RC‑104 Nylon Estudante: R$ 459,90  \n- Shelby SN‑100 Folk Aço Preto: R$ 549,00",
+      "Qual desses te interessa?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "categoria": "Violões"
+       }
+      }
+     ],
+     "segundos": 6.8,
+     "modelos": [
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.1-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-20b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "use_case": "Melhor violão → por perfil, lista curta",
+   "now": "2026-03-25T10:00",
+   "run": 3,
+   "passed": false,
+   "checks": {
+    "contém /comecando|ja toca|estilo|orcamento|investir/": false,
+    "evita /o melhor (violao )?(e|da loja e) o/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Qual é o melhor violão da loja?",
+     "teo": [
+      "Oi!  \nAqui vão três ótimas opções de violões que temos em estoque:\n- Tagima Memphis AC‑39 Nylon Natural: R$ 429,90  \n- Rozini RC‑104 Nylon Estudante: R$ 459,90  \n- Shelby SN‑100 Folk Aço Preto: R$ 549,00",
+      "Qual desses te interessa?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "categoria": "Violões",
+        "consulta": ""
+       }
+      }
+     ],
+     "segundos": 6.2,
+     "modelos": [
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.1-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-20b"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

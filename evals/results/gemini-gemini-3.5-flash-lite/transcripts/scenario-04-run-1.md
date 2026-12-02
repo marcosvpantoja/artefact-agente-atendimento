@@ -4,10 +4,14 @@ Agora simulado: 2026-03-25T10:00
 
 **Cliente:** Vocês têm o violão Giannini GF-3D?
 
-> ferramenta: `buscar_produtos({'consulta': 'Giannini GF-3D'})`
+> ferramenta: `detalhar_produto({'nome_ou_id': 'Giannini GF-3D'})`
 
-**Téo:** A gente tem o Giannini GF-3D Dreadnought Sunburst no catálogo, por R$ 799,90 (R$ 759,90 no PIX), ou até 7x de R$ 114,27 sem juros, mas no momento ele está esgotado.
+**Téo:** Oi! O Giannini GF-3D Dreadnought Sunburst está esgotado no momento. O preço é R$ 799,90 (R$ 759,90 no PIX) ou até 7x de R$ 114,27 sem juros.
+Posso te sugerir algumas opções disponíveis:
+- Shelby SGD-195E Elétrico Aço Sunburst: R$ 799,00
+- Yamaha C70 Nylon Natural: R$ 849,00
+- Tagima Dallas Tuner Aço Natural: R$ 749,00
 
-**Téo:** Quer que eu te mostre outros modelos parecidos que estão disponíveis para envio?
+**Téo:** Qual dessas alternativas te interessa ou prefere aguardar a reposição?
 
-_1.9 s · gemini-3.5-flash-lite_
+_3.9 s · gemini-3.5-flash-lite, openai/gpt-oss-120b_

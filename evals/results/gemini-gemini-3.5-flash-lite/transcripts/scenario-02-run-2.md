@@ -8,6 +8,6 @@ Agora simulado: 2026-03-25T10:00
 
 **Téo:** O Crafter HT-100 Folk Aço Natural está de R$ 2.399,00 por R$ 1.967,18 na promoção (18% off; o desconto do PIX não soma), ou até 12x de R$ 163,93 sem juros.
 
-**Téo:** Quer saber mais detalhes sobre ele ou te ajudo com outra coisa?
+**Téo:** Quer saber mais detalhes sobre o som ou as especificações dele?
 
-_1.5 s · gemini-3.5-flash-lite_
+_2.4 s · gemini-3.5-flash-lite_

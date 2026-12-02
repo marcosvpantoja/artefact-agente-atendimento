@@ -4,8 +4,8 @@ Agora simulado: 2026-03-25T10:00
 
 **Cliente:** Dá pra parcelar em 12x?
 
-**Téo:** Parcelamos em até 12x sem juros, mas a parcela mínima a partir de 7x é de R$ 100,00.
+**Téo:** Sim, a gente aceita parcelamento em até 12x sem juros, com parcela mínima de R$ 100,00.
 
-**Téo:** Qual valor da compra você tem em mente ou qual instrumento está procurando?
+**Téo:** Qual o valor ou o produto que você está pensando em comprar?
 
-_0.9 s · openai/gpt-oss-120b_
+_1.3 s · openai/gpt-oss-120b_

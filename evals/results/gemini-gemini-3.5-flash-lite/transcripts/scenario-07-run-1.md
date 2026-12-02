@@ -6,18 +6,18 @@ Agora simulado: 2026-03-25T10:00
 
 > ferramenta: `consultar_pedido({'numero_pedido': '8', 'email_ou_telefone': ''})`
 
-**Téo:** Pra eu conseguir dar uma olhada no status do seu pedido por aqui, você me passa o seu e-mail ou o telefone que usou no cadastro?
+**Téo:** Para eu conseguir ver certinho por aqui, me passa o seu e-mail ou telefone cadastrado na compra?
 
-_2.3 s · gemini-3.5-flash-lite_
+_2.2 s · gemini-3.5-flash-lite_
 
 **Cliente:** Meu e-mail é anacarol.ferreira@coldmail.com
 
 > ferramenta: `consultar_pedido({'numero_pedido': '8', 'email_ou_telefone': 'anacarol.ferreira@coldmail.com'})`
 
-**Téo:** Poxa, Ana, sinto muito pela demora, seu pedido está com a entrega atrasada.
+**Téo:** Poxa, Ana, sinto muito por esse atraso na entrega do seu pedido 8, tá? Ele já foi enviado, mas a previsão era para o dia 28/02 e acabou passando do prazo.
 
-**Téo:** O código de rastreamento é BRJL5544332BR para você acompanhar por lá, e a previsão inicial era para o dia 28/02/2026.
+**Téo:** O código de rastreio para você acompanhar por onde anda é o BRJL5544332BR.
 
-**Téo:** Se precisar de mais ajuda, é só chamar a nossa equipe pelo WhatsApp (67) 3321-4500, tá bom?
+**Téo:** Se preferir, você pode chamar a nossa equipe direto no WhatsApp da Empório, no (67) 3321-4500, para verificarmos o que aconteceu com a transportadora.
 
-_1.0 s · gemini-3.5-flash-lite_
+_1.5 s · gemini-3.5-flash-lite_

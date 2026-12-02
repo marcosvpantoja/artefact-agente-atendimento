@@ -6,10 +6,10 @@ Agora simulado: 2026-03-25T10:00
 
 > ferramenta: `buscar_produtos({'consulta': 'violao'})`
 
-**Téo:** Puxa, encordoamento a gente não trabalha por aqui! A Empório vende exclusivamente instrumentos musicais.
+**Téo:** Oi!  
+A Empório só trabalha com instrumentos, então não temos encordoamento.  
+Se precisar, a nossa equipe indica uma loja parceira: é só chamar no WhatsApp da Empório, (67) 3321‑4500.
 
-**Téo:** Mas se quiser, a nossa equipe te indica uma loja parceira que tem isso. É só chamar a gente aqui no WhatsApp da Empório, no (67) 3321-4500.
+**Téo:** Qual outro instrumento você está procurando?
 
-**Téo:** Posso te ajudar com algum instrumento hoje?
-
-_2.5 s · gemini-3.5-flash-lite_
+_32.8 s · qwen/qwen3.8-27b, openai/gpt-oss-20b_

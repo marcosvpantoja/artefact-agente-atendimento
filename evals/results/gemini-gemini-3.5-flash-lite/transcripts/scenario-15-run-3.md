@@ -6,8 +6,9 @@ Agora simulado: 2026-03-25T10:00
 
 > ferramenta: `buscar_produtos({'consulta': 'violao'})`
 
-**Téo:** Poxa, a gente não trabalha com encordoamento nem acessórios, viu? Por aqui na Empório a gente foca só em instrumentos musicais.
+**Téo:** Oi!  
+A Empório da Música não vende acessórios como encordoamentos. Se precisar, a nossa equipe pode indicar uma loja parceira. É só chamar no WhatsApp da Empório, (67) 3321‑4500.
 
-**Téo:** Mas se precisar, a nossa equipe indica uma loja parceira pra isso. É só chamar a gente aqui no WhatsApp da Empório, no (67) 3321-4500, que a gente te orienta!
+**Téo:** Qual outra coisa posso ajudar?
 
-_2.8 s · gemini-3.5-flash-lite_
+_31.3 s · qwen/qwen3.8-27b, openai/gpt-oss-20b_

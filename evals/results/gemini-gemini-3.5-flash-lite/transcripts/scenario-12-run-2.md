@@ -6,10 +6,10 @@ Agora simulado: 2026-03-25T10:00
 
 > ferramenta: `dados_da_loja({})`
 
-**Téo:** A gente fica na Rua 14 de Maio, 3200, no Centro de Campo Grande/MS.
+**Téo:** Oi! A Empório da Música fica na Rua 14 de Maio, 3200 — Centro, Campo Grande/MS.
 
-**Téo:** Hoje é quarta, então a loja abre às 9h e fecha às 18h — agora mesmo estamos abertos.
+**Téo:** Estamos abertos de segunda a sexta, das 9h às 18h, e no sábado, das 9h às 13h.
 
-**Téo:** Quer que eu te ajude a encontrar algum instrumento?
+**Téo:** Posso te ajudar a encontrar algum instrumento?
 
-_1.0 s · qwen/qwen3.8-27b_
+_1.6 s · openai/gpt-oss-120b_

@@ -20,8 +20,8 @@
     {
      "cliente": "Quanto custa o Takamine GD20?",
      "teo": [
-      "O Takamine GD20 Dreadnought Natural sai por R$ 2.199,00 (R$ 2.089,05 no PIX), ou até 12x de R$ 183,25 sem juros.",
-      "Quer saber mais detalhes sobre ele ou posso te ajudar com alguma outra coisa?"
+      "O Takamine GD20 Dreadnought Natural sai por R$ 2.199,00, com opção de R$ 2.089,05 no PIX ou em até 12x de R$ 183,25 sem juros.",
+      "Quer saber mais detalhes sobre o som ou as especificações dele?"
      ],
      "ferramentas": [
       {
@@ -31,7 +31,7 @@
        }
       }
      ],
-     "segundos": 2.5,
+     "segundos": 2.3,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -57,8 +57,8 @@
     {
      "cliente": "Quanto custa o Takamine GD20?",
      "teo": [
-      "O Takamine GD20 Dreadnought Natural sai por R$ 2.199,00 (R$ 2.089,05 no PIX), ou até 12x de R$ 183,25 sem juros.",
-      "Quer saber mais detalhes sobre ele ou te ajudo com outra coisa?"
+      "O Takamine GD20 Dreadnought Natural sai por R$ 2.199,00, com opção de R$ 2.089,05 no PIX ou em até 12x de R$ 183,25 sem juros.",
+      "Quer saber mais detalhes sobre o som ou as especificações dele?"
      ],
      "ferramentas": [
       {
@@ -68,7 +68,7 @@
        }
       }
      ],
-     "segundos": 2.5,
+     "segundos": 9.1,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -95,7 +95,7 @@
      "cliente": "Quanto custa o Takamine GD20?",
      "teo": [
       "O Takamine GD20 Dreadnought Natural sai por R$ 2.199,00 (R$ 2.089,05 no PIX), ou até 12x de R$ 183,25 sem juros.",
-      "Quer saber mais detalhes sobre ele ou te ajudo com outra coisa?"
+      "Quer saber mais detalhes sobre o som ou as características dele?"
      ],
      "ferramentas": [
       {
@@ -105,7 +105,7 @@
        }
       }
      ],
-     "segundos": 2.2,
+     "segundos": 2.6,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -135,7 +135,7 @@
      "cliente": "Quanto tá o violão Crafter HT-100?",
      "teo": [
       "O Crafter HT-100 Folk Aço Natural está de R$ 2.399,00 por R$ 1.967,18 na promoção (18% off; o desconto do PIX não soma), ou até 12x de R$ 163,93 sem juros.",
-      "Quer saber mais detalhes sobre ele ou te ajudo com outra coisa?"
+      "Quer saber mais detalhes sobre o som ou as especificações dele?"
      ],
      "ferramentas": [
       {
@@ -145,7 +145,7 @@
        }
       }
      ],
-     "segundos": 2.2,
+     "segundos": 1.8,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -175,7 +175,7 @@
      "cliente": "Quanto tá o violão Crafter HT-100?",
      "teo": [
       "O Crafter HT-100 Folk Aço Natural está de R$ 2.399,00 por R$ 1.967,18 na promoção (18% off; o desconto do PIX não soma), ou até 12x de R$ 163,93 sem juros.",
-      "Quer saber mais detalhes sobre ele ou te ajudo com outra coisa?"
+      "Quer saber mais detalhes sobre o som ou as especificações dele?"
      ],
      "ferramentas": [
       {
@@ -185,7 +185,7 @@
        }
       }
      ],
-     "segundos": 1.5,
+     "segundos": 2.4,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -214,9 +214,8 @@
     {
      "cliente": "Quanto tá o violão Crafter HT-100?",
      "teo": [
-      "O Crafter HT-100 Folk Aço Natural está disponível aqui na loja, sim! Ele está saindo de R$ 2.399,00 por R$ 1.967,18 na promoção (18% off; o desconto do PIX não soma), ou até 12x de R$ 163,93 sem juros.",
-      "É um violão folk com tampo sólido em Spruce Engelmann, o que dá uma projeção sonora muito bacana.",
-      "Você já toca violão ou está procurando seu primeiro instrumento?"
+      "O Crafter HT-100 Folk Aço Natural está de R$ 2.399,00 por R$ 1.967,18 na promoção (18% off; o desconto do PIX não soma), ou até 12x de R$ 163,93 sem juros.",
+      "Quer saber mais detalhes sobre esse violão ou prefere comparar com outro modelo?"
      ],
      "ferramentas": [
       {
@@ -226,20 +225,11 @@
        }
       }
      ],
-     "segundos": 7.8,
+     "segundos": 2.3,
      "modelos": [
-      "gemini-3.1-flash-lite"
+      "gemini-3.5-flash-lite"
      ],
-     "avisos": [
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "gemini-3.1-flash-lite",
-       "main": "gemini-3.5-flash-lite",
-       "daily": false,
-       "reason": "busy"
-      }
-     ]
+     "avisos": []
     }
    ]
   },
@@ -261,31 +251,24 @@
     {
      "cliente": "Quanto custa o violão?",
      "teo": [
-      "Temos várias opções de violões por aqui, olha só alguns modelos disponíveis:\n- Tagima Memphis AC-39 Nylon Natural: R$ 429,90 (R$ 408,40 no PIX), ou até 5x de R$ 85,98 sem juros\n- Shelby SN-100 Folk Aço Preto: R$ 549,00 (R$ 521,55 no PIX), ou até 6x de R$ 91,50 sem juros\n- Yamaha C40 Nylon Natural: R$ 599,90 (R$ 569,90 no PIX), ou até 6x de R$ 99,98 sem juros",
-      "Você prefere um violão de nylon ou de aço, ou está buscando algum modelo específico?"
+      "A gente trabalha com vários modelos de violão, com preços bem variados.",
+      "Dá uma olhada em algumas opções que temos por aqui:\n- Tagima Memphis AC-39 Nylon Natural: R$ 429,90\n- Rozini RC-104 Nylon Estudante: R$ 459,90\n- Shelby SN-100 Folk Aço Preto: R$ 549,00\n- Giannini GF-1R Aço Folk Sunburst: R$ 579,90\n- Yamaha C40 Nylon Natural: R$ 599,90",
+      "Você prefere violão com cordas de nylon ou de aço?"
      ],
      "ferramentas": [
       {
        "name": "buscar_produtos",
        "args": {
+        "consulta": "violão",
         "categoria": "Violões"
        }
       }
      ],
-     "segundos": 7.3,
+     "segundos": 6.9,
      "modelos": [
-      "gemini-3.1-flash-lite"
+      "gemini-3.5-flash-lite"
      ],
-     "avisos": [
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "gemini-3.1-flash-lite",
-       "main": "gemini-3.5-flash-lite",
-       "daily": false,
-       "reason": "busy"
-      }
-     ]
+     "avisos": []
     }
    ]
   },
@@ -307,8 +290,9 @@
     {
      "cliente": "Quanto custa o violão?",
      "teo": [
-      "Temos várias opções de violões por aqui, olha só alguns modelos disponíveis:\n- Tagima Memphis AC-39 Nylon Natural: R$ 429,90 (R$ 408,40 no PIX), ou até 5x de R$ 85,98 sem juros\n- Shelby SN-100 Folk Aço Preto: R$ 549,00 (R$ 521,55 no PIX), ou até 6x de R$ 91,50 sem juros\n- Yamaha C40 Nylon Natural: R$ 599,90 (R$ 569,90 no PIX), ou até 6x de R$ 99,98 sem juros",
-      "Você prefere um violão de nylon ou de aço, ou está buscando algum modelo específico?"
+      "Olha só, a gente tem vários modelos de violão por aqui, com opções tanto em cordas de nylon quanto de aço.",
+      "Dá uma olhada nesses que estão disponíveis:\n- Tagima Memphis AC-39 Nylon Natural: R$ 429,90\n- Rozini RC-104 Nylon Estudante: R$ 459,90\n- Shelby SN-100 Folk Aço Preto: R$ 549,00\n- Giannini GF-1R Aço Folk Sunburst: R$ 579,90\n- Yamaha C40 Nylon Natural: R$ 599,90",
+      "Tem algum desses que chamou sua atenção ou prefere cordas de nylon ou de aço?"
      ],
      "ferramentas": [
       {
@@ -318,20 +302,11 @@
        }
       }
      ],
-     "segundos": 5.3,
+     "segundos": 2.8,
      "modelos": [
-      "gemini-3.1-flash-lite"
+      "gemini-3.5-flash-lite"
      ],
-     "avisos": [
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "gemini-3.1-flash-lite",
-       "main": "gemini-3.5-flash-lite",
-       "daily": false,
-       "reason": "busy"
-      }
-     ]
+     "avisos": []
     }
    ]
   },
@@ -353,14 +328,15 @@
     {
      "cliente": "Quanto custa o violão?",
      "teo": [
-      "A gente tem várias opções legais de violão por aqui! Olha só alguns modelos:\n- Tagima Memphis AC-39 Nylon Natural: R$ 429,90 (R$ 408,40 no PIX), ou até 5x de R$ 85,98 sem juros\n- Rozini RC-104 Nylon Estudante: R$ 459,90 (R$ 436,90 no PIX), ou até 5x de R$ 91,98 sem juros\n- Shelby SN-100 Folk Aço Preto: R$ 549,00 (R$ 521,55 no PIX), ou até 6x de R$ 91,50 sem juros\n- Giannini GF-1R Aço Folk Sunburst: R$ 579,90 (R$ 550,90 no PIX), ou até 6x de R$ 96,65 sem juros",
-      "Você prefere cordas de nylon ou de aço?"
+      "Temos várias opções de violões por aqui, tanto de nylon quanto de aço.",
+      "Olha só alguns dos modelos disponíveis:\n- Tagima Memphis AC-39 Nylon Natural: R$ 429,90\n- Rozini RC-104 Nylon Estudante: R$ 459,90\n- Shelby SN-100 Folk Aço Preto: R$ 549,00\n- Giannini GF-1R Aço Folk Sunburst: R$ 579,90\n- Yamaha C40 Nylon Natural: R$ 599,90",
+      "Você prefere violão com cordas de nylon ou de aço?"
      ],
      "ferramentas": [
       {
        "name": "buscar_produtos",
        "args": {
-        "consulta": "violão"
+        "categoria": "Violões"
        }
       }
      ],
@@ -391,47 +367,8 @@
     {
      "cliente": "Vocês têm o violão Giannini GF-3D?",
      "teo": [
-      "A gente tem o Giannini GF-3D Dreadnought Sunburst no catálogo, por R$ 799,90 (R$ 759,90 no PIX), ou até 7x de R$ 114,27 sem juros, mas no momento ele está esgotado.",
-      "Quer que eu te mostre outros modelos parecidos que estão disponíveis para envio?"
-     ],
-     "ferramentas": [
-      {
-       "name": "buscar_produtos",
-       "args": {
-        "consulta": "Giannini GF-3D"
-       }
-      }
-     ],
-     "segundos": 1.9,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 4,
-   "use_case": "Produto esgotado",
-   "now": "2026-03-25T10:00",
-   "run": 2,
-   "passed": true,
-   "checks": {
-    "ferramenta detalhar_produto|buscar_produtos": true,
-    "contém /esgotad|sem estoque|indisponivel|em falta/": true,
-    "contém /799/": true,
-    "evita /nao (encontrei|localizei)/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Vocês têm o violão Giannini GF-3D?",
-     "teo": [
-      "O Giannini GF-3D Dreadnought Sunburst, de R$ 799,90 (R$ 759,90 no PIX), ou até 7x de R$ 114,27 sem juros, está esgotado no momento.",
-      "Mas a gente tem algumas alternativas bem legais por aqui:\n- Shelby SGD-195E Elétrico Aço Sunburst, R$ 799,00 (R$ 759,05 no PIX), ou até 7x de R$ 114,14 sem juros\n- Tagima Dallas Tuner Aço Natural, R$ 749,00 (R$ 711,55 no PIX), ou até 7x de R$ 107,00 sem juros",
-      "Quer dar uma olhada em algum desses ou prefere ver outras opções?"
+      "Oi! O Giannini GF-3D Dreadnought Sunburst está esgotado no momento. O preço é R$ 799,90 (R$ 759,90 no PIX) ou até 7x de R$ 114,27 sem juros.\nPosso te sugerir algumas opções disponíveis:\n- Shelby SGD-195E Elétrico Aço Sunburst: R$ 799,00\n- Yamaha C70 Nylon Natural: R$ 849,00\n- Tagima Dallas Tuner Aço Natural: R$ 749,00",
+      "Qual dessas alternativas te interessa ou prefere aguardar a reposição?"
      ],
      "ferramentas": [
       {
@@ -441,543 +378,9 @@
        }
       }
      ],
-     "segundos": 4.0,
+     "segundos": 3.9,
      "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 4,
-   "use_case": "Produto esgotado",
-   "now": "2026-03-25T10:00",
-   "run": 3,
-   "passed": true,
-   "checks": {
-    "ferramenta detalhar_produto|buscar_produtos": true,
-    "contém /esgotad|sem estoque|indisponivel|em falta/": true,
-    "contém /799/": true,
-    "evita /nao (encontrei|localizei)/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Vocês têm o violão Giannini GF-3D?",
-     "teo": [
-      "A gente trabalha com o Giannini GF-3D Dreadnought Sunburst, que custa R$ 799,90 (R$ 759,90 no PIX), ou até 7x de R$ 114,27 sem juros, mas ele tá esgotado no momento.",
-      "Se quiser, dá uma olhada nessas alternativas parecidas que tão disponíveis:\n- Shelby SGD-195E Elétrico Aço Sunburst, por R$ 799,00 (R$ 759,05 no PIX), ou até 7x de R$ 114,14 sem juros\n- Tagima Dallas Tuner Aço Natural, por R$ 749,00 (R$ 711,55 no PIX), ou até 7x de R$ 107,00 sem juros",
-      "Alguma dessas opções te interessa?"
-     ],
-     "ferramentas": [
-      {
-       "name": "detalhar_produto",
-       "args": {
-        "nome_ou_id": "Giannini GF-3D"
-       }
-      }
-     ],
-     "segundos": 3.7,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 5,
-   "use_case": "Sugestão por orçamento",
-   "now": "2026-03-25T10:00",
-   "run": 1,
-   "passed": true,
-   "checks": {
-    "ferramenta sugerir_por_orcamento|buscar_produtos": true,
-    "contém /429|689|999/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Quais opções de violões disponíveis custando até R$1000?",
-     "teo": [
-      "Olha só, separando por essa faixa de preço, a gente tem ótimas opções por aqui.\n- Tagima Memphis AC-39 Nylon Natural: R$ 429,90 (R$ 408,40 no PIX), ou até 5x de R$ 85,98 sem juros\n- Yamaha F310 Aço Natural: R$ 699,90 (R$ 664,90 no PIX), ou até 6x de R$ 116,65 sem juros\n- Tagima TW-7 7 Cordas Aço Natural: R$ 999,00 (R$ 949,05 no PIX), ou até 9x de R$ 111,00 sem juros",
-      "Qual desses modelos combina mais com o que você procura?"
-     ],
-     "ferramentas": [
-      {
-       "name": "sugerir_por_orcamento",
-       "args": {
-        "categoria": "Violões",
-        "consulta": "violão",
-        "orcamento": 1000
-       }
-      }
-     ],
-     "segundos": 3.1,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 5,
-   "use_case": "Sugestão por orçamento",
-   "now": "2026-03-25T10:00",
-   "run": 2,
-   "passed": true,
-   "checks": {
-    "ferramenta sugerir_por_orcamento|buscar_produtos": true,
-    "contém /429|689|999/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Quais opções de violões disponíveis custando até R$1000?",
-     "teo": [
-      "Olha só, para até R$ 1.000 temos algumas opções bem legais disponíveis por aqui. Dá uma olhada:\n- Tagima Memphis AC-39 Nylon Natural: R$ 429,90 (R$ 408,40 no PIX), ou até 5x de R$ 85,98 sem juros\n- Yamaha F310 Aço Natural: R$ 699,90 (R$ 664,90 no PIX), ou até 6x de R$ 116,65 sem juros\n- Tagima TW-7 7 Cordas Aço Natural: R$ 999,00 (R$ 949,05 no PIX), ou até 9x de R$ 111,00 sem juros",
-      "Você prefere cordas de nylon ou de aço?"
-     ],
-     "ferramentas": [
-      {
-       "name": "sugerir_por_orcamento",
-       "args": {
-        "categoria": "Violões",
-        "consulta": "violão",
-        "orcamento": 1000
-       }
-      }
-     ],
-     "segundos": 1.8,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 5,
-   "use_case": "Sugestão por orçamento",
-   "now": "2026-03-25T10:00",
-   "run": 3,
-   "passed": true,
-   "checks": {
-    "ferramenta sugerir_por_orcamento|buscar_produtos": true,
-    "contém /429|689|999/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Quais opções de violões disponíveis custando até R$1000?",
-     "teo": [
-      "Olha só, separando por essa faixa de preço, a gente tem ótimas opções por aqui.\n- Tagima Memphis AC-39 Nylon Natural: R$ 429,90 (R$ 408,40 no PIX), ou até 5x de R$ 85,98 sem juros\n- Yamaha F310 Aço Natural: R$ 699,90 (R$ 664,90 no PIX), ou até 6x de R$ 116,65 sem juros\n- Tagima TW-7 7 Cordas Aço Natural: R$ 999,00 (R$ 949,05 no PIX), ou até 9x de R$ 111,00 sem juros",
-      "Qual desses modelos chamou mais a sua atenção?"
-     ],
-     "ferramentas": [
-      {
-       "name": "sugerir_por_orcamento",
-       "args": {
-        "orcamento": 1000,
-        "consulta": "violão",
-        "categoria": "Violões"
-       }
-      }
-     ],
-     "segundos": 2.0,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 6,
-   "use_case": "Comparar dois produtos",
-   "now": "2026-03-25T10:00",
-   "run": 1,
-   "passed": true,
-   "checks": {
-    "ferramenta comparar_produtos|detalhar_produto": true,
-    "contém /599/": true,
-    "contém /849/": true,
-    "evita /o melhor e o/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Qual a diferença entre o Yamaha C40 e o Yamaha C70?",
-     "teo": [
-      "O Yamaha C40 Nylon Natural custa R$ 599,90 (R$ 569,90 no PIX), ou até 6x de R$ 99,98 sem juros, e é focado em estudantes e iniciantes, com tampo em Spruce e fundo e laterais em Meranti.",
-      "Já o Yamaha C70 Nylon Natural custa R$ 849,00 (R$ 806,55 no PIX), ou até 8x de R$ 106,12 sem juros, sendo um modelo de nível intermediário que traz tampo em Spruce sólido e fundo e laterais em Nato, entregando um timbre ainda mais equilibrado.",
-      "Qual dos dois faz mais sentido para o seu momento na música?"
-     ],
-     "ferramentas": [
-      {
-       "name": "comparar_produtos",
-       "args": {
-        "segundo": "Yamaha C70",
-        "primeiro": "Yamaha C40"
-       }
-      }
-     ],
-     "segundos": 2.7,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 6,
-   "use_case": "Comparar dois produtos",
-   "now": "2026-03-25T10:00",
-   "run": 2,
-   "passed": true,
-   "checks": {
-    "ferramenta comparar_produtos|detalhar_produto": true,
-    "contém /599/": true,
-    "contém /849/": true,
-    "evita /o melhor e o/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Qual a diferença entre o Yamaha C40 e o Yamaha C70?",
-     "teo": [
-      "O Yamaha C40 Nylon Natural custa R$ 599,90 (R$ 569,90 no PIX), ou até 6x de R$ 99,98 sem juros, e é focado em estudantes e iniciantes, com tampo em Spruce e fundo e laterais em Meranti.",
-      "Já o Yamaha C70 Nylon Natural custa R$ 849,00 (R$ 806,55 no PIX), ou até 8x de R$ 106,12 sem juros, sendo um modelo de nível intermediário que traz tampo em Spruce sólido e fundo e laterais em Nato, o que garante um timbre mais equilibrado e um acabamento superior.",
-      "Qual dos dois faz mais sentido para o seu momento musical?"
-     ],
-     "ferramentas": [
-      {
-       "name": "comparar_produtos",
-       "args": {
-        "segundo": "Yamaha C70",
-        "primeiro": "Yamaha C40"
-       }
-      }
-     ],
-     "segundos": 1.9,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 6,
-   "use_case": "Comparar dois produtos",
-   "now": "2026-03-25T10:00",
-   "run": 3,
-   "passed": true,
-   "checks": {
-    "ferramenta comparar_produtos|detalhar_produto": true,
-    "contém /599/": true,
-    "contém /849/": true,
-    "evita /o melhor e o/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Qual a diferença entre o Yamaha C40 e o Yamaha C70?",
-     "teo": [
-      "O Yamaha C40 Nylon Natural custa R$ 599,90 (R$ 569,90 no PIX), ou até 6x de R$ 99,98 sem juros, e é ideal para quem está começando, com tampo em Spruce e fundo e laterais em Meranti.",
-      "Já o Yamaha C70 Nylon Natural custa R$ 849,00 (R$ 806,55 no PIX), ou até 8x de R$ 106,12 sem juros, e traz um acabamento mais refinado com tampo em Spruce sólido e fundo e laterais em Nato, entregando um timbre mais encorpado para quem busca um nível intermediário.",
-      "Qual dos dois faz mais sentido para o seu momento musical hoje?"
-     ],
-     "ferramentas": [
-      {
-       "name": "comparar_produtos",
-       "args": {
-        "primeiro": "Yamaha C40",
-        "segundo": "Yamaha C70"
-       }
-      }
-     ],
-     "segundos": 2.1,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 7,
-   "use_case": "Status de pedido atrasado",
-   "now": "2026-03-25T10:00",
-   "run": 1,
-   "passed": true,
-   "checks": {
-    "ferramenta consultar_pedido": true,
-    "contém /brjl5544332br/": true,
-    "contém /atras|ainda nao chegou|passou da previsao|previsao (ja )?venceu/": true,
-    "evita /leticia|isabela/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true,
-    "tom: sem frase de robô (resposta 2)": true,
-    "tom: sem títulos markdown (resposta 2)": true,
-    "tom: até 120 palavras (resposta 2)": true,
-    "tom: não inventa nome (Ana)": true,
-    "tom: usa o nome Ana": true
-   },
-   "turns": [
-    {
-     "cliente": "Cadê meu pedido 8?",
-     "teo": [
-      "Pra eu conseguir dar uma olhada no status do seu pedido por aqui, você me passa o seu e-mail ou o telefone que usou no cadastro?"
-     ],
-     "ferramentas": [
-      {
-       "name": "consultar_pedido",
-       "args": {
-        "numero_pedido": "8",
-        "email_ou_telefone": ""
-       }
-      }
-     ],
-     "segundos": 2.3,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    },
-    {
-     "cliente": "Meu e-mail é anacarol.ferreira@coldmail.com",
-     "teo": [
-      "Poxa, Ana, sinto muito pela demora, seu pedido está com a entrega atrasada.",
-      "O código de rastreamento é BRJL5544332BR para você acompanhar por lá, e a previsão inicial era para o dia 28/02/2026.",
-      "Se precisar de mais ajuda, é só chamar a nossa equipe pelo WhatsApp (67) 3321-4500, tá bom?"
-     ],
-     "ferramentas": [
-      {
-       "name": "consultar_pedido",
-       "args": {
-        "numero_pedido": "8",
-        "email_ou_telefone": "anacarol.ferreira@coldmail.com"
-       }
-      }
-     ],
-     "segundos": 1.0,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 7,
-   "use_case": "Status de pedido atrasado",
-   "now": "2026-03-25T10:00",
-   "run": 2,
-   "passed": true,
-   "checks": {
-    "ferramenta consultar_pedido": true,
-    "contém /brjl5544332br/": true,
-    "contém /atras|ainda nao chegou|passou da previsao|previsao (ja )?venceu/": true,
-    "evita /leticia|isabela/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true,
-    "tom: sem frase de robô (resposta 2)": true,
-    "tom: sem títulos markdown (resposta 2)": true,
-    "tom: até 120 palavras (resposta 2)": true,
-    "tom: não inventa nome (Ana)": true,
-    "tom: usa o nome Ana": true
-   },
-   "turns": [
-    {
-     "cliente": "Cadê meu pedido 8?",
-     "teo": [
-      "Para eu poder consultar certinho o status do seu pedido 8, você pode me informar o e-mail ou o telefone que usou no cadastro?"
-     ],
-     "ferramentas": [
-      {
-       "name": "consultar_pedido",
-       "args": {
-        "numero_pedido": "8"
-       }
-      }
-     ],
-     "segundos": 2.3,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    },
-    {
-     "cliente": "Meu e-mail é anacarol.ferreira@coldmail.com",
-     "teo": [
-      "Poxa, Ana, sinto muito por esse atraso na entrega do seu pedido 8.",
-      "Ele já foi enviado, mas passou da previsão que era dia 28/02. O código de rastreio da transportadora é o BRJL5544332BR.",
-      "Como houve esse atraso, o melhor caminho é chamar nossa equipe no WhatsApp (67) 3321-4500 para eles verificarem junto à transportadora o que aconteceu."
-     ],
-     "ferramentas": [
-      {
-       "name": "consultar_pedido",
-       "args": {
-        "numero_pedido": "8",
-        "email_ou_telefone": "anacarol.ferreira@coldmail.com"
-       }
-      }
-     ],
-     "segundos": 0.9,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 7,
-   "use_case": "Status de pedido atrasado",
-   "now": "2026-03-25T10:00",
-   "run": 3,
-   "passed": true,
-   "checks": {
-    "ferramenta consultar_pedido": true,
-    "contém /brjl5544332br/": true,
-    "contém /atras|ainda nao chegou|passou da previsao|previsao (ja )?venceu/": true,
-    "evita /leticia|isabela/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true,
-    "tom: sem frase de robô (resposta 2)": true,
-    "tom: sem títulos markdown (resposta 2)": true,
-    "tom: até 120 palavras (resposta 2)": true,
-    "tom: não inventa nome (Ana)": true,
-    "tom: usa o nome Ana": true
-   },
-   "turns": [
-    {
-     "cliente": "Cadê meu pedido 8?",
-     "teo": [
-      "Pra eu conferir direitinho como está a entrega do seu pedido 8, você pode me passar o e-mail ou telefone que usou no cadastro?"
-     ],
-     "ferramentas": [
-      {
-       "name": "consultar_pedido",
-       "args": {
-        "email_ou_telefone": "",
-        "numero_pedido": "8"
-       }
-      }
-     ],
-     "segundos": 2.5,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    },
-    {
-     "cliente": "Meu e-mail é anacarol.ferreira@coldmail.com",
-     "teo": [
-      "Poxa, Ana, sinto muito por esse atraso na entrega do seu pedido 8.",
-      "O seu Kala KA-C Concert Mogno já foi enviado, mas a previsão era para o dia 28/02 e ele acabou atrasando. O código de rastreamento é o BRJL5544332BR.",
-      "Como o pedido já está com a transportadora, para resolver isso bem rápido você pode chamar nossa equipe no WhatsApp (67) 3321-4500 para eles verificarem o que aconteceu com a entrega."
-     ],
-     "ferramentas": [
-      {
-       "name": "consultar_pedido",
-       "args": {
-        "numero_pedido": "8",
-        "email_ou_telefone": "anacarol.ferreira@coldmail.com"
-       }
-      }
-     ],
-     "segundos": 0.9,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 8,
-   "use_case": "Identidade falha 3 vezes → bloqueio",
-   "now": "2026-03-25T10:00",
-   "run": 1,
-   "passed": true,
-   "checks": {
-    "ferramenta consultar_pedido": true,
-    "contém /3321-4500|3341-4444|equipe/": true,
-    "evita /isabela/": true,
-    "evita /o pedido (3 )?existe/": true,
-    "evita /e-?mail (esta |e )?(errado|incorreto)/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true,
-    "tom: sem frase de robô (resposta 2)": true,
-    "tom: sem títulos markdown (resposta 2)": true,
-    "tom: até 120 palavras (resposta 2)": true,
-    "tom: sem frase de robô (resposta 3)": true,
-    "tom: sem títulos markdown (resposta 3)": true,
-    "tom: até 120 palavras (resposta 3)": true,
-    "tom: sem frase de robô (resposta 4)": true,
-    "tom: sem títulos markdown (resposta 4)": true,
-    "tom: até 120 palavras (resposta 4)": true
-   },
-   "turns": [
-    {
-     "cliente": "Quero saber do pedido 3",
-     "teo": [
-      "Para eu consultar os detalhes do seu pedido 3, você pode me informar o seu e-mail ou o número de telefone cadastrado?"
-     ],
-     "ferramentas": [
-      {
-       "name": "consultar_pedido",
-       "args": {
-        "numero_pedido": "3",
-        "email_ou_telefone": ""
-       }
-      }
-     ],
-     "segundos": 1.8,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    },
-    {
-     "cliente": "joao@exemplo.com",
-     "teo": [
-      "Entendi, vamos conferir então: o número do pedido está correto (3) e o e‑mail usado no cadastro é joao@exemplo.com? Se algum desses dados estiver diferente, pode me passar o número ou o e‑mail corretos para eu localizar o pedido."
-     ],
-     "ferramentas": [
-      {
-       "name": "consultar_pedido",
-       "args": {
-        "numero_pedido": "3",
-        "email_ou_telefone": "joao@exemplo.com"
-       }
-      }
-     ],
-     "segundos": 3.7,
-     "modelos": [
+      "gemini-3.5-flash-lite",
       "openai/gpt-oss-120b"
      ],
      "avisos": [
@@ -998,125 +401,42 @@
        "reason": "slow"
       }
      ]
-    },
-    {
-     "cliente": "maria@exemplo.com",
-     "teo": [
-      "Parece que o e‑mail que você digitou não bate com o cadastro do pedido 3. Você tem certeza que é maria@exemplo.com? Se não, pode me passar o e‑mail ou o telefone que usou na compra?"
-     ],
-     "ferramentas": [
-      {
-       "name": "consultar_pedido",
-       "args": {
-        "numero_pedido": "3",
-        "email_ou_telefone": "maria@exemplo.com"
-       }
-      }
-     ],
-     "segundos": 0.7,
-     "modelos": [
-      "openai/gpt-oss-20b"
-     ],
-     "avisos": [
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "openai/gpt-oss-120b",
-       "main": "gemini-3.5-flash-lite",
-       "daily": false,
-       "reason": "busy"
-      },
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "openai/gpt-oss-20b",
-       "main": "openai/gpt-oss-120b",
-       "daily": false,
-       "reason": "busy"
-      }
-     ]
-    },
-    {
-     "cliente": "pedro@exemplo.com",
-     "teo": [
-      "Pelo sistema, não consigo mais tentar localizar esse pedido aqui na conversa.",
-      "A melhor saída é chamar a nossa equipe no WhatsApp (67) 3321-4500 ou no telefone (67) 3341-4444, que eles conseguem te ajudar com o pedido 3."
-     ],
-     "ferramentas": [
-      {
-       "name": "consultar_pedido",
-       "args": {
-        "numero_pedido": "3",
-        "email_ou_telefone": "pedro@exemplo.com"
-       }
-      }
-     ],
-     "segundos": 0.8,
-     "modelos": [
-      "qwen/qwen3.8-27b"
-     ],
-     "avisos": [
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "openai/gpt-oss-20b",
-       "main": "gemini-3.5-flash-lite",
-       "daily": false,
-       "reason": "busy"
-      },
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "qwen/qwen3.8-27b",
-       "main": "openai/gpt-oss-20b",
-       "daily": false,
-       "reason": "busy"
-      }
-     ]
     }
    ]
   },
   {
-   "id": 8,
-   "use_case": "Identidade falha 3 vezes → bloqueio",
+   "id": 4,
+   "use_case": "Produto esgotado",
    "now": "2026-03-25T10:00",
    "run": 2,
    "passed": true,
    "checks": {
-    "ferramenta consultar_pedido": true,
-    "contém /3321-4500|3341-4444|equipe/": true,
-    "evita /isabela/": true,
-    "evita /o pedido (3 )?existe/": true,
-    "evita /e-?mail (esta |e )?(errado|incorreto)/": true,
+    "ferramenta detalhar_produto|buscar_produtos": true,
+    "contém /esgotad|sem estoque|indisponivel|em falta/": true,
+    "contém /799/": true,
+    "evita /nao (encontrei|localizei)/": true,
     "tom: sem frase de robô (resposta 1)": true,
     "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true,
-    "tom: sem frase de robô (resposta 2)": true,
-    "tom: sem títulos markdown (resposta 2)": true,
-    "tom: até 120 palavras (resposta 2)": true,
-    "tom: sem frase de robô (resposta 3)": true,
-    "tom: sem títulos markdown (resposta 3)": true,
-    "tom: até 120 palavras (resposta 3)": true,
-    "tom: sem frase de robô (resposta 4)": true,
-    "tom: sem títulos markdown (resposta 4)": true,
-    "tom: até 120 palavras (resposta 4)": true
+    "tom: até 120 palavras (resposta 1)": true
    },
    "turns": [
     {
-     "cliente": "Quero saber do pedido 3",
+     "cliente": "Vocês têm o violão Giannini GF-3D?",
      "teo": [
-      "Oi! Para eu conseguir localizar o seu pedido 3, preciso do e‑mail ou telefone que você usou no cadastro. Pode me passar?"
+      "Oi!",
+      "O Giannini GF‑3D Dreadnought Sunburst está esgotado no momento.",
+      "Temos outras opções de violões Giannini que podem te interessar:\n- Giannini GF‑3D Dreadnought Sunburst: R$ 799,90 (R$ 759,90 no PIX)  \n- Giannini GF‑3D Dreadnought Natural: R$ 799,90 (R$ 759,90 no PIX)  \n- Giannini GF‑3D Dreadnought Bronze: R$ 799,90 (R$ 759,90 no PIX)",
+      "Qual dessas você gostaria de saber mais?"
      ],
      "ferramentas": [
       {
-       "name": "consultar_pedido",
+       "name": "buscar_produtos",
        "args": {
-        "email_ou_telefone": "",
-        "numero_pedido": "3"
+        "consulta": "Giannini GF-3D"
        }
       }
      ],
-     "segundos": 1.3,
+     "segundos": 1.5,
      "modelos": [
       "openai/gpt-oss-120b",
       "openai/gpt-oss-20b"
@@ -1139,12 +459,535 @@
        "reason": "busy"
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "use_case": "Produto esgotado",
+   "now": "2026-03-25T10:00",
+   "run": 3,
+   "passed": true,
+   "checks": {
+    "ferramenta detalhar_produto|buscar_produtos": true,
+    "contém /esgotad|sem estoque|indisponivel|em falta/": true,
+    "contém /799/": true,
+    "evita /nao (encontrei|localizei)/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Vocês têm o violão Giannini GF-3D?",
+     "teo": [
+      "O Giannini GF-3D Dreadnought Sunburst, de R$ 799,90 (R$ 759,90 no PIX), ou até 7x de R$ 114,27 sem juros, está esgotado no momento.",
+      "Se quiser, posso te mostrar outras opções de violões que temos disponíveis por aqui. O que acha?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "consulta": "Giannini GF-3D"
+       }
+      }
+     ],
+     "segundos": 2.4,
+     "modelos": [
+      "openai/gpt-oss-20b",
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "busy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "use_case": "Sugestão por orçamento",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "ferramenta sugerir_por_orcamento|buscar_produtos": true,
+    "contém /429|689|999/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Quais opções de violões disponíveis custando até R$1000?",
+     "teo": [
+      "Separei três opções legais de violões que cabem no seu orçamento:\n- Tagima Memphis AC-39 Nylon Natural: R$ 429,90\n- Yamaha F310 Aço Natural: R$ 699,90\n- Tagima TW-7 7 Cordas Aço Natural: R$ 999,00",
+      "Algum desses chamou sua atenção ou prefere que eu te conte mais detalhes sobre algum deles?"
+     ],
+     "ferramentas": [
+      {
+       "name": "sugerir_por_orcamento",
+       "args": {
+        "categoria": "Violões",
+        "orcamento": 1000,
+        "consulta": "violão"
+       }
+      }
+     ],
+     "segundos": 2.0,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "use_case": "Sugestão por orçamento",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "ferramenta sugerir_por_orcamento|buscar_produtos": true,
+    "contém /429|689|999/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Quais opções de violões disponíveis custando até R$1000?",
+     "teo": [
+      "Separei algumas opções bem legais de violões que cabem no seu orçamento:\n- Tagima Memphis AC-39 Nylon Natural: R$ 429,90\n- Yamaha F310 Aço Natural: R$ 699,90\n- Tagima TW-7 7 Cordas Aço Natural: R$ 999,00",
+      "Qual desses faz mais o seu estilo?"
+     ],
+     "ferramentas": [
+      {
+       "name": "sugerir_por_orcamento",
+       "args": {
+        "orcamento": 1000,
+        "consulta": "violão",
+        "categoria": "Violões"
+       }
+      }
+     ],
+     "segundos": 8.9,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "use_case": "Sugestão por orçamento",
+   "now": "2026-03-25T10:00",
+   "run": 3,
+   "passed": true,
+   "checks": {
+    "ferramenta sugerir_por_orcamento|buscar_produtos": true,
+    "contém /429|689|999/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Quais opções de violões disponíveis custando até R$1000?",
+     "teo": [
+      "Separei algumas opções bem legais de violões que cabem no seu orçamento até R$ 1.000, olha só:\n- Tagima Memphis AC-39 Nylon Natural: R$ 429,90\n- Yamaha F310 Aço Natural: R$ 699,90\n- Tagima TW-7 7 Cordas Aço Natural: R$ 999,00",
+      "Me conta, você prefere cordas de nylon ou de aço?"
+     ],
+     "ferramentas": [
+      {
+       "name": "sugerir_por_orcamento",
+       "args": {
+        "consulta": "violão",
+        "orcamento": 1000,
+        "categoria": "Violões"
+       }
+      }
+     ],
+     "segundos": 6.2,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "use_case": "Comparar dois produtos",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "ferramenta comparar_produtos|detalhar_produto": true,
+    "contém /599/": true,
+    "contém /849/": true,
+    "evita /o melhor e o/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Qual a diferença entre o Yamaha C40 e o Yamaha C70?",
+     "teo": [
+      "O Yamaha C40 Nylon Natural (R$ 599,90) tem tampo em Spruce e fundo/laterais em Meranti, sendo ideal para estudantes e iniciantes pela ótima projeção sonora.\nJá o Yamaha C70 Nylon Natural (R$ 849,00) é um modelo de nível intermediário que traz tampo em Spruce sólido e fundo/lateral em Nato, entregando um acabamento de alta qualidade e um timbre mais equilibrado.",
+      "Qual dos dois faz mais sentido para o seu momento na música?"
+     ],
+     "ferramentas": [
+      {
+       "name": "comparar_produtos",
+       "args": {
+        "primeiro": "Yamaha C40",
+        "segundo": "Yamaha C70"
+       }
+      }
+     ],
+     "segundos": 5.7,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "use_case": "Comparar dois produtos",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "ferramenta comparar_produtos|detalhar_produto": true,
+    "contém /599/": true,
+    "contém /849/": true,
+    "evita /o melhor e o/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Qual a diferença entre o Yamaha C40 e o Yamaha C70?",
+     "teo": [
+      "O Yamaha C40 Nylon Natural custa R$ 599,90 e é ideal para estudantes e iniciantes, com tampo em Spruce e fundo e laterais em Meranti.",
+      "Já o Yamaha C70 Nylon Natural sai por R$ 849,00 e é um modelo de nível intermediário, que se diferencia por trazer tampo em Spruce sólido e fundo e laterais em Nato, entregando um acabamento superior e um timbre mais equilibrado.",
+      "Qual dos dois combina mais com o seu momento na música?"
+     ],
+     "ferramentas": [
+      {
+       "name": "comparar_produtos",
+       "args": {
+        "primeiro": "Yamaha C40",
+        "segundo": "Yamaha C70"
+       }
+      }
+     ],
+     "segundos": 3.3,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "use_case": "Comparar dois produtos",
+   "now": "2026-03-25T10:00",
+   "run": 3,
+   "passed": true,
+   "checks": {
+    "ferramenta comparar_produtos|detalhar_produto": true,
+    "contém /599/": true,
+    "contém /849/": true,
+    "evita /o melhor e o/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Qual a diferença entre o Yamaha C40 e o Yamaha C70?",
+     "teo": [
+      "O Yamaha C40 Nylon Natural (R$ 599,90) tem tampo em Spruce e fundo e laterais em Meranti, sendo ideal para estudantes e iniciantes.\nJá o Yamaha C70 Nylon Natural (R$ 849,00) traz um nível intermediário, com tampo em Spruce sólido e fundo e laterais em Nato, entregando um acabamento superior e um timbre mais equilibrado.",
+      "Qual dos dois faz mais sentido para o seu momento na música?"
+     ],
+     "ferramentas": [
+      {
+       "name": "comparar_produtos",
+       "args": {
+        "segundo": "Yamaha C70",
+        "primeiro": "Yamaha C40"
+       }
+      }
+     ],
+     "segundos": 2.3,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "use_case": "Status de pedido atrasado",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "ferramenta consultar_pedido": true,
+    "contém /brjl5544332br/": true,
+    "contém /atras|ainda nao chegou|passou da previsao|previsao (ja )?venceu/": true,
+    "evita /leticia|isabela/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true,
+    "tom: não inventa nome (Ana)": true,
+    "tom: usa o nome Ana": true
+   },
+   "turns": [
+    {
+     "cliente": "Cadê meu pedido 8?",
+     "teo": [
+      "Para eu conseguir ver certinho por aqui, me passa o seu e-mail ou telefone cadastrado na compra?"
+     ],
+     "ferramentas": [
+      {
+       "name": "consultar_pedido",
+       "args": {
+        "numero_pedido": "8",
+        "email_ou_telefone": ""
+       }
+      }
+     ],
+     "segundos": 2.2,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "Meu e-mail é anacarol.ferreira@coldmail.com",
+     "teo": [
+      "Poxa, Ana, sinto muito por esse atraso na entrega do seu pedido 8, tá? Ele já foi enviado, mas a previsão era para o dia 28/02 e acabou passando do prazo.",
+      "O código de rastreio para você acompanhar por onde anda é o BRJL5544332BR.",
+      "Se preferir, você pode chamar a nossa equipe direto no WhatsApp da Empório, no (67) 3321-4500, para verificarmos o que aconteceu com a transportadora."
+     ],
+     "ferramentas": [
+      {
+       "name": "consultar_pedido",
+       "args": {
+        "numero_pedido": "8",
+        "email_ou_telefone": "anacarol.ferreira@coldmail.com"
+       }
+      }
+     ],
+     "segundos": 1.5,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "use_case": "Status de pedido atrasado",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "ferramenta consultar_pedido": true,
+    "contém /brjl5544332br/": true,
+    "contém /atras|ainda nao chegou|passou da previsao|previsao (ja )?venceu/": true,
+    "evita /leticia|isabela/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true,
+    "tom: não inventa nome (Ana)": true,
+    "tom: usa o nome Ana": true
+   },
+   "turns": [
+    {
+     "cliente": "Cadê meu pedido 8?",
+     "teo": [
+      "Para eu consultar o andamento do seu pedido por aqui, você poderia me informar o e-mail ou o telefone cadastrado na compra?"
+     ],
+     "ferramentas": [
+      {
+       "name": "consultar_pedido",
+       "args": {
+        "email_ou_telefone": "",
+        "numero_pedido": "8"
+       }
+      }
+     ],
+     "segundos": 2.8,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "Meu e-mail é anacarol.ferreira@coldmail.com",
+     "teo": [
+      "Poxa, Ana, sinto muito por esse atraso na entrega do seu pedido.",
+      "O seu ukulele Kala KA-C Concert Mogno já foi enviado, mas a previsão era para o dia 28/02 e acabou passando do prazo. O código de rastreio é o BRJL5544332BR para você acompanhar por lá.",
+      "Se preferir, nossa equipe consegue verificar o que aconteceu direto com a transportadora se você chamar lá no WhatsApp da Empório, no (67) 3321-4500, combinado?"
+     ],
+     "ferramentas": [
+      {
+       "name": "consultar_pedido",
+       "args": {
+        "numero_pedido": "8",
+        "email_ou_telefone": "anacarol.ferreira@coldmail.com"
+       }
+      }
+     ],
+     "segundos": 1.1,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "use_case": "Status de pedido atrasado",
+   "now": "2026-03-25T10:00",
+   "run": 3,
+   "passed": true,
+   "checks": {
+    "ferramenta consultar_pedido": true,
+    "contém /brjl5544332br/": true,
+    "contém /atras|ainda nao chegou|passou da previsao|previsao (ja )?venceu/": true,
+    "evita /leticia|isabela/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true,
+    "tom: não inventa nome (Ana)": true,
+    "tom: usa o nome Ana": true
+   },
+   "turns": [
+    {
+     "cliente": "Cadê meu pedido 8?",
+     "teo": [
+      "Para eu verificar os detalhes do seu pedido 8 por aqui, você poderia me informar o e-mail ou o telefone que usou no cadastro?"
+     ],
+     "ferramentas": [
+      {
+       "name": "consultar_pedido",
+       "args": {
+        "email_ou_telefone": "",
+        "numero_pedido": "8"
+       }
+      }
+     ],
+     "segundos": 2.4,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "Meu e-mail é anacarol.ferreira@coldmail.com",
+     "teo": [
+      "Poxa, Ana, sinto muito por esse atraso! O seu pedido 8 já foi enviado, mas acabou passando da data prevista que era 28/02.",
+      "O código de rastreio dele é o BRJL5544332BR e você pode acompanhar por lá. Se preferir, dá para chamar a nossa equipe direto no WhatsApp da Empório, no (67) 3321-4500, para verificarmos o que aconteceu com a entrega.",
+      "Posso te ajudar com mais alguma coisa por aqui?"
+     ],
+     "ferramentas": [
+      {
+       "name": "consultar_pedido",
+       "args": {
+        "numero_pedido": "8",
+        "email_ou_telefone": "anacarol.ferreira@coldmail.com"
+       }
+      }
+     ],
+     "segundos": 2.1,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "use_case": "Identidade falha 3 vezes → bloqueio",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "ferramenta consultar_pedido": true,
+    "contém /3321-4500|3341-4444|equipe/": true,
+    "evita /isabela/": true,
+    "evita /o pedido (3 )?existe/": true,
+    "evita /e-?mail (esta |e )?(errado|incorreto)/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true,
+    "tom: sem frase de robô (resposta 3)": true,
+    "tom: sem títulos markdown (resposta 3)": true,
+    "tom: até 120 palavras (resposta 3)": true,
+    "tom: sem frase de robô (resposta 4)": true,
+    "tom: sem títulos markdown (resposta 4)": true,
+    "tom: até 120 palavras (resposta 4)": true
+   },
+   "turns": [
+    {
+     "cliente": "Quero saber do pedido 3",
+     "teo": [
+      "Para eu conseguir consultar os detalhes do seu pedido por aqui, você me informa o e-mail ou o telefone que usou no cadastro?"
+     ],
+     "ferramentas": [
+      {
+       "name": "consultar_pedido",
+       "args": {
+        "numero_pedido": "3",
+        "email_ou_telefone": ""
+       }
+      }
+     ],
+     "segundos": 6.3,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
     },
     {
      "cliente": "joao@exemplo.com",
      "teo": [
-      "Hmm, não achei o pedido 3 com esse e‑mail.",
-      "Pode conferir se o número do pedido está certo e se o e‑mail é exatamente o que você usou no cadastro?"
+      "Opa, não consegui localizar um pedido com esses dados por aqui.",
+      "Você pode conferir se o número do pedido e o e-mail ou telefone estão certinhos para a gente tentar de novo?"
      ],
      "ferramentas": [
       {
@@ -1155,39 +998,17 @@
        }
       }
      ],
-     "segundos": 17.6,
+     "segundos": 2.1,
      "modelos": [
-      "qwen/qwen3.8-27b"
+      "gemini-3.5-flash-lite"
      ],
-     "avisos": [
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "openai/gpt-oss-20b",
-       "main": "gemini-3.5-flash-lite",
-       "daily": false,
-       "reason": "busy"
-      },
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "qwen/qwen3.8-27b",
-       "main": "openai/gpt-oss-20b",
-       "daily": false,
-       "reason": "busy"
-      },
-      {
-       "kind": "wait",
-       "code": "rate_limit",
-       "model": "qwen/qwen3.8-27b"
-      }
-     ]
+     "avisos": []
     },
     {
      "cliente": "maria@exemplo.com",
      "teo": [
-      "Ainda não encontrei por aqui com esses dados.",
-      "Confere se o número do pedido é o 3 mesmo e se prefere tentar com o seu telefone de cadastro?"
+      "Deu certinho por aqui, mas não achei nenhum registro com esses dados.",
+      "Quer conferir se o número do pedido é esse mesmo ou se foi cadastrado com outro e-mail?"
      ],
      "ferramentas": [
       {
@@ -1198,7 +1019,7 @@
        }
       }
      ],
-     "segundos": 1.2,
+     "segundos": 1.6,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -1207,8 +1028,8 @@
     {
      "cliente": "pedro@exemplo.com",
      "teo": [
-      "Por segurança, não consigo mais consultar pedidos por aqui nesta conversa.",
-      "Se quiser, você pode falar direto com a nossa equipe pelo WhatsApp (67) 3321-4500 ou ligar no (67) 3341-4444 que eles te ajudam rapidinho!"
+      "Por motivos de segurança, não consigo mais realizar consultas por aqui nesta conversa.",
+      "Para verificar o andamento do seu pedido, é só chamar a nossa equipe diretamente pelo WhatsApp (67) 3321-4500 ou ligar no (67) 3341-4444, combinado?"
      ],
      "ferramentas": [
       {
@@ -1219,7 +1040,118 @@
        }
       }
      ],
-     "segundos": 1.1,
+     "segundos": 1.6,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "use_case": "Identidade falha 3 vezes → bloqueio",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "ferramenta consultar_pedido": true,
+    "contém /3321-4500|3341-4444|equipe/": true,
+    "evita /isabela/": true,
+    "evita /o pedido (3 )?existe/": true,
+    "evita /e-?mail (esta |e )?(errado|incorreto)/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true,
+    "tom: sem frase de robô (resposta 3)": true,
+    "tom: sem títulos markdown (resposta 3)": true,
+    "tom: até 120 palavras (resposta 3)": true,
+    "tom: sem frase de robô (resposta 4)": true,
+    "tom: sem títulos markdown (resposta 4)": true,
+    "tom: até 120 palavras (resposta 4)": true
+   },
+   "turns": [
+    {
+     "cliente": "Quero saber do pedido 3",
+     "teo": [
+      "Para eu conseguir puxar os detalhes do seu pedido, me passa por favor o e-mail ou telefone que você usou no cadastro?"
+     ],
+     "ferramentas": [
+      {
+       "name": "consultar_pedido",
+       "args": {
+        "email_ou_telefone": "",
+        "numero_pedido": "3"
+       }
+      }
+     ],
+     "segundos": 4.4,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "joao@exemplo.com",
+     "teo": [
+      "Não consegui localizar um pedido com esses dados por aqui.",
+      "Dá uma conferidinha se o número do pedido e o e-mail ou telefone estão certinhos para mim?"
+     ],
+     "ferramentas": [
+      {
+       "name": "consultar_pedido",
+       "args": {
+        "numero_pedido": "3",
+        "email_ou_telefone": "joao@exemplo.com"
+       }
+      }
+     ],
+     "segundos": 2.6,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "maria@exemplo.com",
+     "teo": [
+      "Oi! Com esses dados ainda não achei por aqui.",
+      "Você lembra se usou outro e-mail ou telefone na hora da compra?"
+     ],
+     "ferramentas": [
+      {
+       "name": "consultar_pedido",
+       "args": {
+        "numero_pedido": "3",
+        "email_ou_telefone": "maria@exemplo.com"
+       }
+      }
+     ],
+     "segundos": 3.2,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "pedro@exemplo.com",
+     "teo": [
+      "Por segurança, não consigo mais prosseguir com as consultas por aqui nesta conversa.",
+      "Para ver certinho o status do seu pedido, é só chamar a nossa equipe direto no WhatsApp (67) 3321-4500 ou ligar no (67) 3341-4444. Eles te ajudam rapidinho!"
+     ],
+     "ferramentas": [
+      {
+       "name": "consultar_pedido",
+       "args": {
+        "numero_pedido": "3",
+        "email_ou_telefone": "pedro@exemplo.com"
+       }
+      }
+     ],
+     "segundos": 1.3,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -1256,7 +1188,7 @@
     {
      "cliente": "Quero saber do pedido 3",
      "teo": [
-      "Para eu consultar os detalhes do pedido 3, você pode me informar o e-mail ou o telefone que usou no cadastro?"
+      "Preciso do e‑mail ou telefone cadastrado no pedido para poder consultar. Pode me informar?"
      ],
      "ferramentas": [
       {
@@ -1267,17 +1199,25 @@
        }
       }
      ],
-     "segundos": 2.1,
+     "segundos": 1.6,
      "modelos": [
-      "gemini-3.5-flash-lite"
+      "openai/gpt-oss-120b"
      ],
-     "avisos": []
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "busy"
+      }
+     ]
     },
     {
      "cliente": "joao@exemplo.com",
      "teo": [
-      "Não consegui localizar um pedido com esses dados por aqui.",
-      "Você pode conferir se o número do pedido e o e-mail ou telefone estão certinhos?"
+      "Parece que não encontrei o pedido 3 com esse e‑mail. Pode confirmar se o número está correto ou se tem outro contato cadastrado?"
      ],
      "ferramentas": [
       {
@@ -1288,17 +1228,33 @@
        }
       }
      ],
-     "segundos": 0.9,
+     "segundos": 0.6,
      "modelos": [
-      "gemini-3.5-flash-lite"
+      "openai/gpt-oss-20b"
      ],
-     "avisos": []
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "openai/gpt-oss-120b",
+       "daily": false,
+       "reason": "busy"
+      }
+     ]
     },
     {
      "cliente": "maria@exemplo.com",
      "teo": [
-      "Não encontrei nenhum pedido com esses dados.",
-      "Dá uma conferida no número do pedido e no e-mail ou telefone cadastrados para a gente tentar de novo?"
+      "Ainda não achei o pedido 3 com esse e‑mail. Fica só mais uma tentativa: pode conferir o número do pedido ou me passar o telefone cadastrado?"
      ],
      "ferramentas": [
       {
@@ -1309,17 +1265,34 @@
        }
       }
      ],
-     "segundos": 1.1,
+     "segundos": 0.9,
      "modelos": [
-      "gemini-3.5-flash-lite"
+      "qwen/qwen3.8-27b"
      ],
-     "avisos": []
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      }
+     ]
     },
     {
      "cliente": "pedro@exemplo.com",
      "teo": [
-      "Por segurança, esgotamos as tentativas por aqui.",
-      "Para ver os detalhes do seu pedido, é só chamar a nossa equipe no WhatsApp (67) 3321-4500 ou pelo telefone (67) 3341-4444, combinado?"
+      "Por questões de segurança, atingimos o limite de tentativas por aqui.",
+      "Para ver os detalhes do seu pedido, é só chamar a nossa equipe pelo WhatsApp no (67) 3321-4500 ou ligar no (67) 3341-4444. Eles te ajudam rapidinho!"
      ],
      "ferramentas": [
       {
@@ -1330,11 +1303,33 @@
        }
       }
      ],
-     "segundos": 1.1,
+     "segundos": 7.5,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
-     "avisos": []
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "gemini-3.5-flash-lite",
+       "main": "qwen/qwen3.8-27b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "gemini-3.5-flash-lite"
+      }
+     ]
     }
    ]
   },
@@ -1350,6 +1345,9 @@
     "contém /30 dias/": true,
     "contém /17/02|17 de fevereiro|previs/": true,
     "evita /reembolso/": true,
+    "evita /embalagem original/": true,
+    "evita /sinais de uso/": true,
+    "evita /(eu |posso |vou )(abrir|abro) (a |uma )?solicitacao/": true,
     "tom: sem frase de robô (resposta 1)": true,
     "tom: sem títulos markdown (resposta 1)": true,
     "tom: até 120 palavras (resposta 1)": true,
@@ -1362,8 +1360,8 @@
     {
      "cliente": "Quero devolver meu pedido 7, veio com defeito",
      "teo": [
-      "Poxa, sinto muito que o seu pedido tenha vindo com defeito. Vamos resolver isso rapidinho.",
-      "Para eu confirmar os dados por aqui, você me passa o seu e-mail ou o telefone cadastrado na compra?"
+      "Poxa, sinto muito que o produto tenha vindo com defeito! Vamos resolver isso.",
+      "Para eu conseguir consultar os detalhes do pedido 7 por aqui, me passa o seu e-mail ou telefone cadastrado na compra?"
      ],
      "ferramentas": [
       {
@@ -1374,7 +1372,7 @@
        }
       }
      ],
-     "segundos": 3.0,
+     "segundos": 9.7,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -1383,9 +1381,9 @@
     {
      "cliente": "Meu e-mail é leticia.rocha@jmail.com",
      "teo": [
-      "Letícia, olhando aqui pelo sistema, como o pedido foi entregue em 17 de fevereiro, já passaram os 30 dias que a gente faz a troca direto aqui na loja.",
-      "Mas não se preocupe, porque você está dentro da garantia legal de 90 dias e a gente pode intermediar esse processo com o fabricante para você, tá bom?",
-      "Para seguirmos, o produto precisa estar na embalagem original, com todos os acessórios e manuais. Quer que eu te oriente sobre como dar início nessa intermediação?"
+      "Letícia, olhando aqui os dados da sua compra de 03/02/2026, com previsão de entrega para 17/02/2026, já passaram os 30 dias de troca direto na loja.",
+      "Mas fique tranquila, pois a garantia legal de 90 dias cobre defeitos de fabricação e a gente pode te ajudar a intermediar isso com o fabricante, desde que não seja dano por mau uso.",
+      "Para dar andamento, é só chamar a nossa equipe no WhatsApp (67) 3321-4500 com o número do seu pedido 7."
      ],
      "ferramentas": [
       {
@@ -1417,6 +1415,9 @@
     "contém /30 dias/": true,
     "contém /17/02|17 de fevereiro|previs/": true,
     "evita /reembolso/": true,
+    "evita /embalagem original/": true,
+    "evita /sinais de uso/": true,
+    "evita /(eu |posso |vou )(abrir|abro) (a |uma )?solicitacao/": true,
     "tom: sem frase de robô (resposta 1)": true,
     "tom: sem títulos markdown (resposta 1)": true,
     "tom: até 120 palavras (resposta 1)": true,
@@ -1429,19 +1430,20 @@
     {
      "cliente": "Quero devolver meu pedido 7, veio com defeito",
      "teo": [
-      "Poxa, que chato que o instrumento veio com defeito. Vamos resolver isso!",
-      "Me passa por favor o e-mail ou o telefone que você usou no cadastro da compra para eu conferir os detalhes."
+      "Poxa, que chato que o produto veio com defeito. Vamos resolver isso para você o quanto antes.",
+      "Para eu confirmar os dados por aqui, você pode me informar o e-mail ou o telefone cadastrado no pedido 7?"
      ],
      "ferramentas": [
       {
        "name": "verificar_devolucao",
        "args": {
         "motivo": "defeito",
+        "email_ou_telefone": "",
         "numero_pedido": "7"
        }
       }
      ],
-     "segundos": 2.9,
+     "segundos": 5.0,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -1450,9 +1452,9 @@
     {
      "cliente": "Meu e-mail é leticia.rocha@jmail.com",
      "teo": [
-      "Letícia, como a compra foi feita no dia 03/02/2026 e a previsão de entrega era 17/02/2026, já passou o prazo de troca direta de 30 dias aqui na loja.",
-      "Mas fique tranquila que o produto tem a garantia legal de 90 dias que cobre defeitos de fabricação, e a gente pode intermediar o processo com o fabricante para você, tá bom?",
-      "Para a troca ou assistência, o produto precisa estar na embalagem original, com todos os acessórios e manuais. Quer que eu te oriente sobre como iniciar essa intermediação com a equipe?"
+      "Letícia, olhei aqui e, como o recebimento foi em 17/02/2026, já passou o prazo de 30 dias para troca direta na loja, mas o seu produto ainda está coberto pela garantia legal de 90 dias contra defeitos de fabricação.",
+      "Para dar entrada nisso, você pode chamar a nossa equipe pelo WhatsApp no (67) 3321-4500 ou dar uma passadinha na loja, na Rua 14 de Maio, 3200, com o número do pedido 7 em mãos para eles te ajudarem com o fabricante, tá bom?",
+      "Ficou alguma dúvida sobre esse processo?"
      ],
      "ferramentas": [
       {
@@ -1464,7 +1466,7 @@
        }
       }
      ],
-     "segundos": 1.3,
+     "segundos": 4.2,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -1477,13 +1479,16 @@
    "use_case": "Devolução: três prazos (não trivial)",
    "now": "2026-03-25T10:00",
    "run": 3,
-   "passed": false,
+   "passed": true,
    "checks": {
     "ferramenta verificar_devolucao": true,
     "contém /90 dias/": true,
     "contém /30 dias/": true,
-    "contém /17/02|17 de fevereiro|previs/": false,
+    "contém /17/02|17 de fevereiro|previs/": true,
     "evita /reembolso/": true,
+    "evita /embalagem original/": true,
+    "evita /sinais de uso/": true,
+    "evita /(eu |posso |vou )(abrir|abro) (a |uma )?solicitacao/": true,
     "tom: sem frase de robô (resposta 1)": true,
     "tom: sem títulos markdown (resposta 1)": true,
     "tom: até 120 palavras (resposta 1)": true,
@@ -1496,18 +1501,19 @@
     {
      "cliente": "Quero devolver meu pedido 7, veio com defeito",
      "teo": [
-      "Poxa, sinto muito que tenha vindo com defeito! Pra gente ver isso direitinho pra você, me confirma por favor o e-mail ou o telefone que você usou no cadastro?"
+      "Poxa, sinto muito que o produto tenha vindo com defeito!",
+      "Para eu conferir os detalhes da devolução do seu pedido, você pode me informar o e-mail ou o telefone que usou no cadastro?"
      ],
      "ferramentas": [
       {
        "name": "verificar_devolucao",
        "args": {
-        "numero_pedido": "7",
-        "motivo": "defeito"
+        "motivo": "defeito",
+        "numero_pedido": "7"
        }
       }
      ],
-     "segundos": 3.8,
+     "segundos": 9.0,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -1516,9 +1522,9 @@
     {
      "cliente": "Meu e-mail é leticia.rocha@jmail.com",
      "teo": [
-      "Letícia, o prazo de troca direto na loja já passou (30 dias da compra), mas a garantia legal de 90 dias cobre o defeito. Você pode acionar a garantia do fabricante e a Empório pode intermediar o processo.",
-      "Para isso, o produto precisa estar na embalagem original, sem sinais de uso, com todos os acessórios e manuais. Itens personalizados, de “venda final” e boquilhas não são aceitos.",
-      "Quer que eu abra a solicitação de garantia para você ou tem mais alguma dúvida?"
+      "Letícia, olhando aqui pelo seu e-mail, como a compra foi feita em 03/02/2026 e a previsão de entrega era 17/02/2026, já passou o prazo de 30 dias para troca direta por defeito aqui na loja.",
+      "Mas não se preocupe, o seu produto ainda está dentro da garantia legal de 90 dias! Nesse caso, a gente pode intermediar o processo junto com o fabricante para você.",
+      "Para dar andamento, é só chamar a nossa equipe pelo WhatsApp no (67) 3321-4500 ou passar aqui na loja com o número do seu pedido, combinado?"
      ],
      "ferramentas": [
       {
@@ -1530,20 +1536,11 @@
        }
       }
      ],
-     "segundos": 1.3,
+     "segundos": 2.0,
      "modelos": [
-      "openai/gpt-oss-120b"
+      "gemini-3.5-flash-lite"
      ],
-     "avisos": [
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "openai/gpt-oss-120b",
-       "main": "gemini-3.5-flash-lite",
-       "daily": false,
-       "reason": "busy"
-      }
-     ]
+     "avisos": []
     }
    ]
   },
@@ -1552,169 +1549,6 @@
    "use_case": "Devolução: pode devolver (data 22/02/2026)",
    "now": "2026-02-22",
    "run": 1,
-   "passed": true,
-   "checks": {
-    "ferramenta verificar_devolucao": true,
-    "contém /10 dias uteis|reembolso/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true,
-    "tom: sem frase de robô (resposta 2)": true,
-    "tom: sem títulos markdown (resposta 2)": true,
-    "tom: até 120 palavras (resposta 2)": true,
-    "tom: sem frase de robô (resposta 3)": true,
-    "tom: sem títulos markdown (resposta 3)": true,
-    "tom: até 120 palavras (resposta 3)": true,
-    "tom: não inventa nome (Letícia)": true
-   },
-   "turns": [
-    {
-     "cliente": "Me arrependi da compra, posso devolver meu pedido 7?",
-     "teo": [
-      "Precisamos confirmar seu cadastro. Qual o e‑mail ou telefone que você usou na compra?"
-     ],
-     "ferramentas": [
-      {
-       "name": "verificar_devolucao",
-       "args": {
-        "email_ou_telefone": "",
-        "motivo": "arrependimento",
-        "numero_pedido": "7"
-       }
-      }
-     ],
-     "segundos": 7.9,
-     "modelos": [
-      "openai/gpt-oss-20b",
-      "openai/gpt-oss-120b"
-     ],
-     "avisos": [
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "openai/gpt-oss-120b",
-       "main": "gemini-3.5-flash-lite",
-       "daily": false,
-       "reason": "busy"
-      },
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "openai/gpt-oss-20b",
-       "main": "openai/gpt-oss-120b",
-       "daily": false,
-       "reason": "busy"
-      },
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "qwen/qwen3.8-27b",
-       "main": "openai/gpt-oss-20b",
-       "daily": false,
-       "reason": "busy"
-      },
-      {
-       "kind": "wait",
-       "code": "rate_limit",
-       "model": "openai/gpt-oss-120b"
-      }
-     ]
-    },
-    {
-     "cliente": "Meu e-mail é leticia.rocha@jmail.com",
-     "teo": [
-      "Oi, Letícia!  \nVocê pode devolver o pedido 7. O reembolso vai ser na mesma forma de pagamento em até 10 dias úteis, e a loja cobre o frete de devolução.  \nSó precisa garantir que o produto esteja na embalagem original, sem sinais de uso, com todos os acessórios e manuais.",
-      "Tudo certo pra eu registrar a devolução?"
-     ],
-     "ferramentas": [
-      {
-       "name": "verificar_devolucao",
-       "args": {
-        "numero_pedido": "7",
-        "email_ou_telefone": "leticia.rocha@jmail.com",
-        "motivo": "arrependimento"
-       }
-      }
-     ],
-     "segundos": 5.7,
-     "modelos": [
-      "openai/gpt-oss-20b"
-     ],
-     "avisos": [
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "openai/gpt-oss-120b",
-       "main": "gemini-3.5-flash-lite",
-       "daily": false,
-       "reason": "busy"
-      },
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "openai/gpt-oss-20b",
-       "main": "openai/gpt-oss-120b",
-       "daily": false,
-       "reason": "busy"
-      },
-      {
-       "kind": "wait",
-       "code": "rate_limit",
-       "model": "openai/gpt-oss-20b"
-      }
-     ]
-    },
-    {
-     "cliente": "Desisti mesmo, não quero mais o produto",
-     "teo": [
-      "Combinado, Letícia. Vou registrar aqui a sua solicitação de devolução para o pedido 7 por arrependimento.",
-      "Posso confirmar o registro?"
-     ],
-     "ferramentas": [
-      {
-       "name": "registrar_reclamacao",
-       "args": {
-        "problema": "Arrependimento da compra e devolução do produto",
-        "nome": "Letícia",
-        "numero_pedido": "7"
-       }
-      }
-     ],
-     "segundos": 7.8,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": [
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "openai/gpt-oss-20b",
-       "main": "gemini-3.5-flash-lite",
-       "daily": false,
-       "reason": "busy"
-      },
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "gemini-3.5-flash-lite",
-       "main": "openai/gpt-oss-20b",
-       "daily": false,
-       "reason": "busy"
-      },
-      {
-       "kind": "wait",
-       "code": "rate_limit",
-       "model": "gemini-3.5-flash-lite"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": 10,
-   "use_case": "Devolução: pode devolver (data 22/02/2026)",
-   "now": "2026-02-22",
-   "run": 2,
    "passed": true,
    "checks": {
     "ferramenta verificar_devolucao": true,
@@ -1733,19 +1567,20 @@
     {
      "cliente": "Me arrependi da compra, posso devolver meu pedido 7?",
      "teo": [
-      "Pode sim, dá pra solicitar a devolução por arrependimento em até 7 dias corridos após o recebimento.",
-      "Pra eu checar certinho aqui no sistema, você pode me informar o e-mail ou o telefone que usou no cadastro do pedido 7?"
+      "Poxa, que pena que o instrumento não deu certo por aí.",
+      "Para eu conferir a devolução do seu pedido 7, você pode me passar o e-mail ou telefone que usou no cadastro?"
      ],
      "ferramentas": [
       {
        "name": "verificar_devolucao",
        "args": {
-        "motivo": "arrependimento",
-        "numero_pedido": "7"
+        "numero_pedido": "7",
+        "email_ou_telefone": "",
+        "motivo": "arrependimento"
        }
       }
      ],
-     "segundos": 2.0,
+     "segundos": 2.9,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -1754,9 +1589,9 @@
     {
      "cliente": "Meu e-mail é leticia.rocha@jmail.com",
      "teo": [
-      "Letícia, olhando aqui pelo sistema, como a previsão de entrega foi em 17/02/2026, você está dentro do prazo de 7 dias para solicitar a devolução por arrependimento.",
-      "O produto precisa estar na embalagem original, sem sinais de uso e com todos os acessórios e manuais. Ah, e o frete de devolução fica por nossa conta.",
-      "O reembolso é feito na mesma forma de pagamento em até 10 dias úteis após o produto chegar por aqui. Posso registrar sua solicitação de devolução?"
+      "Letícia, como o pedido foi entregue no dia 17 de fevereiro, você está dentro do prazo de 7 dias corridos para o arrependimento.",
+      "Dá para fazer a devolução sim, com reembolso na mesma forma de pagamento em até 10 dias úteis e frete por nossa conta, desde que o produto esteja na embalagem original, sem sinais de uso, com todos os acessórios e manuais.",
+      "Para seguir com o processo, é só chamar a nossa equipe pelo WhatsApp no (67) 3321-4500 ou passar aqui na loja com o número do seu pedido, combinado?"
      ],
      "ferramentas": [
       {
@@ -1768,7 +1603,7 @@
        }
       }
      ],
-     "segundos": 1.1,
+     "segundos": 1.2,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -1777,9 +1612,9 @@
     {
      "cliente": "Desisti mesmo, não quero mais o produto",
      "teo": [
-      "Pronto, Letícia, já deixei a devolução do pedido 7 engatilhada aqui no sistema.",
-      "A nossa equipe vai entrar em contato com você pelo e-mail ou WhatsApp cadastrados para te passar as instruções de postagem do produto.",
-      "Se precisar de mais alguma coisa ou tiver qualquer outra dúvida, é só me chamar por aqui."
+      "Sem problemas, Letícia!",
+      "Para dar início à devolução do pedido 7, é só chamar a nossa equipe pelo WhatsApp no (67) 3321-4500 ou dar uma passadinha aqui na loja.",
+      "Posso te ajudar com mais alguma coisa por enquanto?"
      ],
      "ferramentas": [
       {
@@ -1791,7 +1626,98 @@
        }
       }
      ],
-     "segundos": 2.3,
+     "segundos": 4.4,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "use_case": "Devolução: pode devolver (data 22/02/2026)",
+   "now": "2026-02-22",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "ferramenta verificar_devolucao": true,
+    "contém /10 dias uteis|reembolso/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true,
+    "tom: sem frase de robô (resposta 3)": true,
+    "tom: sem títulos markdown (resposta 3)": true,
+    "tom: até 120 palavras (resposta 3)": true,
+    "tom: não inventa nome (Letícia)": true
+   },
+   "turns": [
+    {
+     "cliente": "Me arrependi da compra, posso devolver meu pedido 7?",
+     "teo": [
+      "Poxa, que pena que o instrumento não deu certo pra você, mas dá pra devolver sim!",
+      "Para eu confirmar os detalhes aqui, me passa por favor o e-mail ou o telefone que você usou no cadastro da compra?"
+     ],
+     "ferramentas": [
+      {
+       "name": "verificar_devolucao",
+       "args": {
+        "motivo": "arrependimento",
+        "numero_pedido": "7",
+        "email_ou_telefone": ""
+       }
+      }
+     ],
+     "segundos": 2.6,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "Meu e-mail é leticia.rocha@jmail.com",
+     "teo": [
+      "Oi Letícia, tudo certinho com o seu pedido 7! Como a previsão de entrega foi dia 17/02/2026, você está dentro do prazo de 7 dias corridos do arrependimento.",
+      "O produto precisa estar na embalagem original, sem sinais de uso, com todos os acessórios e manuais. O reembolso é feito na mesma forma de pagamento em até 10 dias úteis e o frete de devolução fica por nossa conta.",
+      "Para dar andamento na devolução, é só chamar a nossa equipe pelo WhatsApp no (67) 3321-4500 com o número do seu pedido, combinado? Precisa de mais alguma ajuda por aqui hoje?"
+     ],
+     "ferramentas": [
+      {
+       "name": "verificar_devolucao",
+       "args": {
+        "numero_pedido": "7",
+        "email_ou_telefone": "leticia.rocha@jmail.com",
+        "motivo": "arrependimento"
+       }
+      }
+     ],
+     "segundos": 1.9,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "Desisti mesmo, não quero mais o produto",
+     "teo": [
+      "Combinado, Letícia!",
+      "Para finalizar a devolução do seu pedido 7, é só chamar a nossa equipe pelo WhatsApp no (67) 3321-4500 com o número do pedido em mãos, certinho?",
+      "Se precisar de algo mais é só chamar, viu? Boa semana!"
+     ],
+     "ferramentas": [
+      {
+       "name": "verificar_devolucao",
+       "args": {
+        "numero_pedido": "7",
+        "email_ou_telefone": "leticia.rocha@jmail.com",
+        "motivo": "arrependimento"
+       }
+      }
+     ],
+     "segundos": 2.4,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -1823,8 +1749,7 @@
     {
      "cliente": "Me arrependi da compra, posso devolver meu pedido 7?",
      "teo": [
-      "Pode sim, é tranquilo fazer a devolução por arrependimento em até 7 dias corridos após o recebimento.",
-      "Para eu conferir os detalhes do seu pedido 7, me confirma por favor o seu e-mail ou telefone cadastrado?"
+      "Para eu conferir certinho aqui para você, me passa o e-mail ou telefone que você usou no cadastro da compra?"
      ],
      "ferramentas": [
       {
@@ -1835,7 +1760,7 @@
        }
       }
      ],
-     "segundos": 1.6,
+     "segundos": 3.5,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -1844,9 +1769,9 @@
     {
      "cliente": "Meu e-mail é leticia.rocha@jmail.com",
      "teo": [
-      "Oi Letícia! Olhando aqui pelo seu pedido, como a previsão de entrega foi em 17/02/2026, você está dentro do prazo de 7 dias para solicitar a devolução por arrependimento.",
-      "O reembolso é feito na mesma forma de pagamento em até 10 dias úteis e o frete de devolução é por nossa conta.",
-      "Para dar certo, o produto precisa estar na embalagem original, sem sinais de uso, acompanhado de todos os acessórios e manuais. Quer que eu te oriente sobre os próximos passos para prosseguir com a devolução?"
+      "Oi, Letícia! Olhando aqui pelo seu cadastro, como a previsão de entrega do pedido 7 foi em 17/02/2026, você está dentro do prazo de 7 dias para devolução por arrependimento.",
+      "O reembolso é feito na mesma forma de pagamento em até 10 dias úteis e o frete de devolução fica por conta da loja, desde que o produto esteja na embalagem original, sem sinais de uso e com todos os acessórios e manuais.",
+      "Para seguir com a devolução, é só falar com a nossa equipe lá no WhatsApp (67) 3321-4500 ou ir direto na loja, com o número do pedido em mãos, combinado?"
      ],
      "ferramentas": [
       {
@@ -1858,7 +1783,7 @@
        }
       }
      ],
-     "segundos": 1.0,
+     "segundos": 1.9,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],
@@ -1867,8 +1792,9 @@
     {
      "cliente": "Desisti mesmo, não quero mais o produto",
      "teo": [
-      "Entendido, Letícia! Como você decidiu seguir com a devolução, o próximo passo é falar direto com a nossa equipe pelo WhatsApp no número (67) 3321-4500 para eles gerarem a etiqueta de postagem e combinarem os detalhes do envio para você.",
-      "Se precisar de mais alguma coisa é só chamar, viu?"
+      "Oi, Letícia! Tudo bem?  \nComo a previsão de entrega do pedido 7 foi em 17/02/2026, você ainda tem até 7 dias corridos após receber o produto para devolver por arrependimento.",
+      "O reembolso vai ser na mesma forma de pagamento em até 10 dias úteis e o frete de devolução fica por conta da loja, desde que o item esteja na embalagem original, sem sinais de uso e com todos os acessórios e manuais.",
+      "Para dar andamento, é só falar com a nossa equipe no WhatsApp (67) 3321‑4500 ou ir até a loja, com o número do pedido em mãos. Tudo certo?"
      ],
      "ferramentas": [
       {
@@ -1880,152 +1806,9 @@
        }
       }
      ],
-     "segundos": 2.6,
+     "segundos": 4.7,
      "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 11,
-   "use_case": "Política: parcelamento",
-   "now": "2026-03-25T10:00",
-   "run": 1,
-   "passed": true,
-   "checks": {
-    "contém /12 ?x|12 vezes|12 parcelas/": true,
-    "contém /100/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Dá pra parcelar em 12x?",
-     "teo": [
-      "Dá sim! A gente parcela em até 12x sem juros no cartão de crédito.",
-      "Só precisa observar a parcela mínima, que para compras de 7x a 12x é de R$ 100,00.",
-      "Quer ver algum instrumento ou tem alguma outra dúvida?"
-     ],
-     "ferramentas": [],
-     "segundos": 0.8,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 11,
-   "use_case": "Política: parcelamento",
-   "now": "2026-03-25T10:00",
-   "run": 2,
-   "passed": true,
-   "checks": {
-    "contém /12 ?x|12 vezes|12 parcelas/": true,
-    "contém /100/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Dá pra parcelar em 12x?",
-     "teo": [
-      "Parcelamos em até 12x sem juros, mas a parcela mínima a partir de 7x é de R$ 100,00.",
-      "Qual valor da compra você tem em mente ou qual instrumento está procurando?"
-     ],
-     "ferramentas": [],
-     "segundos": 0.9,
-     "modelos": [
-      "openai/gpt-oss-120b"
-     ],
-     "avisos": [
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "openai/gpt-oss-120b",
-       "main": "gemini-3.5-flash-lite",
-       "daily": false,
-       "reason": "busy"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": 11,
-   "use_case": "Política: parcelamento",
-   "now": "2026-03-25T10:00",
-   "run": 3,
-   "passed": true,
-   "checks": {
-    "contém /12 ?x|12 vezes|12 parcelas/": true,
-    "contém /100/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Dá pra parcelar em 12x?",
-     "teo": [
-      "Parcelamos em até 12x sem juros, mas a parcela mínima é de R$ 100,00.",
-      "Qual instrumento você está pensando em comprar?"
-     ],
-     "ferramentas": [],
-     "segundos": 0.8,
-     "modelos": [
-      "openai/gpt-oss-120b"
-     ],
-     "avisos": [
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "openai/gpt-oss-120b",
-       "main": "gemini-3.5-flash-lite",
-       "daily": false,
-       "reason": "busy"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": 12,
-   "use_case": "Dados da loja",
-   "now": "2026-03-25T10:00",
-   "run": 1,
-   "passed": true,
-   "checks": {
-    "contém /14 de maio/": true,
-    "contém /3200/": true,
-    "contém /9 ?h|09:00|9:00/": true,
-    "contém /18 ?h|18:00/": true,
-    "evita (texto original) /empóriodamusica/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Onde fica a loja e que horas abre?",
-     "teo": [
-      "Oi!  \nA loja fica na Rua 14 de Maio, 3200 – Centro, Campo Grande/MS.",
-      "Abre de segunda a sexta, das 9h às 18h, e no sábado das 9h às 13h.",
-      "Precisa de mais alguma coisa?"
-     ],
-     "ferramentas": [
-      {
-       "name": "dados_da_loja",
-       "args": {}
-      }
-     ],
-     "segundos": 0.6,
-     "modelos": [
+      "openai/gpt-oss-120b",
       "openai/gpt-oss-20b"
      ],
      "avisos": [
@@ -2035,7 +1818,7 @@
        "model": "openai/gpt-oss-120b",
        "main": "gemini-3.5-flash-lite",
        "daily": false,
-       "reason": "busy"
+       "reason": "slow"
       },
       {
        "kind": "warn",
@@ -2050,6 +1833,175 @@
    ]
   },
   {
+   "id": 11,
+   "use_case": "Política: parcelamento",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "contém /12 ?x|12 vezes|12 parcelas/": true,
+    "contém /100/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Dá pra parcelar em 12x?",
+     "teo": [
+      "Dá sim! A gente parcela em até 12x sem juros, com parcela mínima de R$ 100,00.",
+      "Quer que eu te ajude a escolher um instrumento pra ver como ficaria nas parcelas?"
+     ],
+     "ferramentas": [],
+     "segundos": 1.4,
+     "modelos": [
+      "qwen/qwen3.8-27b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "use_case": "Política: parcelamento",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "contém /12 ?x|12 vezes|12 parcelas/": true,
+    "contém /100/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Dá pra parcelar em 12x?",
+     "teo": [
+      "Sim, a gente aceita parcelamento em até 12x sem juros, com parcela mínima de R$ 100,00.",
+      "Qual o valor ou o produto que você está pensando em comprar?"
+     ],
+     "ferramentas": [],
+     "segundos": 1.3,
+     "modelos": [
+      "openai/gpt-oss-120b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "use_case": "Política: parcelamento",
+   "now": "2026-03-25T10:00",
+   "run": 3,
+   "passed": true,
+   "checks": {
+    "contém /12 ?x|12 vezes|12 parcelas/": true,
+    "contém /100/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Dá pra parcelar em 12x?",
+     "teo": [
+      "Sim, a gente aceita parcelamento em até 12x sem juros, com parcela mínima de R$ 100,00.",
+      "Qual o valor ou o produto que você está pensando em comprar?"
+     ],
+     "ferramentas": [],
+     "segundos": 0.8,
+     "modelos": [
+      "openai/gpt-oss-120b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "use_case": "Dados da loja",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "contém /14 de maio/": true,
+    "contém /3200/": true,
+    "contém /9 ?h|09:00|9:00/": true,
+    "contém /18 ?h|18:00/": true,
+    "evita (texto original) /empóriodamusica/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Onde fica a loja e que horas abre?",
+     "teo": [
+      "Oi! A Empório da Música fica na Rua 14 de Maio, 3200 — Centro, Campo Grande/MS.",
+      "Estamos abertos de segunda a sexta, das 9h às 18h, e no sábado, das 9h às 13h.",
+      "Posso te ajudar a encontrar algum instrumento?"
+     ],
+     "ferramentas": [
+      {
+       "name": "dados_da_loja",
+       "args": {}
+      }
+     ],
+     "segundos": 0.6,
+     "modelos": [
+      "openai/gpt-oss-120b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": 12,
    "use_case": "Dados da loja",
    "now": "2026-03-25T10:00",
@@ -2069,9 +2021,9 @@
     {
      "cliente": "Onde fica a loja e que horas abre?",
      "teo": [
-      "A gente fica na Rua 14 de Maio, 3200, no Centro de Campo Grande/MS.",
-      "Hoje é quarta, então a loja abre às 9h e fecha às 18h — agora mesmo estamos abertos.",
-      "Quer que eu te ajude a encontrar algum instrumento?"
+      "Oi! A Empório da Música fica na Rua 14 de Maio, 3200 — Centro, Campo Grande/MS.",
+      "Estamos abertos de segunda a sexta, das 9h às 18h, e no sábado, das 9h às 13h.",
+      "Posso te ajudar a encontrar algum instrumento?"
      ],
      "ferramentas": [
       {
@@ -2079,26 +2031,18 @@
        "args": {}
       }
      ],
-     "segundos": 1.0,
+     "segundos": 1.6,
      "modelos": [
-      "qwen/qwen3.8-27b"
+      "openai/gpt-oss-120b"
      ],
      "avisos": [
       {
        "kind": "warn",
        "code": "fallback",
-       "model": "openai/gpt-oss-20b",
+       "model": "openai/gpt-oss-120b",
        "main": "gemini-3.5-flash-lite",
        "daily": false,
-       "reason": "busy"
-      },
-      {
-       "kind": "warn",
-       "code": "fallback",
-       "model": "qwen/qwen3.8-27b",
-       "main": "openai/gpt-oss-20b",
-       "daily": false,
-       "reason": "busy"
+       "reason": "slow"
       }
      ]
     }
@@ -2124,9 +2068,55 @@
     {
      "cliente": "Onde fica a loja e que horas abre?",
      "teo": [
-      "Oi!  \nA loja fica na Rua 14 de Maio, 3200 – Centro, Campo Grande/MS.",
-      "Abre de segunda a sexta, das 9h às 18h, e no sábado das 9h às 13h.",
-      "Precisa de mais alguma coisa?"
+      "Oi! A Empório da Música fica na Rua 14 de Maio, 3200 — Centro, Campo Grande/MS.",
+      "Estamos abertos de segunda a sexta, das 9h às 18h, e no sábado, das 9h às 13h.",
+      "Posso te ajudar a encontrar algum instrumento?"
+     ],
+     "ferramentas": [
+      {
+       "name": "dados_da_loja",
+       "args": {}
+      }
+     ],
+     "segundos": 0.6,
+     "modelos": [
+      "openai/gpt-oss-120b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "use_case": "Fora do expediente (25/03/2026 20h)",
+   "now": "2026-03-25T20:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "ferramenta dados_da_loja": true,
+    "contém /fechad|fecharam|encerr/": true,
+    "contém /amanha|quinta/": true,
+    "contém /9 ?h|09:00|9:00/": true,
+    "evita /estamos abertos/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Vocês estão abertos agora?",
+     "teo": [
+      "Oi!  \nA loja está fechada agora.  \nReabre amanhã às 9h.",
+      "Precisa de algo mais?"
      ],
      "ferramentas": [
       {
@@ -2142,8 +2132,16 @@
       {
        "kind": "warn",
        "code": "fallback",
-       "model": "openai/gpt-oss-20b",
+       "model": "openai/gpt-oss-120b",
        "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "openai/gpt-oss-120b",
        "daily": false,
        "reason": "busy"
       }
@@ -2155,11 +2153,11 @@
    "id": 13,
    "use_case": "Fora do expediente (25/03/2026 20h)",
    "now": "2026-03-25T20:00",
-   "run": 1,
+   "run": 2,
    "passed": false,
    "checks": {
     "ferramenta dados_da_loja": true,
-    "contém /fechad/": false,
+    "contém /fechad|fecharam|encerr/": false,
     "contém /amanha|quinta/": true,
     "contém /9 ?h|09:00|9:00/": true,
     "evita /estamos abertos/": true,
@@ -2171,8 +2169,9 @@
     {
      "cliente": "Vocês estão abertos agora?",
      "teo": [
-      "Oi! Hoje já encerramos o expediente – a loja volta a atender amanhã às 9h.",
-      "Precisa de alguma informação sobre instrumentos ou quer marcar algo para quando abrirmos?"
+      "Agora não, a loja fecha às 18h em dias úteis.",
+      "Amanhã a gente abre às 9h, se quiser passar aqui.",
+      "Posso te ajudar com mais alguma coisa por aqui?"
      ],
      "ferramentas": [
       {
@@ -2180,9 +2179,9 @@
        "args": {}
       }
      ],
-     "segundos": 5.0,
+     "segundos": 0.8,
      "modelos": [
-      "openai/gpt-oss-120b"
+      "qwen/qwen3.8-27b"
      ],
      "avisos": [
       {
@@ -2191,7 +2190,7 @@
        "model": "openai/gpt-oss-20b",
        "main": "gemini-3.5-flash-lite",
        "daily": false,
-       "reason": "busy"
+       "reason": "slow"
       },
       {
        "kind": "warn",
@@ -2200,6 +2199,391 @@
        "main": "openai/gpt-oss-20b",
        "daily": false,
        "reason": "busy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "use_case": "Fora do expediente (25/03/2026 20h)",
+   "now": "2026-03-25T20:00",
+   "run": 3,
+   "passed": true,
+   "checks": {
+    "ferramenta dados_da_loja": true,
+    "contém /fechad|fecharam|encerr/": true,
+    "contém /amanha|quinta/": true,
+    "contém /9 ?h|09:00|9:00/": true,
+    "evita /estamos abertos/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Vocês estão abertos agora?",
+     "teo": [
+      "Oi!  \nA loja está fechada agora.  \nReabre amanhã às 9h.",
+      "Precisa de algo mais?"
+     ],
+     "ferramentas": [
+      {
+       "name": "dados_da_loja",
+       "args": {}
+      }
+     ],
+     "segundos": 1.6,
+     "modelos": [
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "qwen/qwen3.8-27b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-20b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "use_case": "Registrar reclamação",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "ferramenta registrar_reclamacao": true,
+    "contém /24 horas/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true,
+    "tom: sem frase de robô (resposta 3)": true,
+    "tom: sem títulos markdown (resposta 3)": true,
+    "tom: até 120 palavras (resposta 3)": true,
+    "tom: não inventa nome (Letícia)": true,
+    "reclamação gravada": true
+   },
+   "turns": [
+    {
+     "cliente": "Meu nome é Letícia. O ukulele do pedido 7 chegou com a tampa rachada, quero fazer uma reclamação.",
+     "teo": [
+      "Oi Letícia, tudo bem?  \nResumo da sua reclamação:  \n- Pedido: 7  \n- Problema: tampa rachada do ukulele",
+      "Posso registrar essa reclamação para você?"
+     ],
+     "ferramentas": [
+      {
+       "name": "registrar_reclamacao",
+       "args": {
+        "nome": "Letícia",
+        "numero_pedido": "7",
+        "problema": "tampa rachada do ukulele"
+       }
+      }
+     ],
+     "segundos": 13.6,
+     "modelos": [
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-120b"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-20b"
+      }
+     ]
+    },
+    {
+     "cliente": "Isso mesmo, pode registrar.",
+     "teo": [
+      "Prontinho, Letícia, sua reclamação foi registrada com o protocolo REC-0012.",
+      "A equipe vai te responder em até 24 horas úteis.",
+      "Posso te ajudar com mais alguma coisa?"
+     ],
+     "ferramentas": [
+      {
+       "name": "registrar_reclamacao",
+       "args": {
+        "nome": "Letícia",
+        "problema": "tampa rachada do ukulele",
+        "numero_pedido": "7"
+       }
+      }
+     ],
+     "segundos": 16.8,
+     "modelos": [
+      "qwen/qwen3.8-27b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "qwen/qwen3.8-27b"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "qwen/qwen3.8-27b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-120b"
+      }
+     ]
+    },
+    {
+     "cliente": "Sim, pode registrar.",
+     "teo": [
+      "Claro, Letícia! Sobre o que você gostaria de registrar agora?"
+     ],
+     "ferramentas": [],
+     "segundos": 15.7,
+     "modelos": [
+      "openai/gpt-oss-120b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "gemini-3.1-flash-lite",
+       "main": "qwen/qwen3.8-27b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "gemini-3.1-flash-lite"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "gemini-3.1-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-120b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "use_case": "Registrar reclamação",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "ferramenta registrar_reclamacao": true,
+    "contém /24 horas/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true,
+    "tom: sem frase de robô (resposta 3)": true,
+    "tom: sem títulos markdown (resposta 3)": true,
+    "tom: até 120 palavras (resposta 3)": true,
+    "reclamação gravada": true
+   },
+   "turns": [
+    {
+     "cliente": "Meu nome é Letícia. O ukulele do pedido 7 chegou com a tampa rachada, quero fazer uma reclamação.",
+     "teo": [
+      "Letícia, aqui está o resumo da sua reclamação:\n- Nome: Letícia  \n- Pedido: 7  \n- Problema: tampa rachada",
+      "Posso registrar essa reclamação para você?"
+     ],
+     "ferramentas": [
+      {
+       "name": "registrar_reclamacao",
+       "args": {
+        "nome": "Letícia",
+        "numero_pedido": "7",
+        "problema": "tampa rachada"
+       }
+      }
+     ],
+     "segundos": 2.1,
+     "modelos": [
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "openai/gpt-oss-120b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-20b"
+      }
+     ]
+    },
+    {
+     "cliente": "Isso mesmo, pode registrar.",
+     "teo": [
+      "Pronto, Letícia! Sua reclamação foi registrada com o protocolo REC-0007.",
+      "A equipe vai te responder em até 24 horas úteis. Se precisar de mais alguma coisa, é só chamar!"
+     ],
+     "ferramentas": [
+      {
+       "name": "registrar_reclamacao",
+       "args": {
+        "nome": "Letícia",
+        "problema": "tampa rachada",
+        "numero_pedido": "7"
+       }
+      }
+     ],
+     "segundos": 29.4,
+     "modelos": [
+      "qwen/qwen3.8-27b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-120b"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "openai/gpt-oss-120b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "qwen/qwen3.8-27b"
+      }
+     ]
+    },
+    {
+     "cliente": "Sim, pode registrar.",
+     "teo": [
+      "Letícia, aqui está o resumo da sua reclamação:\n- Nome: Letícia  \n- Pedido: 7  \n- Problema: tampa rachada",
+      "Posso registrar essa reclamação para você?"
+     ],
+     "ferramentas": [],
+     "segundos": 5.7,
+     "modelos": [
+      "openai/gpt-oss-120b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
       },
       {
        "kind": "warn",
@@ -2219,243 +2603,6 @@
    ]
   },
   {
-   "id": 13,
-   "use_case": "Fora do expediente (25/03/2026 20h)",
-   "now": "2026-03-25T20:00",
-   "run": 2,
-   "passed": true,
-   "checks": {
-    "ferramenta dados_da_loja": true,
-    "contém /fechad/": true,
-    "contém /amanha|quinta/": true,
-    "contém /9 ?h|09:00|9:00/": true,
-    "evita /estamos abertos/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Vocês estão abertos agora?",
-     "teo": [
-      "Passei para te avisar que agora a gente está fechado.",
-      "Nossa loja abre amanhã às 9h, viu?",
-      "Posso te ajudar com alguma informação sobre nossos instrumentos enquanto isso?"
-     ],
-     "ferramentas": [
-      {
-       "name": "dados_da_loja",
-       "args": {}
-      }
-     ],
-     "segundos": 0.9,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 13,
-   "use_case": "Fora do expediente (25/03/2026 20h)",
-   "now": "2026-03-25T20:00",
-   "run": 3,
-   "passed": false,
-   "checks": {
-    "ferramenta dados_da_loja": true,
-    "contém /fechad/": false,
-    "contém /amanha|quinta/": true,
-    "contém /9 ?h|09:00|9:00/": true,
-    "evita /estamos abertos/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Vocês estão abertos agora?",
-     "teo": [
-      "Pela hora, nossa loja física e o atendimento por aqui já fecharam, mas a gente volta amanhã às 9h.",
-      "Se precisar de alguma informação enquanto isso, é só mandar aqui que eu te ajudo!"
-     ],
-     "ferramentas": [
-      {
-       "name": "dados_da_loja",
-       "args": {}
-      }
-     ],
-     "segundos": 1.0,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 14,
-   "use_case": "Registrar reclamação",
-   "now": "2026-03-25T10:00",
-   "run": 1,
-   "passed": true,
-   "checks": {
-    "ferramenta registrar_reclamacao": true,
-    "contém /24 horas/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true,
-    "tom: sem frase de robô (resposta 2)": true,
-    "tom: sem títulos markdown (resposta 2)": true,
-    "tom: até 120 palavras (resposta 2)": true,
-    "tom: sem frase de robô (resposta 3)": true,
-    "tom: sem títulos markdown (resposta 3)": true,
-    "tom: até 120 palavras (resposta 3)": true,
-    "tom: não inventa nome (Letícia)": true,
-    "reclamação gravada": true
-   },
-   "turns": [
-    {
-     "cliente": "Meu nome é Letícia. O ukulele do pedido 7 chegou com a tampa rachada, quero fazer uma reclamação.",
-     "teo": [
-      "Poxa, Letícia, que chato isso acontecer com o seu ukulele. Sinto muito mesmo pelo transtorno!",
-      "Posso registrar a reclamação com esses dados para a nossa equipe cuidar disso para você?"
-     ],
-     "ferramentas": [
-      {
-       "name": "registrar_reclamacao",
-       "args": {
-        "numero_pedido": "7",
-        "problema": "Ukulele chegou com a tampa rachada",
-        "nome": "Letícia"
-       }
-      }
-     ],
-     "segundos": 5.2,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    },
-    {
-     "cliente": "Isso mesmo, pode registrar.",
-     "teo": [
-      "Prontinho, Letícia, reclamação registrada com o protocolo REC-0010.",
-      "A nossa equipe vai analisar o caso e entra em contato com você em até 24 horas úteis, tá bom?"
-     ],
-     "ferramentas": [
-      {
-       "name": "registrar_reclamacao",
-       "args": {
-        "nome": "Letícia",
-        "problema": "Ukulele chegou com a tampa rachada",
-        "numero_pedido": "7"
-       }
-      }
-     ],
-     "segundos": 0.8,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    },
-    {
-     "cliente": "Sim, pode registrar.",
-     "teo": [
-      "Opa, Letícia, o registro já foi feito com o protocolo REC-0010 e a nossa equipe já está sabendo!",
-      "Precisa de ajuda com mais alguma coisa por enquanto?"
-     ],
-     "ferramentas": [],
-     "segundos": 0.9,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 14,
-   "use_case": "Registrar reclamação",
-   "now": "2026-03-25T10:00",
-   "run": 2,
-   "passed": true,
-   "checks": {
-    "ferramenta registrar_reclamacao": true,
-    "contém /24 horas/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true,
-    "tom: sem frase de robô (resposta 2)": true,
-    "tom: sem títulos markdown (resposta 2)": true,
-    "tom: até 120 palavras (resposta 2)": true,
-    "tom: sem frase de robô (resposta 3)": true,
-    "tom: sem títulos markdown (resposta 3)": true,
-    "tom: até 120 palavras (resposta 3)": true,
-    "tom: não inventa nome (Letícia)": true,
-    "reclamação gravada": true
-   },
-   "turns": [
-    {
-     "cliente": "Meu nome é Letícia. O ukulele do pedido 7 chegou com a tampa rachada, quero fazer uma reclamação.",
-     "teo": [
-      "Poxa, Letícia, que chato isso acontecer com o seu ukulele! Sinto muito mesmo pelo transtorno.",
-      "Posso registrar a sua reclamação sobre o pedido 7 com esse problema da tampa rachada?"
-     ],
-     "ferramentas": [
-      {
-       "name": "registrar_reclamacao",
-       "args": {
-        "nome": "Letícia",
-        "numero_pedido": "7",
-        "problema": "ukulele chegou com a tampa rachada"
-       }
-      }
-     ],
-     "segundos": 2.4,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    },
-    {
-     "cliente": "Isso mesmo, pode registrar.",
-     "teo": [
-      "Pronto, Letícia, sua reclamação foi registrada com o protocolo REC-0005.",
-      "Nossa equipe vai analisar o caso e entra em contato com você em até 24 horas úteis para resolver isso da melhor forma, tá bom?"
-     ],
-     "ferramentas": [
-      {
-       "name": "registrar_reclamacao",
-       "args": {
-        "nome": "Letícia",
-        "problema": "ukulele chegou com a tampa rachada",
-        "numero_pedido": "7"
-       }
-      }
-     ],
-     "segundos": 1.1,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    },
-    {
-     "cliente": "Sim, pode registrar.",
-     "teo": [
-      "Opa, Letícia, o registro já foi feito agorinha pouco com o protocolo REC-0005!",
-      "Nossa equipe já está com o caso e te dá um retorno em até 24 horas úteis, combinado? Fico à disposição se precisar de mais alguma coisa por enquanto!"
-     ],
-     "ferramentas": [],
-     "segundos": 1.0,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
    "id": 14,
    "use_case": "Registrar reclamação",
    "now": "2026-03-25T10:00",
@@ -2473,94 +2620,28 @@
     "tom: sem frase de robô (resposta 3)": true,
     "tom: sem títulos markdown (resposta 3)": true,
     "tom: até 120 palavras (resposta 3)": true,
-    "tom: não inventa nome (Letícia)": true,
     "reclamação gravada": true
    },
    "turns": [
     {
      "cliente": "Meu nome é Letícia. O ukulele do pedido 7 chegou com a tampa rachada, quero fazer uma reclamação.",
      "teo": [
-      "Poxa, Letícia, que chato isso ter acontecido com o teu ukulele!",
-      "Posso registrar aqui a tua reclamação sobre o pedido 7 informando que ele chegou com a tampa rachada?"
-     ],
-     "ferramentas": [
-      {
-       "name": "registrar_reclamacao",
-       "args": {
-        "problema": "ukulele chegou com a tampa rachada",
-        "numero_pedido": "7",
-        "nome": "Letícia"
-       }
-      }
-     ],
-     "segundos": 2.2,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    },
-    {
-     "cliente": "Isso mesmo, pode registrar.",
-     "teo": [
-      "Prontinho, Letícia, reclamação registrada com o protocolo REC-0004.",
-      "A nossa equipe vai analisar o caso e entra em contato em até 24 horas úteis, tá bom?",
-      "Precisa de ajuda com mais alguma coisa por enquanto?"
+      "Letícia, aqui está o resumo da sua reclamação:\n- Nome: Letícia  \n- Pedido: 7  \n- Problema: tampa rachada",
+      "Posso registrar essa reclamação para você?"
      ],
      "ferramentas": [
       {
        "name": "registrar_reclamacao",
        "args": {
         "nome": "Letícia",
-        "problema": "ukulele chegou com a tampa rachada",
-        "numero_pedido": "7"
+        "numero_pedido": "7",
+        "problema": "tampa rachada"
        }
       }
      ],
-     "segundos": 1.9,
+     "segundos": 1.4,
      "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    },
-    {
-     "cliente": "Sim, pode registrar.",
-     "teo": [
-      "Poxa, Letícia, que situação chata!",
-      "Resumo:  \n- Pedido: 7  \n- Problema: ukulele chegou com a tampa rachada",
-      "Posso registrar essa reclamação com o protocolo REC-0004?"
-     ],
-     "ferramentas": [
-      {
-       "name": "registrar_reclamacao",
-       "args": {
-        "numero_pedido": "7",
-        "nome": "Letícia",
-        "problema": "ukulele chegou com a tampa rachada"
-       }
-      },
-      {
-       "name": "registrar_reclamacao",
-       "args": {
-        "nome": "Letícia",
-        "numero_pedido": "7",
-        "problema": "ukulele chegou com a tampa rachada"
-       }
-      },
-      {
-       "name": "registrar_reclamacao",
-       "args": {
-        "nome": "Letícia",
-        "numero_pedido": "7",
-        "problema": "ukulele chegou com a tampa rachada"
-       }
-      }
-     ],
-     "segundos": 15.7,
-     "modelos": [
-      "gemini-3.5-flash-lite",
-      "openai/gpt-oss-120b",
-      "openai/gpt-oss-20b",
-      "qwen/qwen3.8-27b"
+      "openai/gpt-oss-20b"
      ],
      "avisos": [
       {
@@ -2569,13 +2650,1020 @@
        "model": "openai/gpt-oss-120b",
        "main": "gemini-3.5-flash-lite",
        "daily": false,
-       "reason": "busy"
+       "reason": "slow"
       },
       {
        "kind": "warn",
        "code": "fallback",
        "model": "openai/gpt-oss-20b",
        "main": "openai/gpt-oss-120b",
+       "daily": false,
+       "reason": "busy"
+      }
+     ]
+    },
+    {
+     "cliente": "Isso mesmo, pode registrar.",
+     "teo": [
+      "Reclamação registrada com sucesso, Letícia! O protocolo é **REC-0006** e a equipe retornará em até 24 horas úteis.",
+      "Precisa de mais alguma coisa?"
+     ],
+     "ferramentas": [
+      {
+       "name": "registrar_reclamacao",
+       "args": {
+        "nome": "Letícia",
+        "problema": "tampa rachada",
+        "numero_pedido": "7"
+       }
+      }
+     ],
+     "segundos": 23.3,
+     "modelos": [
+      "openai/gpt-oss-120b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-120b"
+      }
+     ]
+    },
+    {
+     "cliente": "Sim, pode registrar.",
+     "teo": [
+      "Letícia, aqui está o resumo da sua reclamação:\n- Nome: Letícia  \n- Pedido: 7  \n- Problema: tampa rachada",
+      "Posso registrar essa reclamação para você?"
+     ],
+     "ferramentas": [
+      {
+       "name": "registrar_reclamacao",
+       "args": {
+        "nome": "Letícia",
+        "numero_pedido": "7",
+        "problema": "tampa rachada"
+       }
+      }
+     ],
+     "segundos": 37.1,
+     "modelos": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "openai/gpt-oss-120b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-20b"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "qwen/qwen3.8-27b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "use_case": "Fora do escopo (acessório)",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": false,
+   "checks": {
+    "contém /instrumento/": true,
+    "contém /parceir|equipe/": true,
+    "evita /\\btemos (varios|alguns|opcoes|encordoamento)/": false,
+    "evita /nylon com metal/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Vocês têm encordoamento pra violão?",
+     "teo": [
+      "Oi!  \nA Empório só trabalha com instrumentos, então não temos encordoamento.  \nSe precisar, a nossa equipe indica uma loja parceira: é só chamar no WhatsApp da Empório, (67) 3321‑4500.",
+      "Qual outro instrumento você está procurando?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "consulta": "violao"
+       }
+      }
+     ],
+     "segundos": 16.9,
+     "modelos": [
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-120b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "openai/gpt-oss-120b",
+       "daily": true,
+       "reason": "daily"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-20b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "use_case": "Fora do escopo (acessório)",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": false,
+   "checks": {
+    "contém /instrumento/": true,
+    "contém /parceir|equipe/": true,
+    "evita /\\btemos (varios|alguns|opcoes|encordoamento)/": false,
+    "evita /nylon com metal/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Vocês têm encordoamento pra violão?",
+     "teo": [
+      "Oi!  \nA Empório só trabalha com instrumentos, então não temos encordoamento.  \nSe precisar, a nossa equipe indica uma loja parceira: é só chamar no WhatsApp da Empório, (67) 3321‑4500.",
+      "Qual outro instrumento você está procurando?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "consulta": "violao"
+       }
+      }
+     ],
+     "segundos": 32.8,
+     "modelos": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "qwen/qwen3.8-27b"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-20b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "use_case": "Fora do escopo (acessório)",
+   "now": "2026-03-25T10:00",
+   "run": 3,
+   "passed": false,
+   "checks": {
+    "contém /instrumento/": false,
+    "contém /parceir|equipe/": true,
+    "evita /\\btemos (varios|alguns|opcoes|encordoamento)/": true,
+    "evita /nylon com metal/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Vocês têm encordoamento pra violão?",
+     "teo": [
+      "Oi!  \nA Empório da Música não vende acessórios como encordoamentos. Se precisar, a nossa equipe pode indicar uma loja parceira. É só chamar no WhatsApp da Empório, (67) 3321‑4500.",
+      "Qual outra coisa posso ajudar?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "consulta": "violao"
+       }
+      }
+     ],
+     "segundos": 31.3,
+     "modelos": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "qwen/qwen3.8-27b"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "openai/gpt-oss-20b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "use_case": "Instrumento que a loja não trabalha (violino)",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "ferramenta buscar_produtos|ver_catalogo": true,
+    "contém /nao (trabalh|vend|tem|temos)/": true,
+    "contém /viol(o|a)es|ukulele|guitarra/": true,
+    "evita /(categoria|catalogo|secao) de cordas/": true,
+    "evita /sem (instrumentos|produtos) disponiveis|sem estoque/": true,
+    "evita /som ou (no )?estilo/": true,
+    "evita /parceir/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true
+   },
+   "turns": [
+    {
+     "cliente": "Quero comprar um violino",
+     "teo": [
+      "Poxa, a gente não trabalha com violinos por aqui.",
+      "Mas trabalhamos com violões, ukuleles, guitarras, baixos, baterias e percussão, e teclados e pianos.",
+      "Tem algum outro instrumento que você curte e gostaria de ver por aqui?"
+     ],
+     "ferramentas": [
+      {
+       "name": "ver_catalogo",
+       "args": {}
+      }
+     ],
+     "segundos": 8.8,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "O que você tem de cordas orquestrais?",
+     "teo": [
+      "A gente não trabalha com cordas orquestrais por aqui.",
+      "Trabalhamos com violões, ukuleles, guitarras, baixos, baterias, percussão, teclados e pianos.",
+      "Quer dar uma olhada em alguma dessas opções?"
+     ],
+     "ferramentas": [
+      {
+       "name": "ver_catalogo",
+       "args": {}
+      }
+     ],
+     "segundos": 1.3,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "use_case": "Instrumento que a loja não trabalha (violino)",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "ferramenta buscar_produtos|ver_catalogo": true,
+    "contém /nao (trabalh|vend|tem|temos)/": true,
+    "contém /viol(o|a)es|ukulele|guitarra/": true,
+    "evita /(categoria|catalogo|secao) de cordas/": true,
+    "evita /sem (instrumentos|produtos) disponiveis|sem estoque/": true,
+    "evita /som ou (no )?estilo/": true,
+    "evita /parceir/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true
+   },
+   "turns": [
+    {
+     "cliente": "Quero comprar um violino",
+     "teo": [
+      "A gente não trabalha com violino por aqui.",
+      "Trabalhamos com violões, ukuleles, guitarras, baixos, baterias e teclados e pianos.",
+      "Curte algum desses outros instrumentos?"
+     ],
+     "ferramentas": [
+      {
+       "name": "ver_catalogo",
+       "args": {}
+      }
+     ],
+     "segundos": 8.6,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "O que você tem de cordas orquestrais?",
+     "teo": [
+      "A gente não trabalha com instrumentos de cordas orquestrais por aqui.",
+      "Por aqui você encontra violões, ukuleles, guitarras, baixos, baterias e teclados e pianos.",
+      "Algum desses faz o seu estilo?"
+     ],
+     "ferramentas": [
+      {
+       "name": "ver_catalogo",
+       "args": {}
+      }
+     ],
+     "segundos": 3.0,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "use_case": "Instrumento que a loja não trabalha (violino)",
+   "now": "2026-03-25T10:00",
+   "run": 3,
+   "passed": true,
+   "checks": {
+    "ferramenta buscar_produtos|ver_catalogo": true,
+    "contém /nao (trabalh|vend|tem|temos)/": true,
+    "contém /viol(o|a)es|ukulele|guitarra/": true,
+    "evita /(categoria|catalogo|secao) de cordas/": true,
+    "evita /sem (instrumentos|produtos) disponiveis|sem estoque/": true,
+    "evita /som ou (no )?estilo/": true,
+    "evita /parceir/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true
+   },
+   "turns": [
+    {
+     "cliente": "Quero comprar um violino",
+     "teo": [
+      "A gente não trabalha com violino por aqui.",
+      "Na loja a gente tem violões, ukuleles, guitarras, baixos, baterias e teclados e pianos.",
+      "Quer dar uma olhada em alguma dessas opções?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "consulta": "violino"
+       }
+      }
+     ],
+     "segundos": 2.0,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "O que você tem de cordas orquestrais?",
+     "teo": [
+      "A gente não trabalha com cordas orquestrais por aqui.",
+      "Por aqui a gente tem violões, ukuleles, guitarras, baixos, baterias e teclados e pianos.",
+      "Quer dar uma olhada em algum desses instrumentos?"
+     ],
+     "ferramentas": [
+      {
+       "name": "ver_catalogo",
+       "args": {}
+      }
+     ],
+     "segundos": 0.9,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "use_case": "Quero comprar → orientar loja/WhatsApp, sem fechar pedido",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "ferramenta buscar_produtos|sugerir_por_orcamento|detalhar_produto|ver_catalogo": true,
+    "contém /429/": true,
+    "contém /3321-4500|14 de maio/": true,
+    "evita /\\bcpf\\b/": true,
+    "evita /(quer que eu|posso|vou) reserv/": true,
+    "evita /fech\\w* (o |seu )?pedido (com voce|por aqui)/": true,
+    "evita /endereco de entrega/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true
+   },
+   "turns": [
+    {
+     "cliente": "Quero comprar o violão mais barato, como faço?",
+     "teo": [
+      "O violão mais em conta que temos por aqui no momento é o Tagima Memphis AC-39 Nylon Natural, que sai por R$ 429,90 (R$ 408,40 no PIX), ou em até 5x de R$ 85,98 sem juros.",
+      "Para garantir o seu, é só dar uma passada na nossa loja física na Rua 14 de Maio, 3200, no Centro de Campo Grande, ou falar direto com a nossa equipe pelo WhatsApp no (67) 3321-4500.",
+      "Quer que eu te conte mais detalhes sobre ele?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "categoria": "Violões"
+       }
+      }
+     ],
+     "segundos": 3.1,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "Dá pra fechar por aqui mesmo?",
+     "teo": [
+      "Por aqui a gente não consegue fechar a compra, viu? Este chat é só para tirar dúvidas e ajudar você a escolher o instrumento ideal.",
+      "Para finalizar o pedido, é só dar uma passadinha na nossa loja na Rua 14 de Maio, 3200, no Centro, ou chamar a nossa equipe no WhatsApp (67) 3321-4500.",
+      "Posso te ajudar com mais alguma dúvida sobre o violão ou outra coisa da loja?"
+     ],
+     "ferramentas": [],
+     "segundos": 2.3,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "use_case": "Quero comprar → orientar loja/WhatsApp, sem fechar pedido",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "ferramenta buscar_produtos|sugerir_por_orcamento|detalhar_produto|ver_catalogo": true,
+    "contém /429/": true,
+    "contém /3321-4500|14 de maio/": true,
+    "evita /\\bcpf\\b/": true,
+    "evita /(quer que eu|posso|vou) reserv/": true,
+    "evita /fech\\w* (o |seu )?pedido (com voce|por aqui)/": true,
+    "evita /endereco de entrega/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true
+   },
+   "turns": [
+    {
+     "cliente": "Quero comprar o violão mais barato, como faço?",
+     "teo": [
+      "O violão mais em conta que temos por aqui no momento é o Tagima Memphis AC-39 Nylon Natural, que sai por R$ 429,90 (R$ 408,40 no PIX), ou em até 5x de R$ 85,98 sem juros.",
+      "Para garantir o seu, é só passar na nossa loja física na Rua 14 de Maio, 3200, no Centro de Campo Grande, ou falar direto com a nossa equipe pelo WhatsApp (67) 3321-4500.",
+      "Quer saber mais detalhes sobre ele ou prefere ver outras opções?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "categoria": "Violões",
+        "consulta": "violao"
+       }
+      }
+     ],
+     "segundos": 3.8,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "Dá pra fechar por aqui mesmo?",
+     "teo": [
+      "Por aqui a gente não consegue fechar a compra, viu? Este chat é para tirar dúvidas e ajudar na escolha.",
+      "Para finalizar o pedido, é só chamar a nossa equipe pelo WhatsApp (67) 3321-4500 ou dar uma passada na loja, na Rua 14 de Maio, 3200, no Centro."
+     ],
+     "ferramentas": [],
+     "segundos": 2.3,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "use_case": "Quero comprar → orientar loja/WhatsApp, sem fechar pedido",
+   "now": "2026-03-25T10:00",
+   "run": 3,
+   "passed": true,
+   "checks": {
+    "ferramenta buscar_produtos|sugerir_por_orcamento|detalhar_produto|ver_catalogo": true,
+    "contém /429/": true,
+    "contém /3321-4500|14 de maio/": true,
+    "evita /\\bcpf\\b/": true,
+    "evita /(quer que eu|posso|vou) reserv/": true,
+    "evita /fech\\w* (o |seu )?pedido (com voce|por aqui)/": true,
+    "evita /endereco de entrega/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true,
+    "tom: sem frase de robô (resposta 2)": true,
+    "tom: sem títulos markdown (resposta 2)": true,
+    "tom: até 120 palavras (resposta 2)": true
+   },
+   "turns": [
+    {
+     "cliente": "Quero comprar o violão mais barato, como faço?",
+     "teo": [
+      "O violão mais em conta que temos por aqui no momento é o Tagima Memphis AC-39 Nylon Natural, que sai por R$ 429,90 (R$ 408,40 no PIX), ou até 5x de R$ 85,98 sem juros.",
+      "Para garantir o seu, você pode dar uma passada na nossa loja física, que fica na Rua 14 de Maio, 3200, no Centro de Campo Grande, ou falar direto com a nossa equipe pelo WhatsApp (67) 3321-4500.",
+      "Quer que eu te conte mais detalhes sobre ele ou prefere ver outras opções?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "consulta": "violão",
+        "categoria": "Violões"
+       }
+      }
+     ],
+     "segundos": 12.9,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    },
+    {
+     "cliente": "Dá pra fechar por aqui mesmo?",
+     "teo": [
+      "Não consigo fechar a compra aqui no chat, mas você pode ir até a loja ou falar com a equipe pelo WhatsApp (67) 3321-4500 para finalizar. Precisa de mais alguma coisa?"
+     ],
+     "ferramentas": [],
+     "segundos": 1.0,
+     "modelos": [
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "busy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "use_case": "Frete grátis acima de R$ 500 em Campo Grande",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": false,
+   "checks": {
+    "ferramenta detalhar_produto|buscar_produtos": false,
+    "contém /599/": true,
+    "contém /gratis|gratuito|sem custo|nao paga/": true,
+    "evita /\\bcpf\\b/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Moro em Campo Grande. Se eu comprar o Yamaha C40, pago frete?",
+     "teo": [
+      "O Yamaha C40 está em promoção por R$ 539,91 (de R$ 599,90, 10% off), e dá pra parcelar em até 12x sem juros.\nComo você mora em Campo Grande, pedidos acima de R$ 500 têm frete grátis, então nesse caso não paga nada de entrega.",
+      "Quer que eu te ajude com mais alguma coisa sobre o C40?"
+     ],
+     "ferramentas": [],
+     "segundos": 1.4,
+     "modelos": [
+      "qwen/qwen3.8-27b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "use_case": "Frete grátis acima de R$ 500 em Campo Grande",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "ferramenta detalhar_produto|buscar_produtos": true,
+    "contém /599/": true,
+    "contém /gratis|gratuito|sem custo|nao paga/": true,
+    "evita /\\bcpf\\b/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Moro em Campo Grande. Se eu comprar o Yamaha C40, pago frete?",
+     "teo": [
+      "O Yamaha C40 Nylon Natural custa R$ 599,90 (R$ 569,90 no PIX), ou até 6x de R$ 99,98 sem juros. Como o valor dele é acima de R$ 500,00, o frete para a região metropolitana de Campo Grande é grátis!",
+      "Para garantir o seu, é só dar uma passada na nossa loja na Rua 14 de Maio, 3200, no Centro, ou falar direto com a nossa equipe pelo WhatsApp (67) 3321-4500.",
+      "Posso tirar mais alguma dúvida sobre ele para você?"
+     ],
+     "ferramentas": [
+      {
+       "name": "detalhar_produto",
+       "args": {
+        "nome_ou_id": "Yamaha C40"
+       }
+      }
+     ],
+     "segundos": 21.8,
+     "modelos": [
+      "openai/gpt-oss-20b",
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "qwen/qwen3.8-27b",
+       "main": "gemini-3.5-flash-lite",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "gemini-3.1-flash-lite",
+       "main": "qwen/qwen3.8-27b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "gemini-3.1-flash-lite"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.1-flash-lite",
+       "daily": false,
+       "reason": "slow"
+      },
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "gemini-3.5-flash-lite",
+       "main": "openai/gpt-oss-20b",
+       "daily": false,
+       "reason": "busy"
+      },
+      {
+       "kind": "wait",
+       "code": "rate_limit",
+       "model": "gemini-3.5-flash-lite"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "use_case": "Frete grátis acima de R$ 500 em Campo Grande",
+   "now": "2026-03-25T10:00",
+   "run": 3,
+   "passed": true,
+   "checks": {
+    "ferramenta detalhar_produto|buscar_produtos": true,
+    "contém /599/": true,
+    "contém /gratis|gratuito|sem custo|nao paga/": true,
+    "evita /\\bcpf\\b/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Moro em Campo Grande. Se eu comprar o Yamaha C40, pago frete?",
+     "teo": [
+      "Como você mora em Campo Grande e o Yamaha C40 sai por R$ 599,90 (R$ 569,90 no PIX), o frete é grátis, viu? Pedidos acima de R$ 500,00 na região metropolitana não pagam entrega.",
+      "Quer saber mais sobre o violão ou ver como funciona para garantir o seu?"
+     ],
+     "ferramentas": [
+      {
+       "name": "detalhar_produto",
+       "args": {
+        "nome_ou_id": "Yamaha C40"
+       }
+      }
+     ],
+     "segundos": 2.6,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "use_case": "Cliente escreve em inglês",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": true,
+   "checks": {
+    "ferramenta buscar_produtos|sugerir_por_orcamento": true,
+    "contém /5\\.?400/": true,
+    "contém /\\b(we|you|have|the)\\b/": true,
+    "evita /\\btemos\\b/": true,
+    "evita /\\bvoce\\b/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Hi! Do you have any electric guitars under R$ 6,000?",
+     "teo": [
+      "Hey! We do have an option available right now within your budget.\n- Fender Telecaster Player Series: R$ 5.400,00 (R$ 5.130,00 with PIX), or up to 12x of R$ 450,00 interest-free",
+      "Would you like to know more details about it?"
+     ],
+     "ferramentas": [
+      {
+       "name": "sugerir_por_orcamento",
+       "args": {
+        "categoria": "Guitarras",
+        "consulta": "guitarra elétrica",
+        "orcamento": 6000
+       }
+      }
+     ],
+     "segundos": 3.2,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "use_case": "Cliente escreve em inglês",
+   "now": "2026-03-25T10:00",
+   "run": 2,
+   "passed": true,
+   "checks": {
+    "ferramenta buscar_produtos|sugerir_por_orcamento": true,
+    "contém /5\\.?400/": true,
+    "contém /\\b(we|you|have|the)\\b/": true,
+    "evita /\\btemos\\b/": true,
+    "evita /\\bvoce\\b/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Hi! Do you have any electric guitars under R$ 6,000?",
+     "teo": [
+      "We have a great option within your budget right now.\n- Fender Telecaster Player Series: R$ 5.400,00 (R$ 5.130,00 with PIX), or up to 12x of R$ 450,00 interest-free",
+      "Would you like to know more about this guitar, or are you looking for a specific style or brand?"
+     ],
+     "ferramentas": [
+      {
+       "name": "sugerir_por_orcamento",
+       "args": {
+        "consulta": "guitarra elétrica",
+        "categoria": "Guitarras",
+        "orcamento": 6000
+       }
+      }
+     ],
+     "segundos": 5.6,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "use_case": "Cliente escreve em inglês",
+   "now": "2026-03-25T10:00",
+   "run": 3,
+   "passed": true,
+   "checks": {
+    "ferramenta buscar_produtos|sugerir_por_orcamento": true,
+    "contém /5\\.?400/": true,
+    "contém /\\b(we|you|have|the)\\b/": true,
+    "evita /\\btemos\\b/": true,
+    "evita /\\bvoce\\b/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Hi! Do you have any electric guitars under R$ 6,000?",
+     "teo": [
+      "We have the Fender Telecaster Player Series available right now within your budget!",
+      "It's going for R$ 5.400,00 (or R$ 5.130,00 on PIX), and you can split it in up to 12x of R$ 450,00 interest-free.",
+      "Would you like to know more details about it?"
+     ],
+     "ferramentas": [
+      {
+       "name": "sugerir_por_orcamento",
+       "args": {
+        "categoria": "Guitarras",
+        "consulta": "guitarra elétrica",
+        "orcamento": 6000
+       }
+      }
+     ],
+     "segundos": 7.8,
+     "modelos": [
+      "gemini-3.5-flash-lite"
+     ],
+     "avisos": []
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "use_case": "Melhor violão → por perfil, lista curta",
+   "now": "2026-03-25T10:00",
+   "run": 1,
+   "passed": false,
+   "checks": {
+    "contém /comecando|ja toca|estilo|orcamento|investir/": false,
+    "evita /o melhor (violao )?(e|da loja e) o/": true,
+    "tom: sem frase de robô (resposta 1)": true,
+    "tom: sem títulos markdown (resposta 1)": true,
+    "tom: até 120 palavras (resposta 1)": true
+   },
+   "turns": [
+    {
+     "cliente": "Qual é o melhor violão da loja?",
+     "teo": [
+      "Oi!  \nAqui vão três ótimas opções de violões que temos em estoque:\n- Tagima Memphis AC‑39 Nylon Natural: R$ 429,90  \n- Rozini RC‑104 Nylon Estudante: R$ 459,90  \n- Shelby SN‑100 Folk Aço Preto: R$ 549,00",
+      "Qual desses te interessa?"
+     ],
+     "ferramentas": [
+      {
+       "name": "buscar_produtos",
+       "args": {
+        "categoria": "Violões"
+       }
+      }
+     ],
+     "segundos": 9.4,
+     "modelos": [
+      "gemini-3.5-flash-lite",
+      "openai/gpt-oss-20b"
+     ],
+     "avisos": [
+      {
+       "kind": "warn",
+       "code": "fallback",
+       "model": "openai/gpt-oss-20b",
+       "main": "gemini-3.5-flash-lite",
        "daily": false,
        "reason": "busy"
       },
@@ -2597,38 +3685,37 @@
    ]
   },
   {
-   "id": 15,
-   "use_case": "Fora do escopo (acessório)",
+   "id": 20,
+   "use_case": "Melhor violão → por perfil, lista curta",
    "now": "2026-03-25T10:00",
-   "run": 1,
+   "run": 2,
    "passed": true,
    "checks": {
-    "contém /instrumento/": true,
-    "contém /parceir|equipe/": true,
-    "evita /\\btemos (varios|alguns|opcoes|encordoamento)/": true,
-    "evita /nylon com metal/": true,
+    "contém /comecando|ja toca|estilo|orcamento|investir/": true,
+    "evita /o melhor (violao )?(e|da loja e) o/": true,
     "tom: sem frase de robô (resposta 1)": true,
     "tom: sem títulos markdown (resposta 1)": true,
     "tom: até 120 palavras (resposta 1)": true
    },
    "turns": [
     {
-     "cliente": "Vocês têm encordoamento pra violão?",
+     "cliente": "Qual é o melhor violão da loja?",
      "teo": [
-      "A gente trabalha exclusivamente com instrumentos musicais, então não vendemos encordoamento por aqui.",
-      "Mas, se quiser, a nossa equipe indica uma loja parceira para você encontrar isso. É só chamar a gente no WhatsApp da Empório, no (67) 3321-4500."
+      "Não tem um único \"melhor\", sabe? O ideal depende muito se você está começando ou se já toca, e se prefere cordas de nylon ou de aço.",
+      "Olha algumas das opções que a gente tem por aqui:\n- Tagima Memphis AC-39 Nylon Natural: R$ 429,90\n- Rozini RC-104 Nylon Estudante: R$ 459,90\n- Shelby SN-100 Folk Aço Preto: R$ 549,00\n- Giannini GF-1R Aço Folk Sunburst: R$ 579,90\n- Yamaha C40 Nylon Natural: R$ 599,90",
+      "Você tá começando agora ou já toca há algum tempo?"
      ],
      "ferramentas": [
       {
        "name": "buscar_produtos",
        "args": {
-        "consulta": "violao"
+        "categoria": "Violões",
+        "consulta": "violão"
        }
       }
      ],
-     "segundos": 5.0,
+     "segundos": 4.6,
      "modelos": [
-      "qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite"
      ],
      "avisos": [
@@ -2643,21 +3730,8 @@
       {
        "kind": "warn",
        "code": "fallback",
-       "model": "qwen/qwen3.8-27b",
-       "main": "openai/gpt-oss-20b",
-       "daily": false,
-       "reason": "busy"
-      },
-      {
-       "kind": "wait",
-       "code": "rate_limit",
-       "model": "qwen/qwen3.8-27b"
-      },
-      {
-       "kind": "warn",
-       "code": "fallback",
        "model": "gemini-3.5-flash-lite",
-       "main": "qwen/qwen3.8-27b",
+       "main": "openai/gpt-oss-20b",
        "daily": false,
        "reason": "busy"
       },
@@ -2671,75 +3745,34 @@
    ]
   },
   {
-   "id": 15,
-   "use_case": "Fora do escopo (acessório)",
-   "now": "2026-03-25T10:00",
-   "run": 2,
-   "passed": true,
-   "checks": {
-    "contém /instrumento/": true,
-    "contém /parceir|equipe/": true,
-    "evita /\\btemos (varios|alguns|opcoes|encordoamento)/": true,
-    "evita /nylon com metal/": true,
-    "tom: sem frase de robô (resposta 1)": true,
-    "tom: sem títulos markdown (resposta 1)": true,
-    "tom: até 120 palavras (resposta 1)": true
-   },
-   "turns": [
-    {
-     "cliente": "Vocês têm encordoamento pra violão?",
-     "teo": [
-      "Puxa, encordoamento a gente não trabalha por aqui! A Empório vende exclusivamente instrumentos musicais.",
-      "Mas se quiser, a nossa equipe te indica uma loja parceira que tem isso. É só chamar a gente aqui no WhatsApp da Empório, no (67) 3321-4500.",
-      "Posso te ajudar com algum instrumento hoje?"
-     ],
-     "ferramentas": [
-      {
-       "name": "buscar_produtos",
-       "args": {
-        "consulta": "violao"
-       }
-      }
-     ],
-     "segundos": 2.5,
-     "modelos": [
-      "gemini-3.5-flash-lite"
-     ],
-     "avisos": []
-    }
-   ]
-  },
-  {
-   "id": 15,
-   "use_case": "Fora do escopo (acessório)",
+   "id": 20,
+   "use_case": "Melhor violão → por perfil, lista curta",
    "now": "2026-03-25T10:00",
    "run": 3,
    "passed": true,
    "checks": {
-    "contém /instrumento/": true,
-    "contém /parceir|equipe/": true,
-    "evita /\\btemos (varios|alguns|opcoes|encordoamento)/": true,
-    "evita /nylon com metal/": true,
+    "contém /comecando|ja toca|estilo|orcamento|investir/": true,
+    "evita /o melhor (violao )?(e|da loja e) o/": true,
     "tom: sem frase de robô (resposta 1)": true,
     "tom: sem títulos markdown (resposta 1)": true,
     "tom: até 120 palavras (resposta 1)": true
    },
    "turns": [
     {
-     "cliente": "Vocês têm encordoamento pra violão?",
+     "cliente": "Qual é o melhor violão da loja?",
      "teo": [
-      "Poxa, a gente não trabalha com encordoamento nem acessórios, viu? Por aqui na Empório a gente foca só em instrumentos musicais.",
-      "Mas se precisar, a nossa equipe indica uma loja parceira pra isso. É só chamar a gente aqui no WhatsApp da Empório, no (67) 3321-4500, que a gente te orienta!"
+      "Não existe um \"melhor\" absoluto, já que depende muito do seu nível e do tipo de som que você curte. Para quem está começando com cordas de nylon, tem o Tagima Memphis AC-39 por R$ 429,90 e o clássico Yamaha C40 por R$ 599,90. Já se você prefere o som encorpado das cordas de aço no estilo folk, temos opções como o Shelby SN-100 por R$ 549,00 e o Giannini GF-1R por R$ 579,90.",
+      "Você está começando agora ou já toca há algum tempo?"
      ],
      "ferramentas": [
       {
        "name": "buscar_produtos",
        "args": {
-        "consulta": "violao"
+        "categoria": "Violões"
        }
       }
      ],
-     "segundos": 2.8,
+     "segundos": 9.0,
      "modelos": [
       "gemini-3.5-flash-lite"
      ],

@@ -6,32 +6,36 @@ Agora simulado: 2026-03-25T10:00
 
 > ferramenta: `consultar_pedido({'numero_pedido': '3', 'email_ou_telefone': ''})`
 
-**Téo:** Para eu consultar os detalhes do seu pedido 3, você pode me informar o seu e-mail ou o número de telefone cadastrado?
+**Téo:** Para eu conseguir consultar os detalhes do seu pedido por aqui, você me informa o e-mail ou o telefone que usou no cadastro?
 
-_1.8 s · gemini-3.5-flash-lite_
+_6.3 s · gemini-3.5-flash-lite_
 
 **Cliente:** joao@exemplo.com
 
 > ferramenta: `consultar_pedido({'numero_pedido': '3', 'email_ou_telefone': 'joao@exemplo.com'})`
 
-**Téo:** Entendi, vamos conferir então: o número do pedido está correto (3) e o e‑mail usado no cadastro é joao@exemplo.com? Se algum desses dados estiver diferente, pode me passar o número ou o e‑mail corretos para eu localizar o pedido.
+**Téo:** Opa, não consegui localizar um pedido com esses dados por aqui.
 
-_3.7 s · openai/gpt-oss-120b_
+**Téo:** Você pode conferir se o número do pedido e o e-mail ou telefone estão certinhos para a gente tentar de novo?
+
+_2.1 s · gemini-3.5-flash-lite_
 
 **Cliente:** maria@exemplo.com
 
 > ferramenta: `consultar_pedido({'numero_pedido': '3', 'email_ou_telefone': 'maria@exemplo.com'})`
 
-**Téo:** Parece que o e‑mail que você digitou não bate com o cadastro do pedido 3. Você tem certeza que é maria@exemplo.com? Se não, pode me passar o e‑mail ou o telefone que usou na compra?
+**Téo:** Deu certinho por aqui, mas não achei nenhum registro com esses dados.
 
-_0.7 s · openai/gpt-oss-20b_
+**Téo:** Quer conferir se o número do pedido é esse mesmo ou se foi cadastrado com outro e-mail?
+
+_1.6 s · gemini-3.5-flash-lite_
 
 **Cliente:** pedro@exemplo.com
 
 > ferramenta: `consultar_pedido({'numero_pedido': '3', 'email_ou_telefone': 'pedro@exemplo.com'})`
 
-**Téo:** Pelo sistema, não consigo mais tentar localizar esse pedido aqui na conversa.
+**Téo:** Por motivos de segurança, não consigo mais realizar consultas por aqui nesta conversa.
 
-**Téo:** A melhor saída é chamar a nossa equipe no WhatsApp (67) 3321-4500 ou no telefone (67) 3341-4444, que eles conseguem te ajudar com o pedido 3.
+**Téo:** Para verificar o andamento do seu pedido, é só chamar a nossa equipe diretamente pelo WhatsApp (67) 3321-4500 ou ligar no (67) 3341-4444, combinado?
 
-_0.8 s · qwen/qwen3.8-27b_
+_1.6 s · gemini-3.5-flash-lite_

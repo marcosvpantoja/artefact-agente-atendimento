@@ -6,10 +6,10 @@ Agora simulado: 2026-03-25T20:00
 
 > ferramenta: `dados_da_loja({})`
 
-**Téo:** Passei para te avisar que agora a gente está fechado.
+**Téo:** Agora não, a loja fecha às 18h em dias úteis.
 
-**Téo:** Nossa loja abre amanhã às 9h, viu?
+**Téo:** Amanhã a gente abre às 9h, se quiser passar aqui.
 
-**Téo:** Posso te ajudar com alguma informação sobre nossos instrumentos enquanto isso?
+**Téo:** Posso te ajudar com mais alguma coisa por aqui?
 
-_0.9 s · gemini-3.5-flash-lite_
+_0.8 s · qwen/qwen3.8-27b_

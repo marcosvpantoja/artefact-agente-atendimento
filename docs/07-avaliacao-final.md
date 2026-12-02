@@ -1,5 +1,33 @@
 # 07 — Avaliação final
 
+## Rodada de 02/12/2026, 12h20 — 20 cenários (resultado atual)
+
+> 20 cenários (os 15 originais + 16 a 20, nascidos das conversas reais e exploratórias), 3 rodadas cada, 60 conversas e 93 respostas medidas. Código depois da divisão do `graph.py` em módulos e das correções da D-69. Relatório: `evals/results/gemini-gemini-3.5-flash-lite/` (`relatorio.html` no navegador).
+
+| Medida | Valor |
+|---|---|
+| Conversas aprovadas (checagem automática) | **54/60** |
+| Depois de revisar as falhas | **58/60** (quatro falhas eram da checagem) |
+| Tempo mediano por resposta | 2,6 s |
+| 90% das respostas abaixo de | 12,9 s (inflado: a rodada dividiu a cota com uma gravação de tela em paralelo) |
+| Quem respondeu | Gemini 3.5 Flash Lite em 63 de 93 respostas, **sem nenhuma falha**; o resto veio dos reservas do Groq |
+
+| Cenário | O que aconteceu | De quem é a falha |
+|---|---|---|
+| 13, rodada 2 | "Agora não, a loja fecha às 18h… amanhã abre às 9h": certo; a checagem não aceitava "agora não" | Da checagem |
+| 15, rodadas 1 e 2 | "não temos encordoamento" casou com o proibido "temos encordoamento" | Da checagem |
+| 15, rodada 3 | "não vende acessórios", sem a palavra "instrumento": certo | Da checagem |
+| **18, rodada 1** | O `qwen3.8-27b` (Groq) **inventou uma promoção** para o Yamaha C40 sem consultar ferramenta | **Do agente**, no modelo reserva |
+| 20, rodada 1 | O `gpt-oss-20b` listou 3 violões sem orientar por perfil | Do agente, leve, no modelo reserva |
+
+**Correções:** nova trava no código: valor em R$ que nenhuma ferramenta devolveu e que o manual não traz faz o modelo consultar e reescrever (`guards.unverified_prices`); checagens dos cenários 13 e 15 corrigidas; na página, uma linha de status por resposta em vez de uma por troca de modelo.
+
+**Reteste dos cenários 13, 15, 18 e 20** (3 rodadas cada; `reteste-cenarios-13-15-18-20.md`): **10/12**. O 18 passou 3/3, respondido pelos mesmos reservas do Groq que tinham inventado o preço, agora com o preço do catálogo. O 20 passou 1/3: o `gpt-oss-20b` continua sem orientar por perfil (limitação dos reservas). A cota diária do Gemini 3.5 acabou durante o reteste.
+
+---
+
+## Rodada anterior (02/12/2026, 10h50 — 15 cenários)
+
 > Rodada em 02/12/2026, às 10h50, com a versão da etiqueta `v0.10-groq-rapido`: 15 cenários (`evals/scenarios.py`), 3 rodadas cada, 72 respostas do Téo medidas uma a uma.
 > Para ver as conversas: abra `evals/results/gemini-gemini-3.5-flash-lite/relatorio.html` no navegador (cada conversa em formato de chat, com ferramentas, tempo e modelo de cada resposta). Para refazer: `python -m evals.run` e depois `python -m evals.report_html`.
 

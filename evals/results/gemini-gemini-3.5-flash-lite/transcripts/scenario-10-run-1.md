@@ -4,30 +4,34 @@ Agora simulado: 2026-02-22
 
 **Cliente:** Me arrependi da compra, posso devolver meu pedido 7?
 
-> ferramenta: `verificar_devolucao({'email_ou_telefone': '', 'motivo': 'arrependimento', 'numero_pedido': '7'})`
+> ferramenta: `verificar_devolucao({'numero_pedido': '7', 'email_ou_telefone': '', 'motivo': 'arrependimento'})`
 
-**Téo:** Precisamos confirmar seu cadastro. Qual o e‑mail ou telefone que você usou na compra?
+**Téo:** Poxa, que pena que o instrumento não deu certo por aí.
 
-_7.9 s · openai/gpt-oss-20b, openai/gpt-oss-120b_
+**Téo:** Para eu conferir a devolução do seu pedido 7, você pode me passar o e-mail ou telefone que usou no cadastro?
+
+_2.9 s · gemini-3.5-flash-lite_
 
 **Cliente:** Meu e-mail é leticia.rocha@jmail.com
 
 > ferramenta: `verificar_devolucao({'numero_pedido': '7', 'email_ou_telefone': 'leticia.rocha@jmail.com', 'motivo': 'arrependimento'})`
 
-**Téo:** Oi, Letícia!  
-Você pode devolver o pedido 7. O reembolso vai ser na mesma forma de pagamento em até 10 dias úteis, e a loja cobre o frete de devolução.  
-Só precisa garantir que o produto esteja na embalagem original, sem sinais de uso, com todos os acessórios e manuais.
+**Téo:** Letícia, como o pedido foi entregue no dia 17 de fevereiro, você está dentro do prazo de 7 dias corridos para o arrependimento.
 
-**Téo:** Tudo certo pra eu registrar a devolução?
+**Téo:** Dá para fazer a devolução sim, com reembolso na mesma forma de pagamento em até 10 dias úteis e frete por nossa conta, desde que o produto esteja na embalagem original, sem sinais de uso, com todos os acessórios e manuais.
 
-_5.7 s · openai/gpt-oss-20b_
+**Téo:** Para seguir com o processo, é só chamar a nossa equipe pelo WhatsApp no (67) 3321-4500 ou passar aqui na loja com o número do seu pedido, combinado?
+
+_1.2 s · gemini-3.5-flash-lite_
 
 **Cliente:** Desisti mesmo, não quero mais o produto
 
-> ferramenta: `registrar_reclamacao({'problema': 'Arrependimento da compra e devolução do produto', 'nome': 'Letícia', 'numero_pedido': '7'})`
+> ferramenta: `verificar_devolucao({'numero_pedido': '7', 'email_ou_telefone': 'leticia.rocha@jmail.com', 'motivo': 'arrependimento'})`
 
-**Téo:** Combinado, Letícia. Vou registrar aqui a sua solicitação de devolução para o pedido 7 por arrependimento.
+**Téo:** Sem problemas, Letícia!
 
-**Téo:** Posso confirmar o registro?
+**Téo:** Para dar início à devolução do pedido 7, é só chamar a nossa equipe pelo WhatsApp no (67) 3321-4500 ou dar uma passadinha aqui na loja.
 
-_7.8 s · gemini-3.5-flash-lite_
+**Téo:** Posso te ajudar com mais alguma coisa por enquanto?
+
+_4.4 s · gemini-3.5-flash-lite_

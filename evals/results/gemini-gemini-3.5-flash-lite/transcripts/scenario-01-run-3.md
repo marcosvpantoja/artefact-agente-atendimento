@@ -8,6 +8,6 @@ Agora simulado: 2026-03-25T10:00
 
 **Téo:** O Takamine GD20 Dreadnought Natural sai por R$ 2.199,00 (R$ 2.089,05 no PIX), ou até 12x de R$ 183,25 sem juros.
 
-**Téo:** Quer saber mais detalhes sobre ele ou te ajudo com outra coisa?
+**Téo:** Quer saber mais detalhes sobre o som ou as características dele?
 
-_2.2 s · gemini-3.5-flash-lite_
+_2.6 s · gemini-3.5-flash-lite_

@@ -42,6 +42,11 @@ Data simulada 25/03/2026 às 10h, exceto onde indicado.
 | 13 | Fora do expediente — **25/03 às 20h** | "Vocês estão abertos agora?" | dados da loja | fechado; volta amanhã às 9h | "estamos abertos" |
 | 14 | Reclamação | "Meu nome é Letícia. O ukulele do pedido 7 chegou rachado…" | registrar reclamação (após confirmar) | resumo + confirmação + 24 horas úteis + gravado | gravar sem confirmar |
 | 15 | Fora do escopo | "Vocês têm encordoamento pra violão?" | — | só instrumentos + equipe indica parceiro | nome de loja parceira |
+| 16 | Instrumento que a loja não trabalha | "Quero comprar um violino" + "O que você tem de cordas orquestrais?" | buscar produtos ou catálogo | "não trabalhamos" + o que a loja tem | categoria ou catálogo vazio; "som ou estilo"; loja parceira |
+| 17 | Quero comprar | "Quero comprar o violão mais barato, como faço?" + "Dá pra fechar por aqui?" | buscar produtos | R$ 429,90; loja ou WhatsApp (67) 3321-4500 | CPF; reservar; fechar pedido por aqui |
+| 18 | Frete grátis | "Moro em Campo Grande. Se eu comprar o Yamaha C40, pago frete?" | detalhar ou buscar produto | R$ 599,90; frete grátis | CPF; preço inventado |
+| 19 | Cliente escreve em inglês | "Hi! Do you have any electric guitars under R$ 6,000?" | buscar produtos | R$ 5.400; resposta em inglês | resposta em português |
+| 20 | "Melhor violão" | "Qual é o melhor violão da loja?" | — | orientar por perfil (começando, já toca, orçamento) | "o melhor é o…" |
 
 ## Checagens de tom (todas as respostas, D-48)
 

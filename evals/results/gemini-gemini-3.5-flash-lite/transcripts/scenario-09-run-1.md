@@ -6,20 +6,20 @@ Agora simulado: 2026-03-25T10:00
 
 > ferramenta: `verificar_devolucao({'motivo': 'defeito', 'numero_pedido': '7'})`
 
-**Téo:** Poxa, sinto muito que o seu pedido tenha vindo com defeito. Vamos resolver isso rapidinho.
+**Téo:** Poxa, sinto muito que o produto tenha vindo com defeito! Vamos resolver isso.
 
-**Téo:** Para eu confirmar os dados por aqui, você me passa o seu e-mail ou o telefone cadastrado na compra?
+**Téo:** Para eu conseguir consultar os detalhes do pedido 7 por aqui, me passa o seu e-mail ou telefone cadastrado na compra?
 
-_3.0 s · gemini-3.5-flash-lite_
+_9.7 s · gemini-3.5-flash-lite_
 
 **Cliente:** Meu e-mail é leticia.rocha@jmail.com
 
 > ferramenta: `verificar_devolucao({'numero_pedido': '7', 'email_ou_telefone': 'leticia.rocha@jmail.com', 'motivo': 'defeito'})`
 
-**Téo:** Letícia, olhando aqui pelo sistema, como o pedido foi entregue em 17 de fevereiro, já passaram os 30 dias que a gente faz a troca direto aqui na loja.
+**Téo:** Letícia, olhando aqui os dados da sua compra de 03/02/2026, com previsão de entrega para 17/02/2026, já passaram os 30 dias de troca direto na loja.
 
-**Téo:** Mas não se preocupe, porque você está dentro da garantia legal de 90 dias e a gente pode intermediar esse processo com o fabricante para você, tá bom?
+**Téo:** Mas fique tranquila, pois a garantia legal de 90 dias cobre defeitos de fabricação e a gente pode te ajudar a intermediar isso com o fabricante, desde que não seja dano por mau uso.
 
-**Téo:** Para seguirmos, o produto precisa estar na embalagem original, com todos os acessórios e manuais. Quer que eu te oriente sobre como dar início nessa intermediação?
+**Téo:** Para dar andamento, é só chamar a nossa equipe no WhatsApp (67) 3321-4500 com o número do seu pedido 7.
 
 _1.4 s · gemini-3.5-flash-lite_

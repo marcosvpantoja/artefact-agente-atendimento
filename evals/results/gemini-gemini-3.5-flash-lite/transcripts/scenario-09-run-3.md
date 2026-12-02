@@ -4,20 +4,22 @@ Agora simulado: 2026-03-25T10:00
 
 **Cliente:** Quero devolver meu pedido 7, veio com defeito
 
-> ferramenta: `verificar_devolucao({'numero_pedido': '7', 'motivo': 'defeito'})`
+> ferramenta: `verificar_devolucao({'motivo': 'defeito', 'numero_pedido': '7'})`
 
-**Téo:** Poxa, sinto muito que tenha vindo com defeito! Pra gente ver isso direitinho pra você, me confirma por favor o e-mail ou o telefone que você usou no cadastro?
+**Téo:** Poxa, sinto muito que o produto tenha vindo com defeito!
 
-_3.8 s · gemini-3.5-flash-lite_
+**Téo:** Para eu conferir os detalhes da devolução do seu pedido, você pode me informar o e-mail ou o telefone que usou no cadastro?
+
+_9.0 s · gemini-3.5-flash-lite_
 
 **Cliente:** Meu e-mail é leticia.rocha@jmail.com
 
 > ferramenta: `verificar_devolucao({'numero_pedido': '7', 'email_ou_telefone': 'leticia.rocha@jmail.com', 'motivo': 'defeito'})`
 
-**Téo:** Letícia, o prazo de troca direto na loja já passou (30 dias da compra), mas a garantia legal de 90 dias cobre o defeito. Você pode acionar a garantia do fabricante e a Empório pode intermediar o processo.
+**Téo:** Letícia, olhando aqui pelo seu e-mail, como a compra foi feita em 03/02/2026 e a previsão de entrega era 17/02/2026, já passou o prazo de 30 dias para troca direta por defeito aqui na loja.
 
-**Téo:** Para isso, o produto precisa estar na embalagem original, sem sinais de uso, com todos os acessórios e manuais. Itens personalizados, de “venda final” e boquilhas não são aceitos.
+**Téo:** Mas não se preocupe, o seu produto ainda está dentro da garantia legal de 90 dias! Nesse caso, a gente pode intermediar o processo junto com o fabricante para você.
 
-**Téo:** Quer que eu abra a solicitação de garantia para você ou tem mais alguma dúvida?
+**Téo:** Para dar andamento, é só chamar a nossa equipe pelo WhatsApp no (67) 3321-4500 ou passar aqui na loja com o número do seu pedido, combinado?
 
-_1.3 s · openai/gpt-oss-120b_
+_2.0 s · gemini-3.5-flash-lite_

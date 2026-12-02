@@ -6,8 +6,10 @@ Agora simulado: 2026-03-25T20:00
 
 > ferramenta: `dados_da_loja({})`
 
-**Téo:** Oi! Hoje já encerramos o expediente – a loja volta a atender amanhã às 9h.
+**Téo:** Oi!  
+A loja está fechada agora.  
+Reabre amanhã às 9h.
 
-**Téo:** Precisa de alguma informação sobre instrumentos ou quer marcar algo para quando abrirmos?
+**Téo:** Precisa de algo mais?
 
-_5.0 s · openai/gpt-oss-120b_
+_0.6 s · openai/gpt-oss-20b_

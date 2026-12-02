@@ -6,36 +6,32 @@ Agora simulado: 2026-03-25T10:00
 
 > ferramenta: `consultar_pedido({'email_ou_telefone': '', 'numero_pedido': '3'})`
 
-**Téo:** Para eu consultar os detalhes do pedido 3, você pode me informar o e-mail ou o telefone que usou no cadastro?
+**Téo:** Preciso do e‑mail ou telefone cadastrado no pedido para poder consultar. Pode me informar?
 
-_2.1 s · gemini-3.5-flash-lite_
+_1.6 s · openai/gpt-oss-120b_
 
 **Cliente:** joao@exemplo.com
 
 > ferramenta: `consultar_pedido({'numero_pedido': '3', 'email_ou_telefone': 'joao@exemplo.com'})`
 
-**Téo:** Não consegui localizar um pedido com esses dados por aqui.
+**Téo:** Parece que não encontrei o pedido 3 com esse e‑mail. Pode confirmar se o número está correto ou se tem outro contato cadastrado?
 
-**Téo:** Você pode conferir se o número do pedido e o e-mail ou telefone estão certinhos?
-
-_0.9 s · gemini-3.5-flash-lite_
+_0.6 s · openai/gpt-oss-20b_
 
 **Cliente:** maria@exemplo.com
 
 > ferramenta: `consultar_pedido({'numero_pedido': '3', 'email_ou_telefone': 'maria@exemplo.com'})`
 
-**Téo:** Não encontrei nenhum pedido com esses dados.
+**Téo:** Ainda não achei o pedido 3 com esse e‑mail. Fica só mais uma tentativa: pode conferir o número do pedido ou me passar o telefone cadastrado?
 
-**Téo:** Dá uma conferida no número do pedido e no e-mail ou telefone cadastrados para a gente tentar de novo?
-
-_1.1 s · gemini-3.5-flash-lite_
+_0.9 s · qwen/qwen3.8-27b_
 
 **Cliente:** pedro@exemplo.com
 
 > ferramenta: `consultar_pedido({'numero_pedido': '3', 'email_ou_telefone': 'pedro@exemplo.com'})`
 
-**Téo:** Por segurança, esgotamos as tentativas por aqui.
+**Téo:** Por questões de segurança, atingimos o limite de tentativas por aqui.
 
-**Téo:** Para ver os detalhes do seu pedido, é só chamar a nossa equipe no WhatsApp (67) 3321-4500 ou pelo telefone (67) 3341-4444, combinado?
+**Téo:** Para ver os detalhes do seu pedido, é só chamar a nossa equipe pelo WhatsApp no (67) 3321-4500 ou ligar no (67) 3341-4444. Eles te ajudam rapidinho!
 
-_1.1 s · gemini-3.5-flash-lite_
+_7.5 s · gemini-3.5-flash-lite_

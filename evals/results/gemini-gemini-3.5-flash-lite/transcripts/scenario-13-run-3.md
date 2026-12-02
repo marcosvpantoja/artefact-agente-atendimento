@@ -6,8 +6,10 @@ Agora simulado: 2026-03-25T20:00
 
 > ferramenta: `dados_da_loja({})`
 
-**Téo:** Pela hora, nossa loja física e o atendimento por aqui já fecharam, mas a gente volta amanhã às 9h.
+**Téo:** Oi!  
+A loja está fechada agora.  
+Reabre amanhã às 9h.
 
-**Téo:** Se precisar de alguma informação enquanto isso, é só mandar aqui que eu te ajudo!
+**Téo:** Precisa de algo mais?
 
-_1.0 s · gemini-3.5-flash-lite_
+_1.6 s · openai/gpt-oss-20b_

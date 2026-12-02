@@ -4,13 +4,17 @@ Agora simulado: 2026-03-25T10:00
 
 **Cliente:** Quanto custa o violão?
 
-> ferramenta: `buscar_produtos({'categoria': 'Violões'})`
+> ferramenta: `buscar_produtos({'consulta': 'violão', 'categoria': 'Violões'})`
 
-**Téo:** Temos várias opções de violões por aqui, olha só alguns modelos disponíveis:
-- Tagima Memphis AC-39 Nylon Natural: R$ 429,90 (R$ 408,40 no PIX), ou até 5x de R$ 85,98 sem juros
-- Shelby SN-100 Folk Aço Preto: R$ 549,00 (R$ 521,55 no PIX), ou até 6x de R$ 91,50 sem juros
-- Yamaha C40 Nylon Natural: R$ 599,90 (R$ 569,90 no PIX), ou até 6x de R$ 99,98 sem juros
+**Téo:** A gente trabalha com vários modelos de violão, com preços bem variados.
 
-**Téo:** Você prefere um violão de nylon ou de aço, ou está buscando algum modelo específico?
+**Téo:** Dá uma olhada em algumas opções que temos por aqui:
+- Tagima Memphis AC-39 Nylon Natural: R$ 429,90
+- Rozini RC-104 Nylon Estudante: R$ 459,90
+- Shelby SN-100 Folk Aço Preto: R$ 549,00
+- Giannini GF-1R Aço Folk Sunburst: R$ 579,90
+- Yamaha C40 Nylon Natural: R$ 599,90
 
-_7.3 s · gemini-3.1-flash-lite_
+**Téo:** Você prefere violão com cordas de nylon ou de aço?
+
+_6.9 s · gemini-3.5-flash-lite_
