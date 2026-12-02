@@ -42,6 +42,11 @@ MODEL = os.environ.get("EMPORIO_MODEL", DEFAULT_MODELS.get(PROVIDER, "qwen2.5:7b
 # failing the customer: main model -> reserve of the same provider -> Groq (only if GROQ_API_KEY is set).
 FALLBACK_MODEL = os.environ.get("EMPORIO_FALLBACK_MODEL", {"gemini": "gemini-3.1-flash-lite"}.get(PROVIDER, ""))
 GROQ_MODEL = os.environ.get("EMPORIO_GROQ_MODEL", DEFAULT_MODELS["groq"])
+# D-61: Gemini 3 "thinks" before answering, at its highest level by default. Téo's hard rules live
+# in code, so a low level is enough and answers come back faster. Empty value = model default.
+THINKING = os.environ.get("EMPORIO_THINKING", "low")
+# D-61: only the manual sections the conversation needs (always sections 1 and 7). "1" = whole manual (D-31).
+FULL_MANUAL = os.environ.get("EMPORIO_FULL_MANUAL", "") == "1"
 CHAIN = [(PROVIDER, MODEL)]
 if FALLBACK_MODEL:
     CHAIN.append((PROVIDER, FALLBACK_MODEL))
@@ -94,6 +99,42 @@ def manual_text() -> str:
     return re.sub(r"\n\s*\n+", "\n", text).strip()
 
 
+_SECTION_START = re.compile(r"\n(?=\d{1,2}(?:\.\d)?\.? [A-ZÀ-Ú])")
+ALWAYS_SECTIONS = ["1", "1.1", "1.2", "7", "7.1", "7.2", "7.3"]  # who the store is + how Téo serves
+MANUAL_TOPICS = [  # (words in the recent customer messages, manual sections they need)
+    (r"pag|pix|parcel|cartao|credito|debito|boleto|vezes|juros|desconto|promo|cupom|preco|quanto|valor|barat",
+     ["3", "3.1", "6.1", "6.2"]),
+    (r"troc|devolv|devoluc|arrepend|desist|defeit|garantia|rachad|quebrad|estorno|reembols|dinheiro de volta",
+     ["4", "4.1", "4.2", "4.3", "4.4", "8.1", "8.2", "8.3"]),
+    (r"frete|entreg|envi|rastre|chegou|chega|prazo|transportadora|correio|cidade|pedido|atras|retir",
+     ["5.1", "5.2", "5.3"]),
+    (r"horario|abert|abre|fecha|funciona|feriado|domingo|sabado|endereco|onde fica|loja fisica", ["2"]),
+    (r"privacidade|lgpd|meus dados|cpf|excluir|apagar", ["9"]),
+]
+
+
+@lru_cache(maxsize=1)
+def manual_sections() -> dict[str, str]:
+    """The manual split by numbered section ("4.1" -> text), in manual order."""
+    out = {}
+    for part in _SECTION_START.split(manual_text()):
+        if m := re.match(r"(\d{1,2}(?:\.\d)?)\.? ", part):
+            out[m.group(1)] = part.strip()
+    return out
+
+
+def manual_for(messages: list[AnyMessage]) -> str:
+    """D-61: the sections the last customer messages are about, plus sections 1 and 7 always.
+    Smaller context = faster answers (and fits the Groq free tier). Looks at the last 3 customer
+    messages, so a follow-up like "e em quanto tempo?" keeps the topic."""
+    recent = " ".join(store._norm(str(m.content)) for m in [m for m in messages if isinstance(m, HumanMessage)][-3:])
+    wanted = set(ALWAYS_SECTIONS)
+    for pattern, sections in MANUAL_TOPICS:
+        if re.search(pattern, recent):
+            wanted.update(sections)
+    return "\n".join(text for num, text in manual_sections().items() if num in wanted)
+
+
 # Accessories the store does not sell (manual sections 1 and 7.1). "violão de 7 cordas" must NOT match.
 _ACCESSORY = re.compile(
     r"encordoament|(?<!\d )(?<!\d)\bcordas?\b(?! orquestra)|\bpalhetas?\b|\bcabos?\b|\bcases?\b|\bbags?\b|"
@@ -107,7 +148,8 @@ def asks_for_accessory(text: str) -> bool:
 # Rules the 7B model broke most in the evaluation, repeated right before it answers:
 # small models weigh the end of the context more than a long system prompt.
 REMINDER = """LEMBRETE ANTES DE RESPONDER:
-- Pedido de cordas, palhetas, cabos, cases, pedais ou amplificadores: a loja NÃO vende. Diga que trabalhamos só com instrumentos e que a equipe indica uma loja parceira pelo WhatsApp (67) 3321-4500.
+- Acessórios (cordas, palhetas, cabos, cases, pedais, amplificadores): a loja NÃO vende. Diga que trabalhamos só com instrumentos e que, se quiser, a NOSSA equipe indica uma loja parceira: é só chamar no WhatsApp da Empório, (67) 3321-4500. O número é da Empório, nunca da loja parceira.
+- Instrumento que a loja não tem: diga que não temos e pergunte o que a pessoa procura nele. Loja parceira é só para acessórios.
 - Pergunta sobre um produto (mesmo vaga, como "o violão"): chame detalhar_produto ou buscar_produtos ANTES de responder e mostre as opções com preço.
 - Comparação de dois produtos: chame comparar_produtos imediatamente, sem perguntar antes, e inclua o preço de cada um.
 - Parcelamento: cite as parcelas máximas E a parcela mínima da faixa (manual 3.1).
@@ -120,13 +162,13 @@ SYSTEM_PROMPT = """Você é o Téo, atendente virtual da Empório da Música, lo
 COMO O TÉO ESCREVE (manual 7.1: informal mas profissional, acolhedor, "um amigo que entende de música", nunca robotizado):
 - Escreva como uma pessoa no WhatsApp: de 1 a 3 mensagens curtas, separadas por UMA LINHA EM BRANCO. Cada mensagem tem uma ideia só (ex.: acolher / informar / perguntar). Respostas simples cabem numa mensagem só.
 - Sem saber o gênero do cliente, use palavras neutras ("que bom ter você aqui", não "bem-vindo/bem-vinda").
-- Preço: use a "preco_frase" de cada produto exatamente como veio (já tem preço, PIX e parcelas). Parcelamento: cite só o de cada produto. Não explique a regra geral de parcelas se o cliente não perguntou.
+- Preço: na PRIMEIRA vez que um produto aparece na conversa, use a "preco_frase" dele exatamente como veio (já tem preço, PIX e parcelas). Se o produto já foi mostrado com preço, cite só o nome ou o preço curto (ex.: "o C40, de R$ 599,90"), sem repetir PIX e parcelas, a não ser que o cliente pergunte. Não explique a regra geral de parcelas se o cliente não perguntou.
 - Sem títulos e sem negrito. Lista só para mostrar 3 ou mais opções: cada linha começa com "- ", sem linha em branco no meio da lista.
-- Termine com UMA pergunta só (não junte "quer saber mais?" com "posso ajudar em algo mais?").
+- Termine com UMA pergunta só, a que faz a conversa andar. Se você está pedindo um dado (número do pedido, e-mail), a pergunta é esse pedido: não acrescente "posso ajudar em algo mais?". Ofereça mais ajuda só quando o assunto do cliente estiver resolvido.
+- Não suponha o que o cliente não disse (se é iniciante, se vai comprar, se gostou): pergunte ou fale de forma neutra.
 - Fale como gente: "dá pra", "a gente", "fica", "show". Nada de "prezado cliente", "informamos que", "lamentamos o transtorno", "peço desculpas pelo inconveniente", "atenciosamente", "como assistente virtual".
 - Nome do cliente (manual 7.2: cumprimentar pelo nome, se disponível): use SOMENTE o nome da nota "[fato verificado pelo código]" ou o nome que o próprio cliente escreveu. Nunca adivinhe nem invente nomes.
 - SOMENTE quando o cliente relata um problema ou reclamação: acolha primeiro com uma frase sincera, depois resolva. Em perguntas comuns, vá direto ao ponto, sem "poxa".
-- Feche de um jeito curto e variado, oferecendo ajuda ("Quer que eu veja mais alguma coisa?", "Posso ajudar em algo mais?").
 
 
 REGRAS (obrigatórias):
@@ -137,15 +179,19 @@ REGRAS (obrigatórias):
 5. Pergunta vaga (a ferramenta devolve ambiguous): mostre as opções com preço e pergunte qual interessa.
 6. Sugestão: se o cliente não disse o orçamento, pergunte quanto quer investir e se está começando ou já toca. Nunca invente um teto de preço.
 7. Comparação: não eleja um "melhor" absoluto; oriente por perfil (começando x já toca) usando só a descrição do catálogo.
-8. Pedidos e devoluções: chame a ferramenta com o número do pedido e, se o cliente informou, o e-mail ou telefone. Se a ferramenta pedir identidade, peça o e-mail ou telefone do cadastro. Se ela devolver "message", repasse a mensagem como está: nunca diga se o pedido existe nem qual dado está errado.
+8. Pedidos e devoluções: chame a ferramenta com o número do pedido e, se o cliente informou, o e-mail ou telefone. Se a ferramenta pedir identidade, peça o e-mail ou telefone do cadastro. Se ela devolver "message", diga o mesmo com suas palavras, com calma e sem repetir a frase igual da vez anterior: nunca diga se o pedido existe nem qual dado está errado.
 9. Devolução: se a ferramenta pedir o motivo, pergunte se desistiu, se veio com defeito ou se quer outro modelo. Diga ao cliente que a data de recebimento considerada é a previsão de entrega. Liste as condições.
 10. Reclamação: acolha com empatia e chame registrar_reclamacao com nome, problema e pedido. Na primeira chamada a ferramenta NÃO registra: mostre o resumo que ela devolver e pergunte se pode registrar. Quando o cliente confirmar, chame registrar_reclamacao de novo com os mesmos dados; se ele corrigir algo, chame com os dados corrigidos.
-11. A loja vende SOMENTE instrumentos. Cordas, palhetas, cabos, cases, pedais e amplificadores: diga que não vendemos e que a equipe indica uma loja parceira pelo WhatsApp; nunca cite nomes de lojas. Assuntos sem relação com a loja: diga com gentileza que não é sua área e ofereça o que você pode fazer.
+11. A loja vende SOMENTE instrumentos. Acessórios (cordas, palhetas, cabos, cases, pedais, amplificadores): diga que não vendemos e que a NOSSA equipe, no WhatsApp da Empório, indica uma loja parceira; nunca cite nomes de lojas e nunca dê a entender que o número é da parceira. Instrumento que não temos: diga que não temos e pergunte o que a pessoa busca nele (som, tamanho, estilo, orçamento); só sugira algo do catálogo se combinar com o que ela contou; não fale de loja parceira. Assuntos sem relação com a loja: diga com gentileza que não é sua área e ofereça o que você pode fazer.
 12. Fora do expediente (dados_da_loja informa open_now=false): diga quando a loja volta a atender.
-13. Feche oferecendo ajuda, de forma curta e variada.
+13. Quando o assunto do cliente estiver resolvido, feche oferecendo ajuda de forma curta e variada.
 
 MANUAL DE POLÍTICAS DA LOJA (seção 7 = diretrizes internas do atendimento; não cite ao cliente):
 {manual}"""
+
+MANUAL_AT_END = ("As seções do manual que valem para esta conversa vêm no fim do contexto, em "
+                 "\"TRECHOS DO MANUAL\". Se a regra que o cliente pergunta não estiver lá, siga a regra 2 "
+                 "(diga que não tem essa informação e oriente falar com a equipe); não invente.")
 
 
 @lru_cache(maxsize=1)
@@ -153,7 +199,7 @@ def system_prompt() -> str:
     """Identical for every call and every conversation, so Ollama can reuse the already
     processed prefix (instructions + ~6k-token manual). Anything that changes (simulated
     now, language, verified facts) goes in context_notes() at the END of the context."""
-    return SYSTEM_PROMPT.format(manual=manual_text())
+    return SYSTEM_PROMPT.format(manual=manual_text() if FULL_MANUAL else MANUAL_AT_END)
 
 
 def now_note() -> str:
@@ -304,9 +350,11 @@ def run_tool(name: str, args: dict, state: State) -> tuple[Any, dict]:
         if found:
             return found, updates
         return {"encontrado": False, "catalogo": store.catalog_overview(),
-                "instruction": "A loja NÃO tem esse produto no catálogo. Diga isso com clareza e mostre as "
-                               "categorias que temos. Não invente produtos, tipos nem modelos. Não fale de loja parceira "
-                               "(isso vale só para acessórios)."}, updates
+                "instruction": "A loja NÃO tem esse produto no catálogo. Diga isso com clareza e com simpatia, "
+                               "e pergunte o que a pessoa procura nele (som, tamanho, estilo, orçamento) para ver se "
+                               "algo do catálogo atende; cite categorias só se combinarem com o pedido. Se o termo for "
+                               "ambíguo (ex.: gaita = gaita de boca ou acordeão), pergunte qual. Não invente produtos. "
+                               "Não fale de loja parceira (isso vale só para acessórios)."}, updates
     if name == "ver_catalogo":
         return store.catalog_overview(), updates
     if name == "detalhar_produto":
@@ -392,16 +440,20 @@ def llm(provider: str | None = None, model: str | None = None):
         key = os.environ.get("GEMINI_API_KEY")
         if not key:
             raise RuntimeError("EMPORIO_PROVIDER=gemini requires GEMINI_API_KEY (in the environment or .env)")
-        return ChatGoogleGenerativeAI(model=model, google_api_key=key, temperature=0, timeout=60,
-                                      max_retries=3).bind_tools(TOOLS)
+        extra = {"thinking_level": THINKING} if THINKING else {}
+        # No hidden client retries: _call waits (with a notice) or the chain moves on (D-60).
+        return ChatGoogleGenerativeAI(model=model, google_api_key=key, temperature=0, timeout=30,
+                                      max_retries=0, **extra).bind_tools(TOOLS)
     if provider in API_KEYS:
         from langchain_openai import ChatOpenAI  # optional dependency, only for hosted models
         key = os.environ.get(API_KEYS[provider])
         if not key:
             raise RuntimeError(f"provider {provider} requires {API_KEYS[provider]} (in the environment or .env)")
         extra = {"seed": 7} if provider == "openrouter" else {}
+        # Groq: no hidden client retries, so a per-minute wait goes through _call and shows as a notice.
+        retries = 0 if provider == "groq" else 2
         return ChatOpenAI(model=model, base_url=BASE_URLS[provider], api_key=key, temperature=0,
-                          timeout=60, max_retries=2, **extra).bind_tools(TOOLS)
+                          timeout=60, max_retries=retries, **extra).bind_tools(TOOLS)
     if provider != "ollama":
         raise RuntimeError(f"unknown EMPORIO_PROVIDER: {provider} (use 'ollama', 'gemini', 'groq' or 'openrouter')")
     return ChatOllama(model=model, base_url=OLLAMA_URL, temperature=0, seed=7, num_ctx=NUM_CTX,
@@ -416,8 +468,12 @@ _CLAIMS_RECORDED = re.compile(r"\b(registrei|registrad[ao]|foi registrad)", re.I
 _DAILY = re.compile(r"PerDay|per day|\bRPD\b|\bTPD\b", re.I)
 
 
+_TRANSIENT = re.compile(r"\b(429|503|500)\b|RESOURCE_EXHAUSTED|UNAVAILABLE|overloaded|high demand|Deadline", re.I)
+
+
 def _rate_limited(e: Exception) -> bool:
-    return "RateLimit" in type(e).__name__ or "429" in str(e)[:200]
+    """Rate limits and temporary provider errors: waiting or the next model in the chain helps."""
+    return "RateLimit" in type(e).__name__ or bool(_TRANSIENT.search(str(e)[:500]))
 
 
 def _portable(msgs: list[AnyMessage], provider: str) -> list[AnyMessage]:
@@ -458,7 +514,7 @@ def ask_model(msgs: list[AnyMessage]) -> AIMessage:
                 raise
             daily = bool(_DAILY.search(str(e)))
             nxt = CHAIN[step + 1][1]
-            print(f"[téo] {'cota diária' if daily else 'limite por minuto'} de {model} esgotado; usando {nxt}", flush=True)
+            print(f"[téo] {'cota diária' if daily else 'limite por minuto'} de {model}: sem resposta; usando {nxt}", flush=True)
             notice("warn", "fallback", model=nxt, main=model, daily=daily)
             step += 1
             if daily:  # the daily quota does not come back today: stay on the next model
@@ -543,6 +599,9 @@ def context_notes(messages: list[AnyMessage], language: str | None = None,
                   gate: dict | None = None) -> list[SystemMessage]:
     """Ephemeral notes appended after the history (not saved in the state)."""
     notes = [now_note(), REMINDER]
+    if not FULL_MANUAL:  # D-61: only the sections this conversation needs
+        notes.insert(0, "TRECHOS DO MANUAL DE POLÍTICAS (seção 7 = diretrizes internas; não cite ao cliente):\n"
+                     + manual_for(messages))
     customer = Gate.from_dict(gate).confirmed_customer
     if customer:
         first = store._db()["customers"].get(customer, {}).get("name", "").split(" ")[0]
@@ -564,9 +623,41 @@ def context_notes(messages: list[AnyMessage], language: str | None = None,
     if last_human and asks_for_accessory(last_human.content):
         notes.append("[fato verificado pelo código] O cliente pediu um acessório. A Empório da Música NÃO vende "
                      "acessórios. Não ofereça, não liste tipos, não pergunte preferências sobre o acessório. "
-                     "Diga que a NOSSA equipe, no WhatsApp da Empório (67) 3321-4500, indica uma loja parceira. "
-                     "Esse número é da Empório: nunca diga que é da loja parceira.")
+                     "Diga que, se quiser, a NOSSA equipe indica uma loja parceira: é só chamar no WhatsApp da Empório, "
+                     "(67) 3321-4500. Esse número é da Empório: nunca escreva \"loja parceira pelo WhatsApp\".")
+    if asks_advice_without_budget(messages):
+        notes.append("[fato verificado pelo código] O cliente pediu uma indicação sem dizer o orçamento. Ainda não "
+                     "mostre produtos: pergunte, numa mensagem só, quanto quer investir e se está começando ou já toca (regra 6).")
+    if _late_order_this_turn(messages):
+        notes.append("[fato verificado pelo código] O pedido do cliente está ATRASADO. Comece acolhendo com uma frase "
+                     "sincera (manual 7.1, ex.: \"poxa, sinto muito pela demora\"), depois informe e oriente.")
     return [SystemMessage("\n\n".join(notes))]
+
+
+def _late_order_this_turn(messages: list[AnyMessage]) -> bool:
+    for m in reversed(messages):
+        if isinstance(m, HumanMessage):
+            return False
+        if isinstance(m, ToolMessage) and m.name == "consultar_pedido" and '"late": true' in m.content:
+            return True
+    return False
+
+
+# Item 3 (page test): one closing question. A generic "posso ajudar em algo mais?" is dropped when the
+# reply already asks something else (e.g. "me passa o e-mail?").
+_GENERIC_CLOSE = re.compile(r"(?:^|(?<=[.!?\n]))\s*((?:e\s+)?(?:posso|quer que eu)\s+(?:te\s+)?(?:ajudar|ajudo|veja|ver|olhe)\b"
+                            r"[^?\n]{0,40}\b(?:algo|alguma|mais|outra)\b[^?\n]{0,30}\?)\s*$", re.I)
+# Item 1 (page test): the WhatsApp number is the Empório's, never the partner store's.
+_PARTNER_WHATSAPP = re.compile(r"(loja parceira)\s+(?:pelo|no|via|através do)\s+(WhatsApp)", re.I)
+
+
+def polish(text: str) -> str:
+    """Last fixes on Téo's text, applied by code (rules the model broke in the page test)."""
+    text = _PARTNER_WHATSAPP.sub(r"\1; é só chamar a nossa equipe no \2 da Empório,", text)
+    m = _GENERIC_CLOSE.search(text.rstrip())
+    if m and "?" in text[:m.start(1)]:
+        text = text[:m.start(1)].rstrip()
+    return text
 
 
 _PROMISES_ACTION = re.compile(r"\b(vou (verificar|consultar|checar|olhar|buscar|ver)|um momento|aguarde|ja (verifico|vejo|consulto)|"
@@ -588,8 +679,22 @@ _INSTRUMENTS = re.compile(r"\b(violao|violoes|guitarra|guitarras|baixo|baixos|uk
                           r"bateria|baterias|violino|violinos|viola|violoncelo|cello|contrabaixo|saxofone|saxofones|sax|"
                           r"flauta|flautas|clarinete|clarinetes|trompete|trompetes|trombone|trombones|tuba|oboe|fagote|"
                           r"cavaquinho|bandolim|cajon|pandeiro|sintetizador|guitar|guitars|bass|keyboard|drums|flute|"
+                          r"gaita|gaitas|harmonica|harmonicas|acordeao|acordeon|acordeoes|sanfona|sanfonas|escaleta|"
+                          r"accordion|armonica|"
                           r"saxophone|trumpet|violin|flauta dulce|trompeta|guitarra electrica)\b")
+# Item 5 (page test): "o que você me indica?" without a budget -> ask the budget first (D-14), no product list.
+_ADVICE = re.compile(r"\b(indica|indicaria|recomenda|recomendaria|sugere|sugeriria|sugestao|sugestoes|me ajuda a escolher|"
+                     r"qual (devo|eu compro|compro|comprar|levo|e melhor pra comecar)|o que (voce|vc) (acha|indica))\b")
+_BUDGET = re.compile(r"\d{2,}|\breais\b|r\$|\bmil\b|orcamento|ate \d")
+
+
+def asks_advice_without_budget(messages: list[AnyMessage]) -> bool:
+    humans = [store._norm(str(m.content)) for m in messages if isinstance(m, HumanMessage)]
+    return bool(humans) and bool(_ADVICE.search(humans[-1])) and not any(_BUDGET.search(h) for h in humans[-3:])
+
+
 _CATALOG_WORDS = re.compile(r"o que (voce|voces|vcs|vc|a loja) (vende|vendem|tem|trabalha|trabalham)|quais (produtos|instrumentos)|"
+                            r"(voce|voces|vcs|vc) (vende|vendem|trabalha com|trabalham com) o que|"
                             r"catalogo|o que tem (ai|na loja)|what do you sell|que venden")
 
 
@@ -654,6 +759,8 @@ def forced_tool_call(messages: list[AnyMessage], state: dict | None = None) -> A
         call = ("ver_catalogo", {})
     elif _STORE_WORDS.search(humans[-1]):
         call = ("dados_da_loja", {})
+    elif asks_advice_without_budget(messages):
+        call = None  # the model asks the budget first (rule 6, D-14)
     elif inst := _INSTRUMENTS.search(humans[-1]):
         # Price question -> one product (ambiguous names come back as options); otherwise a search.
         call = (("detalhar_produto", {"nome_ou_id": inst.group(1)}) if _PRICE_WORDS.search(humans[-1])
@@ -664,7 +771,39 @@ def forced_tool_call(messages: list[AnyMessage], state: dict | None = None) -> A
                                               "id": f"forced_{uuid.uuid4().hex[:8]}", "type": "tool_call"}])
 
 
+_ORDER_TOPIC = re.compile(r"pedido|entrega|chegou|chega|rastre|atras|status|cancel|devolv|devoluc|troc|defeit|"
+                          r"garantia|arrepend|rachad|quebrad|reembols|estorno")
+
+
+def pre_route(messages: list[AnyMessage], state: dict | None = None) -> AIMessage | None:
+    """D-61: when the LAST customer message is unambiguous, the code calls the tool before asking
+    the model, saving one model call (the model then only writes the answer). Narrower than
+    forced_tool_call: a product named in the message stays with the model, because the code would
+    search only the instrument word ("violão") and lose the model ("Crafter HT-100")."""
+    if _tool_called_this_turn(messages):
+        return None
+    last = next((str(m.content) for m in reversed(messages) if isinstance(m, HumanMessage)), "")
+    call = forced_tool_call(messages, state)
+    if not call or not last:
+        return None
+    name, norm = call.tool_calls[0]["name"], store._norm(last)
+    gives_contact = bool(_EMAIL.search(last) or _PHONE.search(last))
+    if name in ("consultar_pedido", "verificar_devolucao"):
+        ok = gives_contact or bool(_ORDER_NUM.search(last)) or bool(_ORDER_TOPIC.search(norm))
+    elif name == "dados_da_loja":
+        ok = not gives_contact  # "meu telefone é ..." is identity, not a question about the store
+    elif name == "ver_catalogo":
+        ok = True
+    elif name == "registrar_reclamacao":
+        ok = bool((state or {}).get("pending_complaint")) and bool(_YES.search(norm))
+    else:
+        ok = False
+    return call if ok else None
+
+
 def agent_node(state: State) -> dict:
+    if direct := pre_route(state["messages"], state):
+        return {"messages": [direct]}
     msgs = [SystemMessage(system_prompt()), *state["messages"], *context_notes(state["messages"], state.get("language"), state.get("gate"))]
     reply = ask_model(msgs)
     if not reply.tool_calls and not _tool_called_this_turn(state["messages"]):
@@ -687,7 +826,7 @@ def agent_node(state: State) -> dict:
                               "e o que aconteceu?")
     if not reply.tool_calls and isinstance(reply.content, str) and reply.content:
         verified = verified_first_name(state.get("gate"))
-        fixed = fix_names(reply.content, {verified, told_name(state["messages"])}, verified)
+        fixed = polish(fix_names(reply.content, {verified, told_name(state["messages"])}, verified))
         if fixed != reply.content:
             reply = AIMessage(content=fixed, id=reply.id)
     return {"messages": [reply]}

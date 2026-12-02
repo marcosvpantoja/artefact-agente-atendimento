@@ -176,3 +176,24 @@ Interrompidas por cota esgotada: devolução por arrependimento (22/02), pedido 
 ## Transcrição
 
 A transcrição completa, balão a balão, está nas tabelas acima, com as listas de produtos resumidas entre parênteses.
+
+## Depois das correções (D-63) · reteste em 02/12, ~03h30
+
+Mesmas conversas 02 a 07 e o caso da gaita, rodadas de novo com o modelo reserva Gemini 3.1 Flash Lite (a cota do principal estava esgotada).
+
+| # | Problema | Antes | Depois | Situação |
+|---|---|---|---|---|
+| 1 | WhatsApp atribuído à loja parceira | "Nossa equipe indica uma loja parceira pelo WhatsApp (67) 3321-4500" | "é só chamar nossa equipe aqui no WhatsApp, no (67) 3321-4500, que a gente te ajuda com isso" | Corrigido |
+| 2 | Erro técnico dentro do balão | "(GoogleRateLimitError)" no balão, até 96 s | linha de status fora do balão; primeira resposta com troca de modelo em 3 s (era 71 s) | Corrigido (D-60) |
+| 3 | "Posso ajudar em algo mais?" no meio do fluxo | após pedir e-mail (06, 07, 08) | ao pedir dados, só a pergunta do dado; a oferta de ajuda aparece quando o assunto fecha | Corrigido |
+| 4 | Frase de preço repetida | C40 e C70 com preço completo de novo na 2ª resposta (04) | 2ª resposta da comparação sem repetir preço | Corrigido |
+| 5 | Sugestão antes do orçamento | lista de violões já na 1ª resposta (03) | "quanto você pretende investir e se está começando?"; depois 3 opções variando a faixa, sem o violão elétrico | Corrigido |
+| 6 | Erro de identidade repetido igual | mesma frase duas vezes (07) | frases diferentes a cada tentativa, sem dizer qual dado está errado; bloqueio na 3ª | Corrigido |
+| 7 | Supor o que o cliente não disse | "para começar a tocar" antes de saber (04) | pergunta "começar ou já toca há algum tempo?" | Corrigido |
+| 8 | Sem acolhimento no atraso | informava direto (06) | "Poxa, Ana, sinto muito pela demora na entrega do seu Kala KA-C" | Corrigido |
+| 9 | Gaita descartada | sem consulta, loja parceira, fechou a conversa | consultou o catálogo; "gaita de boca ou acordeão?" e pergunta sobre o som e estilo; sem loja parceira | Corrigido |
+
+**Novos pontos vistos no reteste (menores, não corrigidos):**
+- "Como sou um assistente virtual…" ao explicar o bloqueio (07): frase de robô que o manual 7.1 evita.
+- "vou pedir para nossa equipe verificar…" no atraso (06): o Téo não aciona a equipe; promessa que ele não cumpre. O certo é orientar o cliente a chamar a equipe (o que ele também fez na mesma resposta).
+- Pergunta vaga sobre violão ainda mostra 5 opções (regra D-09, mantida).

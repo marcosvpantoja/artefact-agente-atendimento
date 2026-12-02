@@ -227,3 +227,79 @@ def test_price_lines_without_marker_stay_in_one_message():
             "Prefere nylon ou aço?")
     assert split_messages(text) == ["Separei algumas opções:\nTagima: R$ 429,90\nShelby: R$ 549,00\nYamaha: R$ 599,90",
                                     "Prefere nylon ou aço?"]
+
+
+# ---- D-61: faster answers (direct tool call, manual sections by topic)
+from langchain_core.messages import AIMessage, HumanMessage  # noqa: E402
+
+def test_pre_route_calls_order_tool_when_the_last_message_gives_the_contact():
+    msgs = [HumanMessage("Meu pedido 8 não chegou"), AIMessage("Me passa o e-mail do cadastro?"),
+            HumanMessage("anacarol.ferreira@coldmail.com")]
+    assert graph.pre_route(msgs, {}).tool_calls[0]["name"] == "consultar_pedido"
+
+
+def test_pre_route_leaves_unrelated_follow_ups_to_the_model():
+    msgs = [HumanMessage("Pedido 8, anacarol.ferreira@coldmail.com"), AIMessage("Achei seu pedido."),
+            HumanMessage("Valeu! E vocês têm guitarra?")]
+    assert graph.pre_route(msgs, {}) is None  # order data is old; product search stays with the model
+
+
+def test_pre_route_keeps_named_products_with_the_model():
+    assert graph.pre_route([HumanMessage("Quanto tá o violão Crafter HT-100?")], {}) is None
+
+
+def test_pre_route_store_info_and_catalog():
+    assert graph.pre_route([HumanMessage("Vocês estão abertos agora?")], {}).tool_calls[0]["name"] == "dados_da_loja"
+    assert graph.pre_route([HumanMessage("Vocês vendem o quê?")], {}).tool_calls[0]["name"] == "ver_catalogo"
+    assert graph.pre_route([HumanMessage("meu telefone é (67) 99123-4567")], {}) is None
+
+
+def test_manual_for_always_has_service_rules_and_adds_the_topic():
+    base = graph.manual_for([HumanMessage("Oi")])
+    assert "7.1 Diretrizes" in base and "4.1 Direito de Arrependimento" not in base
+    ret = graph.manual_for([HumanMessage("Me arrependi, posso devolver?")])
+    assert "4.1 Direito de Arrependimento" in ret and "8.1 Garantia Legal" in ret
+    assert "5.2 Entregas para Outras Cidades" in graph.manual_for([HumanMessage("Quanto fica o frete pra Dourados?")])
+
+
+def test_notice_lines_are_outside_bubbles_and_escaped():
+    from emporio import notices
+    line = notices.html_line({"kind": "warn", "code": "fallback", "daily": True,
+                              "main": "gemini-3.5-flash-lite", "model": "gemini-3.1-flash-lite"})
+    assert 'class="teo-notice teo-notice--warn"' in line and "gemini-3.1-flash-lite" in line
+    err = notices.html_line({"kind": "error", "code": "model_error", "error": "<x>"}, "en")
+    assert "No reply" in err and "&lt;x&gt;" in err
+
+
+# ---- Page-test corrections (docs/06-teste-na-pagina.md, items 1, 3, 5, 8, 9)
+
+def test_polish_drops_generic_closing_when_another_question_is_asked():
+    assert graph.polish("Me passa o e-mail do cadastro?\n\nPosso ajudar em algo mais?") == "Me passa o e-mail do cadastro?"
+    done = "Seu pedido foi entregue.\n\nPosso te ajudar com mais alguma coisa?"
+    assert graph.polish(done) == done  # topic solved: offering help is fine
+
+
+def test_polish_never_gives_the_whatsapp_to_the_partner_store():
+    out = graph.polish("Nossa equipe indica uma loja parceira pelo WhatsApp (67) 3321-4500.")
+    assert "parceira pelo WhatsApp" not in out and "WhatsApp da Empório" in out
+
+
+def test_advice_without_budget_asks_the_budget_first():
+    msgs = [HumanMessage("Oi! Quero começar a tocar violão, o que você me indica?")]
+    assert graph.asks_advice_without_budget(msgs) and graph.forced_tool_call(msgs) is None
+    assert not graph.asks_advice_without_budget([HumanMessage("Uns 800 reais"), HumanMessage("o que você indica?")])
+
+
+def test_harmonica_and_accordion_force_a_catalog_search():
+    for q in ("Eu queria uma gaita", "Vocês têm acordeão?", "tem sanfona?"):
+        assert graph.forced_tool_call([HumanMessage(q)]).tool_calls[0]["name"] == "buscar_produtos"
+    out, _ = graph.run_tool("buscar_produtos", {"consulta": "gaita"}, {})
+    assert out["encontrado"] is False and "pergunte o que a pessoa procura" in out["instruction"]
+
+
+def test_late_order_note_asks_for_empathy_first():
+    from langchain_core.messages import ToolMessage
+    msgs = [HumanMessage("pedido 8, anacarol.ferreira@coldmail.com"),
+            AIMessage("", tool_calls=[{"name": "consultar_pedido", "args": {}, "id": "c1", "type": "tool_call"}]),
+            ToolMessage('{"late": true}', tool_call_id="c1", name="consultar_pedido")]
+    assert "ATRASADO" in graph.context_notes(msgs)[0].content
