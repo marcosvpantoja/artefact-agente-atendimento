@@ -87,11 +87,8 @@ def respond(message: str, history: list, session: dict):
     if any(n["kind"] == "error" for n in found):
         yield "", history + status, session  # no error text inside Téo's bubble
         return
-    if show_tools and calls:
-        lines = "\n".join(f"- `{c['name']}` {c['args']}" for c in calls)
-        history.append({"role": "assistant", "content": lines,
-                        "metadata": {"title": f"{t['tools_title']}: " + ", ".join(dict.fromkeys(c['name'] for c in calls)),
-                                     "status": "done"}})
+    if show_tools and calls:  # status-line pattern, on top of Téo's reply (D-62)
+        history.append({"role": "assistant", "content": notices.tools_line(calls, lang)})
     # One message at a time, with "typing…" in between, like a person on WhatsApp (D-55).
     for i, part in enumerate(answers):
         if i:
@@ -228,6 +225,8 @@ html, body, gradio-app, .gradio-container { background: var(--teo-bg) !important
 #chat .message.bot .teo-notice .teo-notice__text { color: var(--teo-fg) !important; }
 #chat .message.bot .teo-notice--warn .teo-notice__icon { color: var(--teo-detail) !important; }
 #chat .message.bot .teo-notice--wait .teo-notice__icon { color: var(--teo-muted) !important; }
+#chat .message.bot .teo-notice--tools .teo-notice__icon { color: var(--teo-muted) !important; }
+#chat .bot-row:has(.teo-notice--tools) + .bot-row { margin-top: var(--teo-space-2) !important; }
 #chat .message.bot .teo-notice--error .teo-notice__icon, #chat .message.bot .teo-notice--error .teo-notice__text { color: var(--teo-danger) !important; }
 #chat .message-row + .bot-row:has(.teo-notice), #chat .bot-row:has(.teo-notice) + .message-row { margin-top: var(--teo-gap-turn) !important; }
 #chat .bot-row:has(.teo-notice) + .bot-row .avatar-container { visibility: visible !important; }

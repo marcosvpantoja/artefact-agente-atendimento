@@ -58,3 +58,4 @@
 .teo-notice__text { color: var(--teo-fg); }
 .teo-notice--error .teo-notice__text { color: var(--teo-danger); }
 .teo-notice--time { color: var(--teo-muted); }
+.teo-notice--tools .teo-notice__icon::before { content: "✓"; font-size: 9px; }

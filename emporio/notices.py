@@ -76,3 +76,18 @@ def when(dt: datetime, lang: str = "pt-BR") -> str:
 def time_line(dt: datetime, lang: str = "pt-BR") -> str:
     """The date and time once, at the top of the conversation (.teo-notice--time)."""
     return f'<div class="teo-notice teo-notice--time"><span>{html.escape(when(dt, lang))}</span></div>'
+
+
+TOOLS_LABEL = {"pt-BR": "Ferramentas consultadas", "en": "Tools checked", "es": "Herramientas consultadas"}
+
+
+def _call_text(c: dict) -> str:
+    args = ", ".join(str(v) for v in (c.get("args") or {}).values() if v not in ("", None))
+    return f"{c['name']}({args})" if args else c["name"]
+
+
+def tools_line(calls: list[dict], lang: str = "pt-BR") -> str:
+    """Tools Téo checked for this reply, in the status-line pattern, above his bubbles (D-62)."""
+    detail = html.escape(" · ".join(_call_text(c) for c in calls))
+    return (f'<div class="teo-notice teo-notice--tools" role="status"><span>{TOOLS_LABEL.get(lang, TOOLS_LABEL["pt-BR"])}</span>'
+            f'<i class="teo-notice__icon" aria-hidden="true"></i><span class="teo-notice__text">{detail}</span></div>')
