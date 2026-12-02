@@ -135,19 +135,16 @@ The project took two days and moved through nine phases. Each phase started from
 a feature list.
 
 ```mermaid
-timeline
-    title From brief to public demo
-    section Day 1 — understand and build
-        Discovery : use cases : decision flows : sequence diagram : 37 decisions before code
-        Lean architecture : LangGraph thin layer : rules in plain Python : two-layer quality plan
-        Local model and first evaluation : qwen2.5 7B on Ollama : 10/15 : rules that break become code
-    section Day 2 — make it reliable, fast and real
-        Model change with evidence : Gemini 3.5 Flash Lite : 1–3 s per reply
-        Conversation design : WhatsApp-style messages : price sentence by code : tone checks
-        Resilience and speed : free-model chain : smaller context : status lines
-        Interface and brand : minimal chat : settings : languages : animations
-        Real conversations : Cloud Run : conversation log : fixes from real users
-        Clarity : split by responsibility : 20 scenarios : 102 tests
+flowchart LR
+    subgraph d1["Day 1 — understand and build"]
+        direction LR
+        p1["1 · Discovery<br/>use cases · flows ·<br/>37 decisions"] --> p2["2 · Lean architecture<br/>thin LangGraph ·<br/>rules in Python"] --> p3["3 · First evaluation<br/>local 7B: 10/15 ·<br/>broken rules → code"]
+    end
+    subgraph d2["Day 2 — reliable, fast, real"]
+        direction LR
+        p4["4 · Model change<br/>Gemini · 1–3 s"] --> p5["5 · Conversation<br/>WhatsApp style ·<br/>tone checks"] --> p6["6 · Resilience<br/>free-model chain ·<br/>smaller context"] --> p7["7 · Interface<br/>and brand"] --> p8["8 · Real<br/>conversations<br/>Cloud Run · fixes"] --> p9["9 · Clarity<br/>split by responsibility ·<br/>20 scenarios"]
+    end
+    p3 --> p4
 ```
 
 ### Phase 1 — Understand before coding
@@ -283,7 +280,7 @@ Téo's memory has four layers, from the longest-lived to the shortest. Each piec
 rules that protect the customer never depend on the model remembering something.
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph durable["Saved history — survives a restart"]
         h[("LangGraph checkpointer<br/>SQLite in the CLI · memory in the web page<br/>one thread per conversation")]
     end
